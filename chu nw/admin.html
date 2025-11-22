@@ -1,0 +1,383 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Admin — City of Gold</title>
+  <link rel="stylesheet" href="site.css">
+  <style>
+    body { font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial; padding: 1.2rem; background: #f7f5f2; color: #1a1611; }
+    .card { background: #fff; border-radius: 10px; padding: 1rem; box-shadow: 0 6px 18px rgba(0,0,0,0.06); margin-bottom: 1rem; }
+    .row { display:flex; gap:1rem; align-items:center; }
+    .hidden { display:none; }
+    .btn { background:var(--gold); color:#fff; border:none; padding:0.5rem 0.9rem; border-radius:8px; cursor:pointer; }
+    .btn.secondary { background:#EEE; color:#111; }
+    input, select, textarea { padding:0.5rem; border-radius:6px; border:1px solid #ddd; }
+    .tabs { display:flex; gap:0.6rem; margin-bottom:1rem; }
+    .tabs button { padding:0.4rem 0.8rem; border-radius:8px; border:1px solid rgba(0,0,0,0.06); background:#fff; cursor:pointer; }
+    .tabs button.active { background:var(--gold); color:#fff; }
+    pre { white-space:pre-wrap; word-break:break-word; }
+    .prog-thumb { width:120px; height:80px; object-fit:cover; border-radius:6px; }
+  </style>
+</head>
+<body>
+  <h1>Admin Console</h1>
+
+  <div id="loginCard" class="card">
+    <h3>Sign in</h3>
+    <form id="loginForm">
+      <div style="display:flex;gap:0.6rem;max-width:520px">
+        <input id="username" placeholder="username" required />
+        <input id="password" placeholder="password" type="password" required />
+        <button class="btn" type="submit">Sign in</button>
+      </div>
+      <div id="loginError" style="color:red;margin-top:0.6rem;display:none">Login failed</div>
+    </form>
+    <div id="bootstrapCreate" style="margin-top:1rem;display:none">
+      <h4>Create first admin</h4>
+      <form id="bootstrapForm" style="display:flex;gap:0.6rem;flex-wrap:wrap;align-items:center;">
+        <input id="b_username" placeholder="username" required />
+        <input id="b_password" placeholder="password" type="password" required />
+        <button class="btn" type="submit">Create Admin</button>
+      </form>
+      <div id="bootstrapMsg" style="color:green;display:none;margin-top:0.5rem"></div>
+    </div>
+  </div>
+
+  <div id="adminArea" class="hidden">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem;">
+      <div>
+        <div class="tabs">
+          <button data-tab="programs" class="active">Programs</button>
+          <button data-tab="registrations">Registrations</button>
+          <button data-tab="messages">Messages</button>
+          <button data-tab="admins">Admins</button>
+        </div>
+      </div>
+      <div>
+        <button id="logoutBtn" class="btn secondary">Logout</button>
+      </div>
+    </div>
+
+    <div id="tabContent">
+      <!-- Programs tab -->
+      <div id="programsTab" class="card">
+        <h3>Programs</h3>
+        <form id="addProgramForm" style="display:flex;gap:0.6rem;flex-wrap:wrap;align-items:center;">
+          <input id="p_name" placeholder="Name" required />
+          <input id="p_icon" placeholder="Icon (emoji)" style="width:80px" />
+          <input id="p_location" placeholder="Location" required />
+          <button class="btn" type="submit">Add</button>
+        </form>
+
+        <div id="programsList" style="margin-top:1rem"></div>
+      </div>
+
+      <!-- Registrations tab -->
+      <div id="registrationsTab" class="card hidden">
+        <h3>Registrations</h3>
+        <div id="regsList">Loading…</div>
+        <div id="regsDetails" style="margin-top:1rem;"></div>
+      </div>
+
+      <!-- Messages tab -->
+      <div id="messagesTab" class="card hidden">
+        <h3>Contact Messages</h3>
+        <div id="msgsList">Loading…</div>
+      </div>
+
+      <!-- Admins tab -->
+      <div id="adminsTab" class="card hidden">
+        <h3>Manage Admins</h3>
+        <form id="createAdminForm" style="display:flex;gap:0.6rem;flex-wrap:wrap;align-items:center;">
+          <input id="a_username" placeholder="username" required />
+          <input id="a_password" placeholder="password" type="password" required />
+          <button class="btn" type="submit">Create Admin</button>
+        </form>
+        <div id="adminsList" style="margin-top:1rem">Loading…</div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const loginCard = document.getElementById('loginCard');
+    const adminArea = document.getElementById('adminArea');
+    const loginForm = document.getElementById('loginForm');
+    const loginError = document.getElementById('loginError');
+
+    const tabs = document.querySelectorAll('.tabs button');
+    tabs.forEach(b => b.addEventListener('click', () => {
+      tabs.forEach(x=>x.classList.remove('active'));
+      b.classList.add('active');
+      const t = b.getAttribute('data-tab');
+      document.getElementById('programsTab').classList.toggle('hidden', t !== 'programs');
+      document.getElementById('registrationsTab').classList.toggle('hidden', t !== 'registrations');
+      document.getElementById('messagesTab').classList.toggle('hidden', t !== 'messages');
+      if (t === 'programs') loadPrograms();
+      if (t === 'registrations') loadRegistrations();
+      if (t === 'messages') loadMessages();
+      if (t === 'admins') loadAdmins();
+    }));
+
+    async function postJson(url, body) {
+      const res = await fetch(url, { method:'POST', credentials:'same-origin', headers:{ 'Content-Type':'application/json' }, body: JSON.stringify(body) });
+      return res;
+    }
+
+    loginForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      loginError.style.display='none';
+      const user = document.getElementById('username').value.trim();
+      const pass = document.getElementById('password').value;
+      try {
+        const res = await postJson('api/auth.php', { username: user, password: pass });
+        let data = null;
+        try { data = await res.json(); } catch (e) { /* ignore parse error */ }
+        // Debug: log status and body for troubleshooting
+        console.log('auth response', res.status, data);
+        if (res.ok && data && data.success) {
+          showAdmin();
+        } else {
+          loginError.style.display='block';
+          // show server error if present
+          if (data && data.error) loginError.textContent = data.error;
+          else loginError.textContent = 'Login failed (' + res.status + ')';
+        }
+      } catch (err) {
+        console.error('auth fetch error', err);
+        loginError.style.display='block';
+        loginError.textContent = 'Network error';
+      }
+    });
+
+    function showAdmin() {
+      loginCard.classList.add('hidden');
+      adminArea.classList.remove('hidden');
+      // load programs initially
+      loadPrograms();
+    }
+
+    document.getElementById('logoutBtn').addEventListener('click', async () => {
+      try { await fetch('api/auth.php', { method:'DELETE', credentials:'same-origin' }); } catch(e){}
+      adminArea.classList.add('hidden');
+      loginCard.classList.remove('hidden');
+    });
+
+    // Programs
+    async function loadPrograms() {
+      const list = document.getElementById('programsList');
+      list.innerHTML = 'Loading...';
+      try {
+        const res = await fetch('api/programs.php', { method:'GET', credentials:'same-origin' });
+        if (!res.ok) throw new Error('Unauthorized');
+        const programs = await res.json();
+        renderPrograms(programs || []);
+      } catch (err) {
+        list.innerHTML = '<div style="color:var(--gray)">Failed to load programs (not logged in or server error).</div>';
+      }
+    }
+
+    function renderPrograms(programs) {
+      const list = document.getElementById('programsList');
+      if (!programs || programs.length === 0) { list.innerHTML = '<div>No programs yet.</div>'; return; }
+      list.innerHTML = '';
+      programs.forEach(p => {
+        const el = document.createElement('div'); el.className='row'; el.style.marginBottom='0.8rem';
+        const info = document.createElement('div'); info.style.flex='1';
+        info.innerHTML = `<strong>${escapeHtml(p.name)}</strong><div style="color:#666">${escapeHtml(p.location)}</div>`;
+        const thumb = document.createElement('img'); thumb.className='prog-thumb'; thumb.src = p.flyer_thumb || (p.flyer || 'images/gallery1_thumb.svg');
+        const actions = document.createElement('div');
+        actions.innerHTML = `<button class="btn" data-id="${p.id}" data-action="edit">Edit</button> <button class="btn secondary" data-id="${p.id}" data-action="delete">Delete</button> <label style="margin-left:8px"><input type="file" data-id="${p.id}" accept="image/*" style="display:none"> <button class="btn secondary" data-action="choose" data-id="${p.id}">Upload Flyer</button></label>`;
+        el.appendChild(thumb); el.appendChild(info); el.appendChild(actions);
+        list.appendChild(el);
+
+        // wire buttons
+        actions.querySelectorAll('button').forEach(b => {
+          b.addEventListener('click', async (ev) => {
+            const id = b.getAttribute('data-id');
+            const act = b.getAttribute('data-action');
+            if (act === 'edit') {
+              const name = prompt('Name', p.name);
+              if (name === null) return;
+              const icon = prompt('Icon (emoji)', p.icon || '🏛️'); if (icon === null) return;
+              const location = prompt('Location', p.location || ''); if (location === null) return;
+              try {
+                const res = await fetch('api/programs.php', { method:'PUT', credentials:'same-origin', headers:{'Content-Type':'application/json'}, body: JSON.stringify({ id: p.id, name, icon, location, times: p.times || [] }) });
+                if (!res.ok) throw new Error('Failed');
+                await loadPrograms();
+              } catch (err) { alert('Update failed'); }
+            } else if (act === 'delete') {
+              if (!confirm('Delete program?')) return;
+              try {
+                const res = await fetch('api/programs.php', { method:'DELETE', credentials:'same-origin', headers:{'Content-Type':'application/json'}, body: JSON.stringify({ id: p.id }) });
+                if (!res.ok) throw new Error('Failed');
+                await loadPrograms();
+              } catch (err) { alert('Delete failed'); }
+            } else if (act === 'choose') {
+              const fileInput = actions.querySelector('input[type=file]');
+              fileInput.click();
+              fileInput.onchange = () => { uploadFlyer(fileInput.files[0], p.id); };
+            }
+          });
+        });
+      });
+    }
+
+    async function uploadFlyer(file, programId) {
+      if (!file) return; const fd = new FormData(); fd.append('image', file); fd.append('program_id', programId);
+      try {
+        const xhr = new XMLHttpRequest();
+        xhr.open('POST', 'api/upload_flyer.php', true); xhr.withCredentials = true;
+        xhr.onload = async function() { if (xhr.status === 200) { try { const data = JSON.parse(xhr.responseText); if (data.success) { alert('Uploaded'); await loadPrograms(); } else alert(data.error||'Upload failed'); } catch(e){ alert('Upload parse error'); } } else alert('Upload failed'); };
+        xhr.send(fd);
+      } catch (err) { alert('Upload failed'); }
+    }
+
+    // Add program
+    document.getElementById('addProgramForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const name = document.getElementById('p_name').value.trim();
+      const icon = document.getElementById('p_icon').value.trim() || '🏛️';
+      const location = document.getElementById('p_location').value.trim();
+      if (!name || !location) { alert('Fill name and location'); return; }
+      try {
+        const res = await fetch('api/programs.php', { method:'POST', credentials:'same-origin', headers:{'Content-Type':'application/json'}, body: JSON.stringify({ name, icon, location }) });
+        if (!res.ok) throw new Error('Failed');
+        await loadPrograms();
+        document.getElementById('addProgramForm').reset();
+      } catch (err) { alert('Add failed. Make sure you are logged-in as admin.'); }
+    });
+
+    // Registrations
+    async function loadRegistrations() {
+      const el = document.getElementById('regsList'); el.innerHTML='Loading...';
+      const detailsEl = document.getElementById('regsDetails'); detailsEl.innerHTML = '';
+      try {
+        const res = await fetch('api/registrations.php', { method:'GET', credentials:'same-origin' });
+        if (!res.ok) throw new Error('Unauthorized');
+        const regs = await res.json();
+        if (!Array.isArray(regs)) regs = [];
+        el.innerHTML = regs.map(r => `<div style="border-bottom:1px solid #eee;padding:0.6rem 0;cursor:pointer" onclick="showRegDetails(${r.id})"><strong>${escapeHtml(r.name)}</strong> (${escapeHtml(r.email)}) — ${escapeHtml(r.location||'')} <div style="font-size:0.9rem;color:#666">${escapeHtml(r.created_at||r.timestamp||'')}</div></div>`).join('');
+      } catch (err) { el.innerHTML = '<div style="color:#666">Failed to load registrations (not authorized).</div>'; }
+    }
+
+    async function showRegDetails(regId) {
+      const detailsEl = document.getElementById('regsDetails');
+      detailsEl.innerHTML = 'Loading details...';
+      try {
+        const res = await fetch(`api/registrations.php?id=${regId}`, { method:'GET', credentials:'same-origin' });
+        if (!res.ok) throw new Error('Unauthorized');
+        const reg = await res.json();
+        detailsEl.innerHTML = `<pre>${JSON.stringify(reg, null, 2)}</pre>`;
+      } catch (err) {
+        detailsEl.innerHTML = '<div style="color:#666">Failed to load details.</div>';
+      }
+    }
+
+    // Messages
+    async function loadMessages() {
+      const el = document.getElementById('msgsList'); el.innerHTML='Loading...';
+      try {
+        const res = await fetch('api/messages.php', { method:'GET', credentials:'same-origin' });
+        if (!res.ok) throw new Error('Unauthorized');
+        const msgs = await res.json();
+        el.innerHTML = msgs.map(m => `<div style="border-bottom:1px solid #eee;padding:0.6rem 0"><strong>${escapeHtml(m.name)}</strong> (${escapeHtml(m.email)})<div style="font-size:0.9rem;color:#666">${escapeHtml(m.subject||'')} — ${escapeHtml(m.created_at||'')}</div><div style="margin-top:0.4rem">${escapeHtml(m.content||m.message||'')}</div></div>`).join('');
+      } catch (err) { el.innerHTML = '<div style="color:#666">Failed to load messages (not authorized).</div>'; }
+    }
+
+    // Admins — create and list
+    async function loadAdmins() {
+      const el = document.getElementById('adminsList'); el.innerHTML = 'Loading...';
+      try {
+        const res = await fetch('api/admins.php', { method: 'GET', credentials: 'same-origin' });
+        if (!res.ok) throw new Error('Unauthorized');
+        const admins = await res.json();
+        renderAdmins(admins || []);
+      } catch (err) {
+        el.innerHTML = '<div style="color:#666">Failed to load admins (not authorized).</div>';
+      }
+    }
+
+    function renderAdmins(admins) {
+      const el = document.getElementById('adminsList');
+      if (!admins || admins.length === 0) { el.innerHTML = '<div>No admin users.</div>'; return; }
+      el.innerHTML = admins.map(a => `<div style="display:flex;align-items:center;gap:0.6rem;padding:0.4rem 0;border-bottom:1px solid #eee"><strong style="width:180px">${escapeHtml(a.username)}</strong><button data-id="${a.id}" class="btn secondary" data-action="delete">Delete</button></div>`).join('');
+      // wire delete buttons
+      el.querySelectorAll('button[data-action=delete]').forEach(b => {
+        b.addEventListener('click', async () => {
+          if (!confirm('Delete this admin user?')) return;
+          const id = b.getAttribute('data-id');
+          try {
+            const res = await fetch('api/admins.php', { method: 'DELETE', credentials: 'same-origin', headers: { 'Content-Type':'application/json' }, body: JSON.stringify({ id: id }) });
+            if (!res.ok) throw new Error('Failed');
+            await loadAdmins();
+          } catch (err) { alert('Delete failed'); }
+        });
+      });
+    }
+
+    document.getElementById('createAdminForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const username = document.getElementById('a_username').value.trim();
+      const password = document.getElementById('a_password').value;
+      if (!username || !password) { alert('Enter username and password'); return; }
+      try {
+        const res = await fetch('api/admins.php', { method: 'POST', credentials: 'same-origin', headers: { 'Content-Type':'application/json' }, body: JSON.stringify({ username, password }) });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error || 'Failed');
+        alert(data.message || 'Admin created');
+        document.getElementById('createAdminForm').reset();
+        await loadAdmins();
+      } catch (err) {
+        alert('Create failed: ' + (err.message || err));
+      }
+    });
+
+    function escapeHtml(s){ if(!s) return ''; return String(s).replace(/[&<>"]/g, c=>({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;' }[c])); }
+
+    // If already authenticated server-side session exists, show admin
+    (async function checkSession(){
+      try {
+        // Check admin count and session state
+        const resp = await fetch('api/admins.php', { method: 'GET', credentials: 'same-origin' });
+        const info = await resp.json();
+        // If no admins exist, show bootstrap create form
+        if (info && typeof info.count !== 'undefined' && info.count === 0) {
+          document.getElementById('bootstrapCreate').style.display = 'block';
+        }
+        // If server returned full list, we're authenticated
+        if (Array.isArray(info)) {
+          showAdmin();
+        }
+      } catch(e){}
+    })();
+
+    // Bootstrap form submit: create first admin and auto-login
+    document.getElementById('bootstrapForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const user = document.getElementById('b_username').value.trim();
+      const pass = document.getElementById('b_password').value;
+      if (!user || !pass) return;
+      try {
+        const res = await fetch('api/admins.php', { method: 'POST', headers: { 'Content-Type':'application/json' }, body: JSON.stringify({ username: user, password: pass }) });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error || 'Create failed');
+        // Try to login automatically
+        const auth = await fetch('api/auth.php', { method: 'POST', credentials: 'same-origin', headers: { 'Content-Type':'application/json' }, body: JSON.stringify({ username: user, password: pass }) });
+        const aData = await auth.json();
+        if (auth.ok && aData.success) {
+          document.getElementById('bootstrapMsg').textContent = 'Admin created and signed in.';
+          document.getElementById('bootstrapMsg').style.display = 'block';
+          showAdmin();
+        } else {
+          document.getElementById('bootstrapMsg').textContent = 'Admin created — please sign in.';
+          document.getElementById('bootstrapMsg').style.display = 'block';
+        }
+      } catch (err) {
+        alert('Create admin failed: ' + (err.message || err));
+      }
+    });
+
+  </script>
+</body>
+</html>

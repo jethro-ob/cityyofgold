@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Give | City of Gold International Ministries</title>
+  <link rel="stylesheet" href="site.css">
+  <style>
+    .give-container { max-width: 1000px; margin: 3rem auto; padding: 2rem; }
+    .give-hero { text-align: center; margin-bottom: 4rem; }
+    .give-verse { background: linear-gradient(135deg, var(--gold), var(--dark-gold)); color: white; padding: 2rem; border-radius: 16px; margin-bottom: 3rem; text-align: center; }
+    .give-verse p { font-size: 1.3rem; font-style: italic; margin-bottom: 1rem; }
+    .give-verse cite { font-size: 1rem; opacity: 0.9; }
+    .giving-options { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; margin-bottom: 3rem; }
+    .give-card { background: white; border-radius: 20px; padding: 2.5rem; box-shadow: 0 12px 40px rgba(0,0,0,0.08); transition: transform 0.3s ease, box-shadow 0.3s ease; position: relative; overflow: hidden; }
+    .give-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 4px; background: var(--gold); }
+    .give-card:hover { transform: translateY(-8px); box-shadow: 0 20px 60px rgba(0,0,0,0.15); }
+    .give-icon { font-size: 3rem; margin-bottom: 1.5rem; display: block; }
+    .give-title { font-size: 1.5rem; font-weight: 700; color: var(--dark); margin-bottom: 1rem; }
+    .give-description { color: var(--gray); line-height: 1.7; margin-bottom: 2rem; }
+    .give-details { background: #f8f9fa; padding: 1.5rem; border-radius: 12px; margin-bottom: 1.5rem; }
+    .detail-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.75rem; font-size: 0.95rem; }
+    .detail-row:last-child { margin-bottom: 0; }
+    .detail-label { font-weight: 600; color: var(--dark); }
+    .detail-value { color: var(--gray); font-family: monospace; }
+    .btn-give { background: var(--gold); color: white; padding: 1rem 2rem; border: none; border-radius: 12px; font-weight: 600; cursor: pointer; text-decoration: none; display: inline-block; transition: all 0.3s; width: 100%; text-align: center; font-size: 1.1rem; }
+    .btn-give:hover { background: var(--dark-gold); transform: translateY(-2px); }
+    .copy-button { background: var(--light-gold); color: var(--dark-gold); padding: 0.25rem 0.75rem; border: none; border-radius: 6px; font-size: 0.8rem; cursor: pointer; margin-left: 0.5rem; }
+    .impact-section { background: white; border-radius: 20px; padding: 3rem; margin-top: 3rem; box-shadow: 0 10px 40px rgba(0,0,0,0.08); }
+    .impact-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 2rem; margin-top: 2rem; }
+    .impact-stat { text-align: center; padding: 1.5rem; }
+    .stat-number { font-size: 2.5rem; font-weight: 700; color: var(--gold); display: block; }
+    .stat-label { color: var(--gray); font-weight: 600; margin-top: 0.5rem; }
+    .ways-to-give { background: var(--cream); padding: 3rem; border-radius: 20px; margin-top: 3rem; }
+    .ways-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.5rem; margin-top: 2rem; }
+    .way-item { display: flex; align-items: flex-start; gap: 1rem; }
+    .way-icon { font-size: 1.5rem; margin-top: 0.25rem; }
+    .way-content h4 { margin: 0 0 0.5rem 0; color: var(--dark); }
+    .way-content p { margin: 0; color: var(--gray); font-size: 0.95rem; line-height: 1.5; }
+  </style>
+</head>
+<body>
+  <nav class="nav-container">
+    <div class="logo">
+      <img src="images/logo.svg" alt="City of Gold Logo" class="site-logo">
+      <div class="logo-text">
+        <h1>CITY OF GOLD</h1>
+        <p>International Ministries</p>
+      </div>
+    </div>
+    <div class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="programs.html">Programs</a>
+      <a href="sermons.html">Sermons</a>
+      <a href="events.html">Events</a>
+      <a href="ministries.html">Ministries</a>
+      <a href="give.html" class="active">Give</a>
+    </div>
+  </nav>
+
+  <main class="give-container">
+    <div class="give-hero">
+      <h1 style="color: var(--gold); font-size: 3rem; margin-bottom: 1rem;">Partner With Us</h1>
+      <p style="font-size: 1.3rem; color: var(--gray); max-width: 650px; margin: 0 auto;">Your generous giving helps us fulfill the Great Commission, reach more souls, and build God's kingdom. Every gift makes a meaningful difference in lives around the world.</p>
+    </div>
+
+    <div class="give-verse">
+      <p>"Give, and it will be given to you. A good measure, pressed down, shaken together and running over, will be poured into your lap."</p>
+      <cite>— Luke 6:38 (NIV)</cite>
+    </div>
+
+    <div class="giving-options">
+      <div class="give-card">
+        <span class="give-icon">💳</span>
+        <h3 class="give-title">Online Giving</h3>
+        <p class="give-description">Give securely online using your credit card, debit card, or bank transfer. Set up one-time gifts or recurring donations with ease.</p>
+        <a href="#" class="btn-give">Give Online Now</a>
+      </div>
+
+      <div class="give-card">
+        <span class="give-icon">🏦</span>
+        <h3 class="give-title">Bank Transfer</h3>
+        <p class="give-description">Transfer directly to our church account. Perfect for larger donations or if you prefer traditional banking methods.</p>
+        <div class="give-details">
+          <div class="detail-row">
+            <span class="detail-label">Bank:</span>
+            <span class="detail-value">
+              GCB Bank Limited
+              <button class="copy-button" onclick="copyToClipboard('GCB Bank Limited')">Copy</button>
+            </span>
+          </div>
+          <div class="detail-row">
+            <span class="detail-label">Account Name:</span>
+            <span class="detail-value">
+              City of Gold International Ministries
+              <button class="copy-button" onclick="copyToClipboard('City of Gold International Ministries')">Copy</button>
+            </span>
+          </div>
+          <div class="detail-row">
+            <span class="detail-label">Account Number:</span>
+            <span class="detail-value">
+              1234567890
+              <button class="copy-button" onclick="copyToClipboard('1234567890')">Copy</button>
+            </span>
+          </div>
+          <div class="detail-row">
+            <span class="detail-label">Branch:</span>
+            <span class="detail-value">Accra Main Branch</span>
+          </div>
+        </div>
+        <a href="#" class="btn-give">Get Full Details</a>
+      </div>
+
+      <div class="give-card">
+        <span class="give-icon">📱</span>
+        <h3 class="give-title">Mobile Money</h3>
+        <p class="give-description">Use MTN Mobile Money, Vodafone Cash, or AirtelTigo Money for quick and convenient giving from your phone.</p>
+        <div class="give-details">
+          <div class="detail-row">
+            <span class="detail-label">MTN MoMo:</span>
+            <span class="detail-value">
+              024-XXX-XXXX
+              <button class="copy-button" onclick="copyToClipboard('024-XXX-XXXX')">Copy</button>
+            </span>
+          </div>
+          <div class="detail-row">
+            <span class="detail-label">Vodafone Cash:</span>
+            <span class="detail-value">
+              020-XXX-XXXX
+              <button class="copy-button" onclick="copyToClipboard('020-XXX-XXXX')">Copy</button>
+            </span>
+          </div>
+          <div class="detail-row">
+            <span class="detail-label">Name:</span>
+            <span class="detail-value">City of Gold Ministries</span>
+          </div>
+        </div>
+        <a href="#" class="btn-give">Mobile Money Guide</a>
+      </div>
+    </div>
+
+    <div class="ways-to-give">
+      <h2 style="text-align: center; color: var(--gold); font-size: 2.2rem; margin-bottom: 1rem;">Ways to Give</h2>
+      <p style="text-align: center; color: var(--gray); margin-bottom: 2rem; font-size: 1.1rem;">There are many ways to support the ministry. Choose the option that works best for you.</p>
+      
+      <div class="ways-list">
+        <div class="way-item">
+          <div class="way-icon">💰</div>
+          <div class="way-content">
+            <h4>Tithes & Offerings</h4>
+            <p>Support the general ministry through your regular tithes and offerings.</p>
+          </div>
+        </div>
+        <div class="way-item">
+          <div class="way-icon">🏗️</div>
+          <div class="way-content">
+            <h4>Building Fund</h4>
+            <p>Help us expand and improve our facilities to accommodate our growing congregation.</p>
+          </div>
+        </div>
+        <div class="way-item">
+          <div class="way-icon">🌍</div>
+          <div class="way-content">
+            <h4>Missions</h4>
+            <p>Support our local and international mission efforts to reach the unreached.</p>
+          </div>
+        </div>
+        <div class="way-item">
+          <div class="way-icon">👥</div>
+          <div class="way-content">
+            <h4>Youth Ministry</h4>
+            <p>Invest in the next generation through youth programs and activities.</p>
+          </div>
+        </div>
+        <div class="way-item">
+          <div class="way-icon">❤️</div>
+          <div class="way-content">
+            <h4>Benevolence</h4>
+            <p>Help us care for members and community members in need.</p>
+          </div>
+        </div>
+        <div class="way-item">
+          <div class="way-icon">🎵</div>
+          <div class="way-content">
+            <h4>Music Ministry</h4>
+            <p>Support our worship teams with instruments, equipment, and training.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="impact-section">
+      <h2 style="text-align: center; color: var(--gold); font-size: 2.2rem; margin-bottom: 1rem;">Your Impact</h2>
+      <p style="text-align: center; color: var(--gray); margin-bottom: 2rem; font-size: 1.1rem;">See how your faithful giving is making a difference in our community and around the world.</p>
+      
+      <div class="impact-grid">
+        <div class="impact-stat">
+          <span class="stat-number">500+</span>
+          <div class="stat-label">Lives Touched Monthly</div>
+        </div>
+        <div class="impact-stat">
+          <span class="stat-number">50+</span>
+          <div class="stat-label">Families Fed Weekly</div>
+        </div>
+        <div class="impact-stat">
+          <span class="stat-number">25</span>
+          <div class="stat-label">Youth Mentored</div>
+        </div>
+        <div class="impact-stat">
+          <span class="stat-number">12</span>
+          <div class="stat-label">Community Outreaches</div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer style="background: var(--dark); color: white; text-align: center; padding: 3rem; margin-top: 4rem;">
+    <h3 style="color: var(--gold); margin-bottom: 1rem;">Thank You for Your Generosity</h3>
+    <p style="margin-bottom: 1rem;">Your giving enables us to continue our mission of sharing God's love and building His kingdom. Every gift, regardless of size, makes a meaningful difference.</p>
+    <p>&copy; 2025 City of Gold International Ministries. All rights reserved.</p>
+    <p style="margin-top: 1rem;">For giving assistance: giving@cityofgold.org | +233 XXX XXX XXX</p>
+  </footer>
+
+  <script>
+    function copyToClipboard(text) {
+      navigator.clipboard.writeText(text).then(function() {
+        // Show temporary success message
+        const button = event.target;
+        const originalText = button.textContent;
+        button.textContent = 'Copied!';
+        button.style.background = 'var(--gold)';
+        button.style.color = 'white';
+        
+        setTimeout(() => {
+          button.textContent = originalText;
+          button.style.background = 'var(--light-gold)';
+          button.style.color = 'var(--dark-gold)';
+        }, 2000);
+      }).catch(function() {
+        alert('Could not copy to clipboard. Please copy manually: ' + text);
+      });
+    }
+  </script>
+</body>
+</html>
+        <div class="card-meta">Account Name: City of Gold Ministries</div>
+        <div class="card-meta">Account Number: 1234567890</div>
+        <div class="card-meta">Bank: Kingdom Bank, Accra</div>
+      </div>
+      <div class="give-card">
+        <h3>Mobile Money</h3>
+        <div class="card-meta">MTN Mobile Money: 055 123 4567</div>
+        <div class="card-meta">Name: City of Gold Ministries</div>
+      </div>
+      <div style="text-align:center;color:var(--dark-gold);font-size:1.1rem;margin-top:2rem;">Online giving options coming soon!</div>
+    </section>
+  </main>
+</body>
+</html>

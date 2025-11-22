@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Register for Programs</title>
+  <link rel="stylesheet" href="site.css" />
+  <style>
+    .reg-page { padding:2rem; max-width:720px; margin:2rem auto; }
+    .reg-card { background:#fff;border-radius:12px;padding:1.2rem;box-shadow:0 4px 20px rgba(0,0,0,0.06); }
+    .form-row { margin-bottom:0.8rem; }
+    .btn-row { display:flex;gap:0.5rem;justify-content:flex-end;margin-top:0.8rem; }
+  </style>
+</head>
+<body>
+  <main class="reg-page">
+    <div class="reg-card">
+      <h2 style="color:var(--gold);margin-top:0;">Register for a Program</h2>
+      <p>Select the program you want to attend and submit your details.</p>
+      <form id="registerPageForm">
+        <div class="form-row">
+          <label for="programSelect">Program</label>
+          <select id="programSelect" required style="width:100%;padding:0.6rem;border-radius:8px;border:1px solid var(--gray);"></select>
+        </div>
+        <div class="form-row">
+          <input type="text" id="r_name" placeholder="Full name" required style="width:100%;padding:0.6rem;border-radius:8px;border:1px solid var(--gray);" />
+        </div>
+        <div class="form-row">
+          <input type="email" id="r_email" placeholder="Email" required style="width:100%;padding:0.6rem;border-radius:8px;border:1px solid var(--gray);" />
+        </div>
+        <div class="form-row">
+          <input type="text" id="r_phone" placeholder="Phone (optional)" style="width:100%;padding:0.6rem;border-radius:8px;border:1px solid var(--gray);" />
+        </div>
+        <div class="form-row">
+          <input type="text" id="r_location" placeholder="Location (optional)" style="width:100%;padding:0.6rem;border-radius:8px;border:1px solid var(--gray);" />
+        </div>
+        <div class="form-row">
+          <input type="number" id="r_attendees" min="1" value="1" style="width:120px;padding:0.6rem;border-radius:8px;border:1px solid var(--gray);" />
+        </div>
+        <div class="btn-row">
+          <a href="index.html" class="btn">Back</a>
+          <button type="submit" id="r_submit" class="btn btn-primary">Submit Registration</button>
+        </div>
+      </form>
+      <div id="regMessage" style="margin-top:0.8rem;display:none;padding:0.6rem;border-radius:8px;"></div>
+    </div>
+  </main>
+
+  <script>
+    async function loadPrograms() {
+      const sel = document.getElementById('programSelect');
+      // Hardcode the program options as specified
+      sel.innerHTML = `
+        <option value="1">Program 1</option>
+        <option value="2">Program 2</option>
+        <option value="3">Program 3</option>
+      `;
+      // If a program_id query param exists, pre-select it
+      try {
+        const params = new URLSearchParams(window.location.search);
+        const pre = params.get('program_id');
+        if (pre && ['1','2','3'].includes(pre)) {
+          sel.value = pre;
+        }
+      } catch (e) { /* ignore */ }
+    }
+
+    function showMessage(msg, ok) {
+      const m = document.getElementById('regMessage');
+      m.style.display = 'block';
+      m.style.background = ok ? 'rgba(40,167,69,0.08)' : 'rgba(220,53,69,0.06)';
+      m.style.border = ok ? '1px solid rgba(40,167,69,0.12)' : '1px solid rgba(220,53,69,0.12)';
+      m.textContent = msg;
+    }
+
+    document.getElementById('registerPageForm').addEventListener('submit', async function(e){
+      e.preventDefault();
+      const program_id = document.getElementById('programSelect').value;
+      const name = document.getElementById('r_name').value.trim();
+      const email = document.getElementById('r_email').value.trim();
+      const phone = document.getElementById('r_phone').value.trim();
+      const location = document.getElementById('r_location').value.trim();
+      const attendees = parseInt(document.getElementById('r_attendees').value,10) || 1;
+      if (!program_id) { showMessage('Please select a program.', false); return; }
+      try {
+        const res = await fetch('api/registrations.php', { method: 'POST', headers: { 'Content-Type':'application/json' }, body: JSON.stringify({ program_id, name, email, phone, location, attendees }) });
+        const data = await res.json().catch(()=>null);
+        if (res.status === 409) {
+          // duplicate registration
+          const msg = (data && data.error) ? data.error : 'You have already registered for this program.';
+          showMessage(msg, false);
+          return;
+        }
+        if (res.ok && data && data.success) {
+          showMessage('Registration submitted — thank you!', true);
+          console.log('register.html POST response:', data);
+          
+          // Notify the main page in a robust way (postMessage). This works across
+          // tabs/windows and avoids direct function-calls which can fail.
+          try {
+            const registrationMessage = { 
+              type: 'registration:created', 
+              program_id: program_id, 
+              attendees: attendees,
+              timestamp: Date.now()
+            };
+            console.log('Sending postMessage:', registrationMessage);
+            
+            if (window.opener && !window.opener.closed) {
+              // Try to target the opener's origin when possible; fall back to '*'
+              var targetOrigin = '*';
+              try {
+                if (window.opener.location && window.opener.location.origin) {
+                  targetOrigin = window.opener.location.origin;
+                }
+              } catch (inner) {
+                // Accessing opener.location may throw if cross-origin; ignore and use '*'
+              }
+              window.opener.postMessage(registrationMessage, targetOrigin);
+              console.log('PostMessage sent to opener with origin:', targetOrigin);
+              
+              // keep a fallback attempt to call the function directly if present
+              if (typeof window.opener.fetchRegistrationCounts === 'function') {
+                try { 
+                  window.opener.fetchRegistrationCounts(); 
+                  console.log('Direct function call to opener.fetchRegistrationCounts successful');
+                } catch (e) {
+                  console.warn('Direct function call failed:', e);
+                }
+              }
+            } else {
+              console.log('No opener window found, will rely on redirect with query param');
+            }
+          } catch (e) {
+            console.error('PostMessage failed:', e);
+          }
+          
+          // Optionally redirect back to home after a delay. Include a query param
+          // so the main page knows to refresh counts immediately.
+          try {
+            const target = 'index.html?registered=1&program_id='+encodeURIComponent(program_id)+'&t='+Date.now();
+            console.log('Will redirect to:', target);
+            setTimeout(()=>{ window.location.href = target; }, 1200);
+          } catch (e) {
+            setTimeout(()=>{ window.location.href = 'index.html'; }, 1200);
+          }
+        } else {
+          const err = (data && data.errors) ? data.errors.join('; ') : (data && data.error) ? data.error : 'Registration failed';
+          showMessage(err, false);
+        }
+      } catch (err) {
+        showMessage('Registration failed — network error', false);
+      }
+    });
+
+    loadPrograms();
+  </script>
+</body>
+</html>

@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ministries | City of Gold International Ministries</title>
+  <link rel="stylesheet" href="site.css">
+  <style>
+    .ministries-container { max-width: 1200px; margin: 3rem auto; padding: 2rem; }
+    .ministries-hero { text-align: center; margin-bottom: 4rem; }
+    .ministries-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 2.5rem; margin-bottom: 4rem; }
+    .ministry-card { background: white; border-radius: 20px; padding: 2.5rem; box-shadow: 0 10px 40px rgba(0,0,0,0.08); transition: all 0.3s ease; position: relative; overflow: hidden; }
+    .ministry-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 4px; background: linear-gradient(90deg, var(--gold), var(--dark-gold)); }
+    .ministry-card:hover { transform: translateY(-8px); box-shadow: 0 20px 60px rgba(0,0,0,0.15); }
+    .ministry-icon { font-size: 3.5rem; margin-bottom: 1.5rem; display: block; }
+    .ministry-title { color: var(--dark); font-size: 1.8rem; font-weight: 700; margin-bottom: 1rem; }
+    .ministry-description { color: var(--gray); line-height: 1.8; font-size: 1.1rem; margin-bottom: 2rem; }
+    .ministry-leader { background: var(--light-gold); padding: 1rem; border-radius: 12px; margin-bottom: 1.5rem; }
+    .leader-name { font-weight: 600; color: var(--dark); margin-bottom: 0.25rem; }
+    .leader-title { color: var(--dark-gold); font-size: 0.9rem; }
+    .ministry-schedule { background: #f8f9fa; padding: 1.5rem; border-radius: 12px; margin-bottom: 1.5rem; }
+    .schedule-item { display: flex; align-items: center; gap: 0.75rem; margin-bottom: 0.75rem; color: var(--dark); }
+    .ministry-actions { display: flex; gap: 1rem; flex-wrap: wrap; }
+    .btn-join { background: var(--gold); color: white; padding: 0.875rem 1.75rem; border: none; border-radius: 10px; font-weight: 600; cursor: pointer; text-decoration: none; display: inline-block; transition: all 0.3s; }
+    .btn-join:hover { background: var(--dark-gold); transform: translateY(-2px); }
+    .btn-contact { border: 2px solid var(--gold); color: var(--gold); background: transparent; padding: 0.875rem 1.75rem; border-radius: 10px; font-weight: 600; cursor: pointer; text-decoration: none; display: inline-block; transition: all 0.3s; }
+    .btn-contact:hover { background: var(--gold); color: white; }
+    .leadership-section { background: white; border-radius: 20px; padding: 3rem; margin-top: 4rem; box-shadow: 0 10px 40px rgba(0,0,0,0.08); }
+    .pastors-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 2rem; margin-top: 2rem; }
+    .pastor-card { text-align: center; padding: 1.5rem; }
+    .pastor-photo { width: 120px; height: 120px; border-radius: 50%; margin: 0 auto 1rem; background: linear-gradient(135deg, var(--gold), var(--dark-gold)); display: flex; align-items: center; justify-content: center; font-size: 3rem; color: white; }
+    .pastor-name { font-size: 1.3rem; font-weight: 700; color: var(--dark); margin-bottom: 0.5rem; }
+    .pastor-role { color: var(--gold); font-weight: 600; margin-bottom: 1rem; }
+    .pastor-bio { color: var(--gray); line-height: 1.6; font-size: 0.95rem; }
+  </style>
+</head>
+<body>
+  <nav class="nav-container">
+    <div class="logo">
+      <img src="images/logo.svg" alt="City of Gold Logo" class="site-logo">
+      <div class="logo-text">
+        <h1>CITY OF GOLD</h1>
+        <p>International Ministries</p>
+      </div>
+    </div>
+    <div class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="programs.html">Programs</a>
+      <a href="sermons.html">Sermons</a>
+      <a href="events.html">Events</a>
+      <a href="ministries.html" class="active">Ministries</a>
+      <a href="give.html">Give</a>
+    </div>
+  </nav>
+
+  <main class="ministries-container">
+    <div class="ministries-hero">
+      <h1 style="color: var(--gold); font-size: 3rem; margin-bottom: 1rem;">Our Ministries</h1>
+      <p style="font-size: 1.3rem; color: var(--gray); max-width: 700px; margin: 0 auto;">Discover your place to serve, grow, and connect. Every ministry is designed to help you develop your gifts and serve God's kingdom with purpose.</p>
+    </div>
+
+    <div class="ministries-grid">
+      <div class="ministry-card">
+        <span class="ministry-icon">👥</span>
+        <h3 class="ministry-title">Youth Ministry</h3>
+        <p class="ministry-description">Empowering the next generation through discipleship, worship, and outreach. We focus on building strong foundations in faith while having fun and creating lasting friendships.</p>
+        <div class="ministry-leader">
+          <div class="leader-name">Pastor Samuel Adjei</div>
+          <div class="leader-title">Youth Pastor</div>
+        </div>
+        <div class="ministry-schedule">
+          <div class="schedule-item">📅 First Friday of every month</div>
+          <div class="schedule-item">⏰ 7:00 PM - 9:00 PM</div>
+          <div class="schedule-item">📍 Youth Center</div>
+          <div class="schedule-item">🎯 Ages 13-25</div>
+        </div>
+        <div class="ministry-actions">
+          <a href="register.html?program_id=2" class="btn-join">Join Youth Ministry</a>
+          <a href="#" class="btn-contact">Contact Pastor</a>
+        </div>
+      </div>
+
+      <div class="ministry-card">
+        <span class="ministry-icon">🎵</span>
+        <h3 class="ministry-title">Music Ministry</h3>
+        <p class="ministry-description">Leading the congregation in powerful worship and praise. Whether you play an instrument, sing, or work behind the scenes, there's a place for you in our music team.</p>
+        <div class="ministry-leader">
+          <div class="leader-name">Worship Leader Grace Mensah</div>
+          <div class="leader-title">Music Director</div>
+        </div>
+        <div class="ministry-schedule">
+          <div class="schedule-item">📅 Every Wednesday & Sunday</div>
+          <div class="schedule-item">⏰ Wed 6:30 PM, Sun 9:00 AM</div>
+          <div class="schedule-item">📍 Sanctuary</div>
+          <div class="schedule-item">🎯 All ages welcome</div>
+        </div>
+        <div class="ministry-actions">
+          <a href="#" class="btn-join">Join Music Team</a>
+          <a href="#" class="btn-contact">Audition Info</a>
+        </div>
+      </div>
+
+      <div class="ministry-card">
+        <span class="ministry-icon">❤️</span>
+        <h3 class="ministry-title">Outreach Ministry</h3>
+        <p class="ministry-description">Serving our community and sharing the love of Christ beyond the church walls. We engage in food drives, community service, and evangelism efforts throughout Accra.</p>
+        <div class="ministry-leader">
+          <div class="leader-name">Deacon John Asante</div>
+          <div class="leader-title">Outreach Coordinator</div>
+        </div>
+        <div class="ministry-schedule">
+          <div class="schedule-item">📅 Third Saturday monthly</div>
+          <div class="schedule-item">⏰ 9:00 AM - 2:00 PM</div>
+          <div class="schedule-item">📍 Various community locations</div>
+          <div class="schedule-item">🎯 All volunteers welcome</div>
+        </div>
+        <div class="ministry-actions">
+          <a href="register.html?program_id=3" class="btn-join">Volunteer Today</a>
+          <a href="#" class="btn-contact">Learn More</a>
+        </div>
+      </div>
+
+      <div class="ministry-card">
+        <span class="ministry-icon">👶</span>
+        <h3 class="ministry-title">Children's Ministry</h3>
+        <p class="ministry-description">Nurturing young hearts and minds with age-appropriate Bible teaching, fun activities, and loving care. We create a safe and engaging environment where children can encounter God.</p>
+        <div class="ministry-leader">
+          <div class="leader-name">Sister Mary Osei</div>
+          <div class="leader-title">Children's Ministry Leader</div>
+        </div>
+        <div class="ministry-schedule">
+          <div class="schedule-item">📅 Every Sunday</div>
+          <div class="schedule-item">⏰ 10:00 AM - 11:30 AM</div>
+          <div class="schedule-item">📍 Children's Wing</div>
+          <div class="schedule-item">🎯 Ages 3-12</div>
+        </div>
+        <div class="ministry-actions">
+          <a href="#" class="btn-join">Volunteer with Kids</a>
+          <a href="#" class="btn-contact">Parent Resources</a>
+        </div>
+      </div>
+
+      <div class="ministry-card">
+        <span class="ministry-icon">🤝</span>
+        <h3 class="ministry-title">Hospitality Ministry</h3>
+        <p class="ministry-description">Creating a welcoming atmosphere for all who enter our doors. From greeting visitors to organizing fellowship events, we ensure everyone feels at home in God's house.</p>
+        <div class="ministry-leader">
+          <div class="leader-name">Sister Janet Boateng</div>
+          <div class="leader-title">Hospitality Coordinator</div>
+        </div>
+        <div class="ministry-schedule">
+          <div class="schedule-item">📅 Every Sunday & special events</div>
+          <div class="schedule-item">⏰ 9:00 AM onwards</div>
+          <div class="schedule-item">📍 Church entrance & fellowship areas</div>
+          <div class="schedule-item">🎯 Friendly faces needed!</div>
+        </div>
+        <div class="ministry-actions">
+          <a href="#" class="btn-join">Join Hospitality</a>
+          <a href="#" class="btn-contact">Get Involved</a>
+        </div>
+      </div>
+
+      <div class="ministry-card">
+        <span class="ministry-icon">👨‍👩‍👧‍👦</span>
+        <h3 class="ministry-title">Family Ministry</h3>
+        <p class="ministry-description">Strengthening families through biblical teaching, marriage enrichment, parenting classes, and family-focused events that bring generations together in faith.</p>
+        <div class="ministry-leader">
+          <div class="leader-name">Pastor & Mrs. Kwame</div>
+          <div class="leader-title">Family Ministry Leaders</div>
+        </div>
+        <div class="ministry-schedule">
+          <div class="schedule-item">📅 Second Sunday monthly</div>
+          <div class="schedule-item">⏰ 4:00 PM - 6:00 PM</div>
+          <div class="schedule-item">📍 Fellowship Hall</div>
+          <div class="schedule-item">🎯 All families</div>
+        </div>
+        <div class="ministry-actions">
+          <a href="#" class="btn-join">Join Family Events</a>
+          <a href="#" class="btn-contact">Counseling Resources</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="leadership-section">
+      <h2 style="text-align: center; color: var(--gold); font-size: 2.5rem; margin-bottom: 1rem;">Our Leadership</h2>
+      <p style="text-align: center; color: var(--gray); font-size: 1.2rem; margin-bottom: 3rem; max-width: 600px; margin-left: auto; margin-right: auto;">Meet the dedicated servants who guide and shepherd our church family with wisdom, love, and biblical truth.</p>
+      
+      <div class="pastors-grid">
+        <div class="pastor-card">
+          <div class="pastor-photo">👨‍💼</div>
+          <h4 class="pastor-name">Pastor Emmanuel Asante</h4>
+          <p class="pastor-role">Senior Pastor & Founder</p>
+          <p class="pastor-bio">Pastor Emmanuel has been faithfully serving God's people for over 20 years. His heart for worship, teaching, and building God's kingdom is evident in everything he does.</p>
+        </div>
+        
+        <div class="pastor-card">
+          <div class="pastor-photo">👩‍💼</div>
+          <h4 class="pastor-name">Pastor Grace Asante</h4>
+          <p class="pastor-role">Associate Pastor</p>
+          <p class="pastor-bio">Pastor Grace brings a passion for prayer, women's ministry, and community outreach. Her gentle spirit and wisdom bless our entire congregation.</p>
+        </div>
+        
+        <div class="pastor-card">
+          <div class="pastor-photo">👨‍🎓</div>
+          <h4 class="pastor-name">Pastor David Osei</h4>
+          <p class="pastor-role">Assistant Pastor</p>
+          <p class="pastor-bio">Pastor David oversees our discipleship programs and young adult ministry. His love for God's Word and evangelism inspires many to grow in their faith.</p>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer style="background: var(--dark); color: white; text-align: center; padding: 3rem; margin-top: 4rem;">
+    <h3 style="color: var(--gold); margin-bottom: 1rem;">Get Connected</h3>
+    <p style="margin-bottom: 1rem;">Find your place to serve, grow, and connect with others in our church family.</p>
+    <p>&copy; 2025 City of Gold International Ministries. All rights reserved.</p>
+    <p style="margin-top: 1rem;">Contact us: info@cityofgold.org | +233 XXX XXX XXX</p>
+  </footer>
+</body>
+</html>

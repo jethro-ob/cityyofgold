@@ -1,0 +1,770 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Member Management - City of Gold International Ministries</title>
+    <style>
+        :root {
+            --primary: #D4AF37;
+            --primary-dark: #B8941F;
+            --dark: #2C2C54;
+            --success: #4CAF50;
+            --error: #f44336;
+            --warning: #ff9800;
+            --light: #f8f9fa;
+            --border: #e0e0e0;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            overflow: hidden;
+        }
+
+        .header {
+            background: var(--dark);
+            color: white;
+            padding: 20px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .header h1 {
+            margin: 0;
+            font-size: 1.8rem;
+        }
+
+        .btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+        }
+
+        .btn-success {
+            background: var(--success);
+            color: white;
+        }
+
+        .btn-error {
+            background: var(--error);
+            color: white;
+        }
+
+        .toolbar {
+            padding: 20px 30px;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            gap: 15px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .search-box {
+            flex: 1;
+            min-width: 250px;
+            position: relative;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 12px 15px 12px 40px;
+            border: 2px solid var(--border);
+            border-radius: 8px;
+            font-size: 14px;
+        }
+
+        .search-box::before {
+            content: '🔍';
+            position: absolute;
+            left: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 16px;
+        }
+
+        .filter-select {
+            padding: 12px 15px;
+            border: 2px solid var(--border);
+            border-radius: 8px;
+            background: white;
+            cursor: pointer;
+        }
+
+        .stats-row {
+            padding: 20px 30px;
+            background: var(--light);
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        .stat-number {
+            font-size: 2rem;
+            font-weight: bold;
+            color: var(--primary);
+            margin-bottom: 5px;
+        }
+
+        .stat-label {
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        .members-grid {
+            display: grid;
+            gap: 20px;
+            padding: 30px;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+        }
+
+        .member-card {
+            background: white;
+            border: 2px solid var(--border);
+            border-radius: 12px;
+            padding: 20px;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .member-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+            border-color: var(--primary);
+        }
+
+        .member-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+
+        .member-avatar {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: var(--primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+
+        .member-info h3 {
+            margin: 0 0 5px 0;
+            color: var(--dark);
+        }
+
+        .member-info p {
+            margin: 0;
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        .member-details {
+            margin-bottom: 15px;
+        }
+
+        .detail-row {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin: 8px 0;
+            font-size: 0.9rem;
+        }
+
+        .detail-icon {
+            width: 20px;
+            text-align: center;
+        }
+
+        .ministries-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 5px;
+            margin: 15px 0;
+        }
+
+        .ministry-tag {
+            background: var(--primary);
+            color: white;
+            padding: 4px 8px;
+            border-radius: 15px;
+            font-size: 0.8rem;
+            white-space: nowrap;
+        }
+
+        .member-actions {
+            display: flex;
+            gap: 8px;
+            justify-content: flex-end;
+        }
+
+        .btn-sm {
+            padding: 6px 12px;
+            font-size: 0.8rem;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal.show {
+            display: flex;
+        }
+
+        .modal-content {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            width: 90%;
+            max-width: 600px;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 600;
+            color: var(--dark);
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid var(--border);
+            border-radius: 8px;
+            font-size: 14px;
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 80px;
+        }
+
+        .loading {
+            text-align: center;
+            padding: 40px;
+            color: #666;
+        }
+
+        .loading::before {
+            content: '⏳';
+            font-size: 2rem;
+            display: block;
+            margin-bottom: 10px;
+        }
+
+        @media (max-width: 768px) {
+            .toolbar {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            
+            .search-box {
+                min-width: 100%;
+            }
+            
+            .stats-row {
+                grid-template-columns: 1fr 1fr;
+            }
+            
+            .members-grid {
+                grid-template-columns: 1fr;
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>👥 Member Management</h1>
+            <div style="display: flex; gap: 10px;">
+                <button class="btn btn-primary" onclick="openAddMemberModal()">
+                    ➕ Add Member
+                </button>
+                <a href="index.html" class="btn" style="background: #6c757d; color: white;">
+                    🏠 Home
+                </a>
+            </div>
+        </div>
+
+        <div class="toolbar">
+            <div class="search-box">
+                <input type="text" id="searchInput" placeholder="Search members by name, email, or phone..." onkeyup="filterMembers()">
+            </div>
+            <select class="filter-select" id="ministryFilter" onchange="filterMembers()">
+                <option value="">All Ministries</option>
+                <option value="Youth Ministry">Youth Ministry</option>
+                <option value="Music Ministry">Music Ministry</option>
+                <option value="Children's Ministry">Children's Ministry</option>
+                <option value="Hospitality Ministry">Hospitality Ministry</option>
+                <option value="Outreach Ministry">Outreach Ministry</option>
+            </select>
+            <select class="filter-select" id="statusFilter" onchange="filterMembers()">
+                <option value="active">Active Members</option>
+                <option value="inactive">Inactive Members</option>
+                <option value="visitor">Visitors</option>
+            </select>
+            <button class="btn btn-success" onclick="exportMembers()">
+                📊 Export
+            </button>
+        </div>
+
+        <div class="stats-row">
+            <div class="stat-card">
+                <div class="stat-number" id="totalMembers">0</div>
+                <div class="stat-label">Total Members</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number" id="activeMembers">0</div>
+                <div class="stat-label">Active Members</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number" id="newThisMonth">0</div>
+                <div class="stat-label">New This Month</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number" id="ministryLeaders">0</div>
+                <div class="stat-label">Ministry Leaders</div>
+            </div>
+        </div>
+
+        <div id="membersContainer" class="loading">
+            Loading members...
+        </div>
+    </div>
+
+    <!-- Add/Edit Member Modal -->
+    <div id="memberModal" class="modal">
+        <div class="modal-content">
+            <h2 id="modalTitle">Add New Member</h2>
+            <form id="memberForm">
+                <div class="form-group">
+                    <label for="memberName">Full Name *</label>
+                    <input type="text" id="memberName" required>
+                </div>
+                <div class="form-group">
+                    <label for="memberEmail">Email Address *</label>
+                    <input type="email" id="memberEmail" required>
+                </div>
+                <div class="form-group">
+                    <label for="memberPhone">Phone Number</label>
+                    <input type="tel" id="memberPhone">
+                </div>
+                <div class="form-group">
+                    <label for="memberAddress">Address</label>
+                    <textarea id="memberAddress"></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="memberBirthDate">Birth Date</label>
+                    <input type="date" id="memberBirthDate">
+                </div>
+                <div class="form-group">
+                    <label for="memberStatus">Status</label>
+                    <select id="memberStatus">
+                        <option value="active">Active</option>
+                        <option value="inactive">Inactive</option>
+                        <option value="visitor">Visitor</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="memberNotes">Notes</label>
+                    <textarea id="memberNotes" placeholder="Any additional information about this member..."></textarea>
+                </div>
+                <div style="display: flex; gap: 10px; justify-content: flex-end; margin-top: 30px;">
+                    <button type="button" class="btn" style="background: #6c757d; color: white;" onclick="closeMemberModal()">
+                        Cancel
+                    </button>
+                    <button type="submit" class="btn btn-primary">
+                        💾 Save Member
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        let allMembers = [];
+        let currentEditingId = null;
+
+        // Initialize page
+        document.addEventListener('DOMContentLoaded', function() {
+            loadMembers();
+        });
+
+        async function loadMembers() {
+            try {
+                const response = await fetch('api/members.php');
+                if (!response.ok) {
+                    throw new Error(`HTTP error! status: ${response.status}`);
+                }
+                allMembers = await response.json();
+                renderMembers(allMembers);
+                updateStats();
+            } catch (error) {
+                console.error('Error loading members:', error);
+                document.getElementById('membersContainer').innerHTML = 
+                    '<div class="loading" style="color: #f44336;">❌ Failed to load members. Please refresh the page.</div>';
+            }
+        }
+
+        function renderMembers(members) {
+            const container = document.getElementById('membersContainer');
+            
+            if (members.length === 0) {
+                container.innerHTML = '<div class="loading">👥 No members found matching your criteria.</div>';
+                return;
+            }
+
+            container.innerHTML = '';
+            container.className = 'members-grid';
+
+            members.forEach(member => {
+                const memberCard = createMemberCard(member);
+                container.appendChild(memberCard);
+            });
+        }
+
+        function createMemberCard(member) {
+            const card = document.createElement('div');
+            card.className = 'member-card';
+            
+            const initials = member.name.split(' ').map(n => n[0]).join('').toUpperCase();
+            const ministries = member.ministries ? member.ministries.split(',') : [];
+            const joinDate = member.join_date ? new Date(member.join_date).toLocaleDateString() : 'Unknown';
+            
+            card.innerHTML = `
+                <div class="member-header">
+                    <div class="member-avatar">${initials}</div>
+                    <div class="member-info">
+                        <h3>${member.name}</h3>
+                        <p>Member since ${joinDate}</p>
+                    </div>
+                </div>
+                
+                <div class="member-details">
+                    <div class="detail-row">
+                        <span class="detail-icon">📧</span>
+                        <span>${member.email}</span>
+                    </div>
+                    ${member.phone ? `
+                    <div class="detail-row">
+                        <span class="detail-icon">📞</span>
+                        <span>${member.phone}</span>
+                    </div>
+                    ` : ''}
+                    <div class="detail-row">
+                        <span class="detail-icon">📊</span>
+                        <span>${member.registration_count} registrations</span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="detail-icon">📍</span>
+                        <span class="status-badge status-${member.status}">${member.status.charAt(0).toUpperCase() + member.status.slice(1)}</span>
+                    </div>
+                </div>
+                
+                ${ministries.length > 0 ? `
+                <div class="ministries-tags">
+                    ${ministries.map(ministry => `<span class="ministry-tag">${ministry.trim()}</span>`).join('')}
+                </div>
+                ` : ''}
+                
+                <div class="member-actions">
+                    <button class="btn btn-primary btn-sm" onclick="editMember(${member.id})">
+                        ✏️ Edit
+                    </button>
+                    <button class="btn btn-error btn-sm" onclick="deleteMember(${member.id}, '${member.name}')">
+                        🗑️ Remove
+                    </button>
+                </div>
+            `;
+            
+            return card;
+        }
+
+        function updateStats() {
+            const total = allMembers.length;
+            const active = allMembers.filter(m => m.status === 'active').length;
+            
+            // Calculate new this month
+            const thisMonth = new Date();
+            const newThisMonth = allMembers.filter(m => {
+                if (!m.join_date) return false;
+                const joinDate = new Date(m.join_date);
+                return joinDate.getMonth() === thisMonth.getMonth() && 
+                       joinDate.getFullYear() === thisMonth.getFullYear();
+            }).length;
+
+            document.getElementById('totalMembers').textContent = total;
+            document.getElementById('activeMembers').textContent = active;
+            document.getElementById('newThisMonth').textContent = newThisMonth;
+            document.getElementById('ministryLeaders').textContent = 'N/A'; // Would need role data
+        }
+
+        function filterMembers() {
+            const searchTerm = document.getElementById('searchInput').value.toLowerCase();
+            const ministryFilter = document.getElementById('ministryFilter').value;
+            const statusFilter = document.getElementById('statusFilter').value;
+
+            let filtered = allMembers.filter(member => {
+                const matchesSearch = !searchTerm || 
+                    member.name.toLowerCase().includes(searchTerm) ||
+                    member.email.toLowerCase().includes(searchTerm) ||
+                    (member.phone && member.phone.includes(searchTerm));
+
+                const matchesMinistry = !ministryFilter || 
+                    (member.ministries && member.ministries.includes(ministryFilter));
+
+                const matchesStatus = !statusFilter || member.status === statusFilter;
+
+                return matchesSearch && matchesMinistry && matchesStatus;
+            });
+
+            renderMembers(filtered);
+        }
+
+        function openAddMemberModal() {
+            document.getElementById('modalTitle').textContent = 'Add New Member';
+            document.getElementById('memberForm').reset();
+            currentEditingId = null;
+            document.getElementById('memberModal').classList.add('show');
+        }
+
+        function closeMemberModal() {
+            document.getElementById('memberModal').classList.remove('show');
+            currentEditingId = null;
+        }
+
+        async function editMember(id) {
+            const member = allMembers.find(m => m.id == id);
+            if (!member) return;
+
+            document.getElementById('modalTitle').textContent = 'Edit Member';
+            document.getElementById('memberName').value = member.name;
+            document.getElementById('memberEmail').value = member.email;
+            document.getElementById('memberPhone').value = member.phone || '';
+            document.getElementById('memberAddress').value = member.address || '';
+            document.getElementById('memberBirthDate').value = member.birth_date || '';
+            document.getElementById('memberStatus').value = member.status;
+            document.getElementById('memberNotes').value = member.notes || '';
+            
+            currentEditingId = id;
+            document.getElementById('memberModal').classList.add('show');
+        }
+
+        document.getElementById('memberForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            const formData = {
+                name: document.getElementById('memberName').value,
+                email: document.getElementById('memberEmail').value,
+                phone: document.getElementById('memberPhone').value,
+                address: document.getElementById('memberAddress').value,
+                birth_date: document.getElementById('memberBirthDate').value,
+                status: document.getElementById('memberStatus').value,
+                notes: document.getElementById('memberNotes').value
+            };
+
+            if (currentEditingId) {
+                formData.id = currentEditingId;
+            }
+
+            try {
+                const response = await fetch('api/members.php', {
+                    method: currentEditingId ? 'PUT' : 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(formData)
+                });
+
+                const result = await response.json();
+
+                if (response.ok) {
+                    closeMemberModal();
+                    loadMembers(); // Reload the member list
+                    showToast(currentEditingId ? 'Member updated successfully!' : 'Member added successfully!', 'success');
+                } else {
+                    showToast(result.error || 'An error occurred', 'error');
+                }
+            } catch (error) {
+                showToast('Network error occurred', 'error');
+            }
+        });
+
+        async function deleteMember(id, name) {
+            if (!confirm(`Are you sure you want to remove ${name} from the member list?`)) {
+                return;
+            }
+
+            try {
+                const response = await fetch('api/members.php', {
+                    method: 'DELETE',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ id })
+                });
+
+                if (response.ok) {
+                    loadMembers(); // Reload the member list
+                    showToast('Member removed successfully!', 'success');
+                } else {
+                    const result = await response.json();
+                    showToast(result.error || 'Failed to remove member', 'error');
+                }
+            } catch (error) {
+                showToast('Network error occurred', 'error');
+            }
+        }
+
+        function exportMembers() {
+            // Create CSV content
+            const headers = ['Name', 'Email', 'Phone', 'Status', 'Join Date', 'Ministries', 'Registrations'];
+            const csvContent = [headers.join(',')];
+            
+            allMembers.forEach(member => {
+                const row = [
+                    `"${member.name}"`,
+                    `"${member.email}"`,
+                    `"${member.phone || ''}"`,
+                    `"${member.status}"`,
+                    `"${member.join_date || ''}"`,
+                    `"${member.ministries || ''}"`,
+                    member.registration_count || 0
+                ];
+                csvContent.push(row.join(','));
+            });
+
+            // Download CSV
+            const blob = new Blob([csvContent.join('\n')], { type: 'text/csv' });
+            const url = window.URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `members_export_${new Date().toISOString().split('T')[0]}.csv`;
+            a.click();
+            window.URL.revokeObjectURL(url);
+            
+            showToast('Member data exported successfully!', 'success');
+        }
+
+        function showToast(message, type = 'info') {
+            // Simple toast notification
+            const toast = document.createElement('div');
+            toast.style.cssText = `
+                position: fixed;
+                top: 20px;
+                right: 20px;
+                padding: 15px 20px;
+                background: ${type === 'success' ? '#4CAF50' : type === 'error' ? '#f44336' : '#2196F3'};
+                color: white;
+                border-radius: 8px;
+                z-index: 10000;
+                font-weight: 600;
+                box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+                animation: slideInRight 0.3s ease;
+            `;
+            toast.textContent = message;
+            document.body.appendChild(toast);
+
+            setTimeout(() => {
+                toast.style.animation = 'slideOutRight 0.3s ease';
+                setTimeout(() => {
+                    document.body.removeChild(toast);
+                }, 300);
+            }, 3000);
+        }
+
+        // Add CSS for animations
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes slideInRight {
+                from { transform: translateX(100%); opacity: 0; }
+                to { transform: translateX(0); opacity: 1; }
+            }
+            @keyframes slideOutRight {
+                from { transform: translateX(0); opacity: 1; }
+                to { transform: translateX(100%); opacity: 0; }
+            }
+            .status-badge {
+                padding: 4px 8px;
+                border-radius: 12px;
+                font-size: 0.8rem;
+                font-weight: 600;
+            }
+            .status-active {
+                background: #e8f5e8;
+                color: #2e7d32;
+            }
+            .status-inactive {
+                background: #fff3e0;
+                color: #f57c00;
+            }
+            .status-visitor {
+                background: #e3f2fd;
+                color: #1976d2;
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+</body>
+</html>

@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Registration Count Debug</title>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 20px; }
+        .count-updated { color: #D4AF37; font-weight: bold; }
+        .debug { background: #f5f5f5; padding: 10px; margin: 10px 0; border-radius: 5px; }
+    </style>
+</head>
+<body>
+    <h1>Registration Count Debug Test</h1>
+    
+    <div class="debug">
+        <h3>Test Elements</h3>
+        <span class="reg-count" data-program-id="1">0</span> (Program 1)
+        <span class="reg-count" data-program-id="2">0</span> (Program 2)
+        <span class="reg-count" data-pid="1">0</span> (Program 1 - pid)
+    </div>
+    
+    <button onclick="testFetch()">Test Fetch Registration Counts</button>
+    <button onclick="testUpdate()">Test Manual Update</button>
+    
+    <div id="output" class="debug"></div>
+    
+    <script>
+    async function fetchRegistrationCounts() {
+        console.debug('Fetching registration counts...');
+        try {
+            const res = await fetch('api/registration_counts.php', { 
+                method: 'GET', 
+                cache: 'no-cache',
+                headers: {
+                    'Cache-Control': 'no-cache',
+                    'Pragma': 'no-cache'
+                }
+            });
+            if (!res.ok) {
+                console.warn('fetchRegistrationCounts failed with status:', res.status);
+                document.getElementById('output').innerHTML += '<p>API Error: ' + res.status + '</p>';
+                return;
+            }
+            const data = await res.json();
+            console.log('fetchRegistrationCounts response:', data);
+            document.getElementById('output').innerHTML += '<p>API Response: ' + JSON.stringify(data) + '</p>';
+            
+            // Update total registrations with animation
+            if (data && typeof data.total !== 'undefined') {
+                document.getElementById('output').innerHTML += '<p>Total: ' + data.total + '</p>';
+            }
+            
+            // Update individual program counts with animation
+            const counts = (data && data.counts) ? data.counts : {};
+            console.log('Processing counts:', counts);
+            Object.keys(counts).forEach(pid => {
+                const cnt = counts[pid];
+                // update badges that may use either data-pid or data-program-id attributes
+                const badges1 = document.querySelectorAll('.reg-count[data-pid="'+pid+'"]');
+                const badges2 = document.querySelectorAll('.reg-count[data-program-id="'+pid+'"]');
+                const allBadges = [...badges1, ...badges2];
+                
+                console.log('Found', allBadges.length, 'badges for program', pid);
+                document.getElementById('output').innerHTML += '<p>Found ' + allBadges.length + ' badges for program ' + pid + '</p>';
+                
+                allBadges.forEach(b => { 
+                    const oldValue = b.textContent;
+                    b.textContent = cnt;
+                    if (oldValue !== cnt.toString()) {
+                        b.classList.add('count-updated');
+                        setTimeout(() => b.classList.remove('count-updated'), 1000);
+                        console.log('Updated badge data-pid/program-id="'+pid+'" from "'+oldValue+'" to:', cnt);
+                        document.getElementById('output').innerHTML += '<p>Updated badge for program ' + pid + ' from "' + oldValue + '" to: ' + cnt + '</p>';
+                    } else {
+                        console.log('Badge for program', pid, 'already shows correct count:', cnt);
+                        document.getElementById('output').innerHTML += '<p>Badge for program ' + pid + ' already correct: ' + cnt + '</p>';
+                    }
+                });
+            });
+            
+        } catch (err) {
+            console.error('fetchRegistrationCounts error:', err);
+            document.getElementById('output').innerHTML += '<p>Error: ' + err.message + '</p>';
+        }
+    }
+    
+    function testFetch() {
+        document.getElementById('output').innerHTML = '<p>Testing fetch...</p>';
+        fetchRegistrationCounts();
+    }
+    
+    function testUpdate() {
+        document.getElementById('output').innerHTML = '<p>Manual update test...</p>';
+        document.querySelector('[data-program-id="1"]').textContent = '99';
+        document.querySelector('[data-program-id="2"]').textContent = '88';
+    }
+    </script>
+</body>
+</html>

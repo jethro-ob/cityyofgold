@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Programs - Church</title>
+  <link rel="stylesheet" href="site.css" />
+  <style>
+    .programs-page { padding:2rem; max-width:1200px; margin:0 auto; }
+    .programs-grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(300px, 1fr)); gap:1.5rem; margin-top:2rem; }
+    .program-card { background:#fff; border-radius:12px; padding:1.5rem; box-shadow:0 4px 20px rgba(0,0,0,0.06); transition:transform 0.2s, box-shadow 0.2s; }
+    .program-card:hover { transform:translateY(-2px); box-shadow:0 8px 30px rgba(0,0,0,0.1); }
+    .program-icon { font-size:2rem; margin-bottom:0.5rem; }
+    .program-name { font-size:1.25rem; font-weight:600; color:var(--gold); margin-bottom:0.5rem; }
+    .program-location { color:#666; margin-bottom:0.5rem; }
+    .program-count { background:var(--gold); color:#fff; padding:0.25rem 0.5rem; border-radius:20px; font-size:0.875rem; display:inline-block; }
+    .register-btn { background:var(--primary); color:#fff; border:none; padding:0.75rem 1.5rem; border-radius:8px; cursor:pointer; transition:background 0.2s; margin-top:1rem; width:100%; }
+    .register-btn:hover { background:var(--primary-dark); }
+    .loading { text-align:center; padding:2rem; color:#666; }
+    .error { background:#f8d7da; color:#721c24; padding:1rem; border-radius:8px; margin-bottom:1rem; }
+    @media (max-width:768px) { .programs-grid { grid-template-columns:1fr; } .programs-page { padding:1rem; } }
+  </style>
+</head>
+<body>
+  <main class="programs-page">
+    <h1 style="color:var(--gold); text-align:center;">Our Programs</h1>
+    <p style="text-align:center; color:#666; margin-bottom:2rem;">Join us for our upcoming programs and events.</p>
+    <div id="programsContainer">
+      <div class="loading">Loading programs...</div>
+    </div>
+  </main>
+
+  <script>
+    let programs = [];
+    let registrationCounts = {};
+
+    async function loadPrograms() {
+      try {
+        const res = await fetch('api/public_programs.php');
+        if (!res.ok) throw new Error('Failed to load programs');
+        programs = await res.json();
+        console.log('Loaded programs:', programs);
+        renderPrograms();
+      } catch (e) {
+        console.error('Error loading programs:', e);
+        document.getElementById('programsContainer').innerHTML = '<div class="error">Failed to load programs. Please try again later.</div>';
+      }
+    }
+
+    async function loadRegistrationCounts() {
+      try {
+        const res = await fetch('api/registration_counts.php');
+        if (res.ok) {
+          const data = await res.json();
+          registrationCounts = data.counts || {};
+          renderPrograms();
+        }
+      } catch (e) {
+        console.error('Error loading registration counts:', e);
+      }
+    }
+
+    function renderPrograms() {
+      const container = document.getElementById('programsContainer');
+      if (programs.length === 0) {
+        container.innerHTML = '<div class="loading">No programs available at the moment.</div>';
+        return;
+      }
+      
+      const grid = document.createElement('div');
+      grid.className = 'programs-grid';
+      
+      grid.innerHTML = programs.map(p => `
+        <div class="program-card">
+          <div class="program-icon">${p.icon || '📅'}</div>
+          <div class="program-name">${escapeHtml(p.name || 'Untitled Program')}</div>
+          <div class="program-location">📍 ${escapeHtml(p.location || 'Location TBA')}</div>
+          <div class="program-count reg-count" data-program-id="${p.id}">${registrationCounts[p.id] || p.registration_count || 0} registered</div>
+          <button class="register-btn" onclick="registerForProgram(${p.id})">Register Now</button>
+        </div>
+      `).join('');
+      
+      container.innerHTML = '';
+      container.appendChild(grid);
+    }
+    
+    function escapeHtml(text) {
+      const div = document.createElement('div');
+      div.textContent = text;
+      return div.innerHTML;
+    }
+
+    function registerForProgram(programId) {
+      window.location.href = `register.html?program_id=${programId}`;
+    }
+
+    // Real-time updates every 30 seconds
+    function startRealTimeUpdates() {
+      setInterval(() => {
+        loadRegistrationCounts();
+      }, 30000);
+    }
+
+    // Initial load
+    loadPrograms();
+    loadRegistrationCounts();
+    startRealTimeUpdates();
+  </script>
+</body>
+</html>

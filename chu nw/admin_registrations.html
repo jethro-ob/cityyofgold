@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Admin — Registrations</title>
+  <link rel="stylesheet" href="site.css" />
+  <style>
+    .admin-wrap { max-width:1100px;margin:3rem auto;padding:1rem; }
+    table { width:100%; border-collapse:collapse; }
+    th,td { padding:8px 10px; border-bottom:1px solid #eee; text-align:left; }
+    .toolbar { display:flex;gap:8px;align-items:center;justify-content:space-between;margin-bottom:1rem; }
+    .search { padding:6px 8px;border-radius:6px;border:1px solid #ccc;width:320px; }
+    .btn { padding:8px 12px;border-radius:8px;border:none;cursor:pointer;background:var(--gold);color:#fff;font-weight:700; }
+    .muted { color:var(--gray); }
+    /* Toast styles */
+    .toast-container { position:fixed; right:16px; bottom:18px; z-index:9999; display:flex; flex-direction:column; gap:8px; }
+    .toast { min-width:220px; max-width:360px; padding:10px 14px; border-radius:8px; color:#fff; box-shadow:0 6px 18px rgba(0,0,0,0.12); opacity:0; transform:translateY(8px); transition:opacity .22s ease, transform .22s ease; font-weight:600; }
+    .toast.show { opacity:1; transform:translateY(0); }
+    .toast.success { background:linear-gradient(90deg,#2ecc71,#27ae60); }
+    .toast.error { background:linear-gradient(90deg,#e74c3c,#c0392b); }
+    td.notes-cell { white-space:pre-wrap; }
+    td.editing { outline:2px solid rgba(0,0,0,0.06); background:#fffdf5; }
+  </style>
+</head>
+<body>
+  <div class="admin-wrap">
+    <h2>Registrations</h2>
+    <div class="toolbar">
+      <div>
+        <input id="q" class="search" placeholder="Search name or email..." />
+        <button id="btnSearch" class="btn" style="background:var(--dark);">Search</button>
+        <button id="btnRefresh" class="btn">Refresh</button>
+      </div>
+      <div>
+        <button id="btnExport" class="btn">Export CSV</button>
+        <button id="btnClear" class="btn" style="background:#c94d4d;">Clear All</button>
+      </div>
+    </div>
+
+    <div id="status" class="muted">Loading...</div>
+  <div id="toastContainer" class="toast-container" aria-live="polite" aria-atomic="true"></div>
+      <div style="overflow:auto;margin-top:12px;">
+      <table id="regsTable">
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Program</th>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Phone</th>
+            <th>Attendees</th>
+            <th>When</th>
+            <th>Notes</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </div>
+
+  <script>
+    function showToast(message, type = 'error', duration = 6000) {
+      try {
+        const container = document.getElementById('toastContainer');
+        const t = document.createElement('div');
+        t.className = 'toast ' + (type === 'success' ? 'success' : 'error');
+        t.textContent = message;
+        container.appendChild(t);
+        // force reflow to enable transition
+        void t.offsetWidth;
+        t.classList.add('show');
+        setTimeout(() => { t.classList.remove('show'); setTimeout(()=>t.remove(), 250); }, duration);
+      } catch (e) { console.warn('Toast failed', e); }
+    }
+
+    async function fetchRegs() {
+      document.getElementById('status').textContent = 'Loading...';
+      try {
+        const res = await fetch('api/registrations.php', { method: 'GET', credentials: 'include' });
+        if (res.status === 401) {
+          document.getElementById('status').textContent = 'Unauthorized — please log in as an admin.';
+          return [];
+        }
+        if (!res.ok) throw new Error('Failed');
+        const data = await res.json();
+        document.getElementById('status').textContent = `Loaded ${data.length} registrations`;
+        return data;
+      } catch (e) {
+        document.getElementById('status').textContent = 'Failed to load registrations';
+        return [];
+      }
+    }
+
+    function renderRows(rows) {
+      const tbody = document.querySelector('#regsTable tbody');
+      tbody.innerHTML = '';
+      rows.forEach((r, idx) => {
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td>${r.id || ''}</td>
+          <td>${r.program_id === null ? '' : (r.program_id || '')}</td>
+          <td>${escapeHtml(r.name || '')}</td>
+          <td>${escapeHtml(r.email || '')}</td>
+          <td>${escapeHtml(r.phone || '')}</td>
+          <td>${r.attendees || ''}</td>
+          <td>${r.created_at || ''}</td>
+          <td data-id="${r.id}" data-field="notes" class="notes-cell">${escapeHtml(r.notes || '')}</td>
+          <td><button class="btn btn-delete" data-id="${r.id}">Delete</button></td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    function escapeHtml(s) { return String(s).replace(/[&"'<>]/g, c => ({'&':'&amp;','"':'&quot;',"'":'&#39;','<':'&lt;','>':'&gt;'}[c])); }
+
+    function toCSV(rows) {
+      if (!rows || rows.length === 0) return '';
+      // Ensure consistent columns (include notes)
+      const baseKeys = Object.keys(rows[0]);
+      const keysSet = new Set(baseKeys);
+      if (!keysSet.has('notes')) keysSet.add('notes');
+      const keys = Array.from(keysSet);
+      const lines = [keys.join(',')];
+      for (const r of rows) {
+        const vals = keys.map(k => '"' + (String(r[k] ?? '')).replace(/"/g,'""') + '"');
+        lines.push(vals.join(','));
+      }
+      return lines.join('\n');
+    }
+
+    async function init() {
+      let rows = await fetchRegs();
+      // normalize notes field so export always has it
+      rows = rows.map(r => ({ ...r, notes: r.notes || '' }));
+      renderRows(rows);
+
+      document.getElementById('btnRefresh').addEventListener('click', async ()=>{ rows = await fetchRegs(); renderRows(rows); });
+      document.getElementById('btnSearch').addEventListener('click', ()=>{
+        const q = (document.getElementById('q').value || '').toLowerCase().trim();
+        if (!q) return renderRows(rows);
+        const filtered = rows.filter(r => (r.name||'').toLowerCase().includes(q) || (r.email||'').toLowerCase().includes(q));
+        renderRows(filtered);
+      });
+
+      document.getElementById('btnExport').addEventListener('click', ()=>{
+        const csv = toCSV(rows);
+        const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a'); a.href = url; a.download = 'registrations_export.csv'; document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url);
+      });
+
+      // handle delete button clicks and inline notes edits
+      document.getElementById('regsTable').addEventListener('click', async function(e){
+        const btn = e.target.closest && e.target.closest('.btn-delete');
+        if (!btn) return;
+        const id = btn.getAttribute('data-id');
+        if (!confirm('Delete registration id='+id+'?')) return;
+        try {
+          const res = await fetch('api/registrations.php', { method: 'DELETE', credentials: 'include', headers: { 'Content-Type':'application/json' }, body: JSON.stringify({ id: id }) });
+          const data = await res.json().catch(()=>null);
+          if (res.ok && data && data.success) {
+            rows = rows.filter(r=>String(r.id)!==String(id));
+            renderRows(rows);
+            document.getElementById('status').textContent = 'Deleted '+id;
+          } else {
+            alert('Failed to delete');
+          }
+        } catch (err) { alert('Failed to delete'); }
+      });
+
+      // double-click to edit notes, save on blur or Enter
+      document.getElementById('regsTable').addEventListener('dblclick', function(e){
+        const td = e.target.closest && e.target.closest('td[data-field="notes"]');
+        if (!td) return;
+        td.contentEditable = 'true';
+        td.classList.add('editing');
+        td.focus();
+        // place caret at end
+        const range = document.createRange(); const sel = window.getSelection(); range.selectNodeContents(td); range.collapse(false); sel.removeAllRanges(); sel.addRange(range);
+      });
+
+      // save on blur or Enter
+      document.getElementById('regsTable').addEventListener('keydown', async function(e){
+        if (e.key === 'Enter') {
+          const td = e.target.closest && e.target.closest('td[data-field="notes"]');
+          if (!td) return;
+          e.preventDefault();
+          td.blur();
+        }
+      });
+
+      document.getElementById('regsTable').addEventListener('blur', async function(e){
+        const td = e.target.closest && e.target.closest('td[data-field="notes"]');
+        if (!td) return;
+        if (td.contentEditable !== 'true') return;
+        td.contentEditable = 'false';
+        td.classList.remove('editing');
+        const id = td.getAttribute('data-id');
+        const newNotes = td.textContent.trim();
+        try {
+          const res = await fetch('api/registrations.php', { method: 'PUT', credentials: 'include', headers: { 'Content-Type':'application/json' }, body: JSON.stringify({ id: id, notes: newNotes }) });
+          const data = await res.json().catch(()=>null);
+            if (res.ok && data && data.success) {
+              // update local rows
+              rows = rows.map(r => (String(r.id) === String(id) ? { ...r, notes: newNotes } : r));
+              document.getElementById('status').textContent = 'Saved notes for '+id;
+              showToast('Saved notes', 'success', 2500);
+            } else {
+              const msg = (data && (data.error || data.message)) ? (data.error || data.message) : 'Failed to save notes';
+              showToast(msg, 'error', 8000);
+            }
+        } catch (err) { alert('Failed to save notes'); }
+      }, true);
+
+      document.getElementById('btnClear').addEventListener('click', async ()=>{
+        if (!confirm('This will DELETE all registrations. Are you sure?')) return;
+        try {
+          // call backup_and_clear_registrations.php for safe backup then clear
+          const res = await fetch('tools/backup_and_clear_registrations.php');
+          // After clearing, refresh
+          rows = await fetchRegs(); renderRows(rows);
+          alert('Cleared registrations and wrote backup (if permitted on server).');
+        } catch (e) { alert('Failed to clear'); }
+      });
+    }
+
+    init();
+  </script>
+</body>
+</html>

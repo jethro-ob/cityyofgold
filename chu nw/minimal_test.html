@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Minimal Count Test</title>
+    <style>
+        body { font-family: Arial; margin: 20px; }
+        .reg-count { background: blue; color: white; padding: 5px 10px; margin: 5px; display: inline-block; }
+        #log { background: #f5f5f5; padding: 10px; white-space: pre-wrap; font-family: monospace; }
+    </style>
+</head>
+<body>
+    <h1>Minimal Registration Count Test</h1>
+    
+    <div>
+        <span class="reg-count" data-program-id="1">0</span> Program 1 (data-program-id)
+        <span class="reg-count" data-pid="1">0</span> Program 1 (data-pid)
+        <span class="reg-count" data-program-id="2">0</span> Program 2 (data-program-id)
+        <span class="reg-count" data-pid="2">0</span> Program 2 (data-pid)
+    </div>
+    
+    <div id="totalRegistrations">0</div>
+    
+    <button onclick="runTest()">Run Fetch Test</button>
+    <button onclick="clearLog()">Clear Log</button>
+    
+    <div id="log"></div>
+
+    <script>
+        function log(msg) {
+            console.log(msg);
+            document.getElementById('log').textContent += new Date().toISOString() + ': ' + msg + '\n';
+        }
+        
+        function clearLog() {
+            document.getElementById('log').textContent = '';
+        }
+        
+        async function runTest() {
+            log('=== STARTING MINIMAL TEST ===');
+            
+            try {
+                log('Making fetch request to api/registration_counts.php...');
+                const res = await fetch('api/registration_counts.php', { 
+                    method: 'GET', 
+                    cache: 'no-cache',
+                    headers: {
+                        'Cache-Control': 'no-cache',
+                        'Pragma': 'no-cache'
+                    }
+                });
+                
+                log('Response status: ' + res.status + ' ' + res.statusText);
+                
+                if (!res.ok) {
+                    log('ERROR: Response not OK');
+                    return;
+                }
+                
+                const data = await res.json();
+                log('Response data: ' + JSON.stringify(data));
+                
+                // Update total
+                if (data && typeof data.total !== 'undefined') {
+                    const totalEl = document.getElementById('totalRegistrations');
+                    if (totalEl) {
+                        const oldValue = totalEl.textContent;
+                        totalEl.textContent = data.total;
+                        log('Updated total from "' + oldValue + '" to: ' + data.total);
+                    } else {
+                        log('ERROR: Total element not found');
+                    }
+                }
+                
+                // Update individual counts
+                const counts = (data && data.counts) ? data.counts : {};
+                log('Processing counts: ' + JSON.stringify(counts));
+                
+                Object.keys(counts).forEach(pid => {
+                    const cnt = counts[pid];
+                    const badges1 = document.querySelectorAll('.reg-count[data-pid="'+pid+'"]');
+                    const badges2 = document.querySelectorAll('.reg-count[data-program-id="'+pid+'"]');
+                    const allBadges = [...badges1, ...badges2];
+                    
+                    log('Found ' + allBadges.length + ' badges for program ' + pid);
+                    
+                    allBadges.forEach((b, i) => { 
+                        const oldValue = b.textContent;
+                        b.textContent = cnt;
+                        log('Updated badge ' + i + ' for program ' + pid + ' from "' + oldValue + '" to: ' + cnt);
+                    });
+                });
+                
+                log('=== TEST COMPLETE ===');
+                
+            } catch (err) {
+                log('ERROR: ' + err.message);
+                log('ERROR Stack: ' + err.stack);
+            }
+        }
+        
+        // Auto-run test on page load
+        window.addEventListener('load', function() {
+            log('Page loaded, running auto-test...');
+            setTimeout(runTest, 500);
+        });
+    </script>
+</body>
+</html>

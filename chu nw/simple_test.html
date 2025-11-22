@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simple Count Test</title>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 20px; }
+        .count-display { 
+            background: #007bff; 
+            color: white; 
+            padding: 10px 20px; 
+            margin: 10px; 
+            border-radius: 5px; 
+            display: inline-block;
+            font-weight: bold;
+        }
+        button { 
+            padding: 10px 20px; 
+            margin: 5px; 
+            background: #28a745; 
+            color: white; 
+            border: none; 
+            border-radius: 5px; 
+            cursor: pointer; 
+        }
+        #log { 
+            background: #f8f9fa; 
+            border: 1px solid #dee2e6; 
+            padding: 15px; 
+            margin: 20px 0; 
+            border-radius: 5px; 
+            white-space: pre-wrap; 
+            font-family: monospace;
+            max-height: 400px;
+            overflow-y: auto;
+        }
+    </style>
+</head>
+<body>
+    <h1>Registration Count Test</h1>
+    
+    <div>
+        <div class="count-display">Total: <span id="totalRegistrations">0</span></div>
+        <div class="count-display">Program 1: <span class="reg-count" data-program-id="1">0</span></div>
+        <div class="count-display">Program 2: <span class="reg-count" data-program-id="2">0</span></div>
+        <div class="count-display">Program 3: <span class="reg-count" data-program-id="3">0</span></div>
+    </div>
+    
+    <div>
+        <button onclick="updateCounts()">Update Counts</button>
+        <button onclick="clearLog()">Clear Log</button>
+        <button onclick="testAPI()">Test API Direct</button>
+    </div>
+    
+    <div id="log"></div>
+
+    <script>
+        function log(message) {
+            const logEl = document.getElementById('log');
+            const timestamp = new Date().toISOString();
+            logEl.textContent += `[${timestamp}] ${message}\n`;
+            logEl.scrollTop = logEl.scrollHeight;
+            console.log(message);
+        }
+        
+        function clearLog() {
+            document.getElementById('log').textContent = '';
+        }
+        
+        async function testAPI() {
+            log('Testing API directly...');
+            try {
+                const response = await fetch('api/registration_counts.php');
+                log(`API Response Status: ${response.status}`);
+                log(`API Response Headers: ${JSON.stringify([...response.headers.entries()])}`);
+                
+                const text = await response.text();
+                log(`API Response Text: ${text}`);
+                
+                const data = JSON.parse(text);
+                log(`API Response Parsed: ${JSON.stringify(data, null, 2)}`);
+                
+            } catch (error) {
+                log(`API Test Error: ${error.message}`);
+            }
+        }
+        
+        async function updateCounts() {
+            log('Starting count update...');
+            
+            try {
+                log('Fetching registration counts from API...');
+                const response = await fetch('api/registration_counts.php', {
+                    method: 'GET',
+                    cache: 'no-cache',
+                    headers: {
+                        'Cache-Control': 'no-cache',
+                        'Pragma': 'no-cache'
+                    }
+                });
+                
+                log(`Response status: ${response.status}`);
+                
+                if (!response.ok) {
+                    throw new Error(`HTTP error! status: ${response.status}`);
+                }
+                
+                const data = await response.json();
+                log(`API returned data: ${JSON.stringify(data)}`);
+                
+                // Update total
+                if (data && typeof data.total !== 'undefined') {
+                    const totalEl = document.getElementById('totalRegistrations');
+                    if (totalEl) {
+                        const oldValue = totalEl.textContent;
+                        totalEl.textContent = data.total;
+                        log(`Updated total from "${oldValue}" to "${data.total}"`);
+                    } else {
+                        log('ERROR: totalRegistrations element not found');
+                    }
+                }
+                
+                // Update individual counts
+                if (data && data.counts) {
+                    log('Processing individual program counts...');
+                    Object.keys(data.counts).forEach(programId => {
+                        const count = data.counts[programId];
+                        const elements = document.querySelectorAll(`.reg-count[data-program-id="${programId}"]`);
+                        log(`Found ${elements.length} elements for program ${programId}`);
+                        
+                        elements.forEach((el, index) => {
+                            const oldValue = el.textContent;
+                            el.textContent = count;
+                            log(`Updated element ${index} for program ${programId} from "${oldValue}" to "${count}"`);
+                        });
+                        
+                        if (elements.length === 0) {
+                            log(`WARNING: No elements found for program ${programId}`);
+                        }
+                    });
+                }
+                
+                log('Count update completed successfully!');
+                
+            } catch (error) {
+                log(`Error updating counts: ${error.message}`);
+                log(`Error stack: ${error.stack}`);
+            }
+        }
+        
+        // Auto-run on page load
+        window.addEventListener('load', function() {
+            log('Page loaded, running initial update...');
+            setTimeout(updateCounts, 500);
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Registration Count Test Results</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        .test-section { border: 1px solid #ddd; margin: 10px 0; padding: 15px; border-radius: 5px; }
+        .success { border-color: green; background-color: #f0fff0; }
+        .error { border-color: red; background-color: #fff0f0; }
+        button { margin: 5px; padding: 10px; background: #007bff; color: white; border: none; border-radius: 3px; cursor: pointer; }
+        .count { font-weight: bold; color: #333; }
+        .badge { background: #007bff; color: white; padding: 5px 10px; border-radius: 15px; margin: 5px; display: inline-block; }
+    </style>
+</head>
+<body>
+    <h1>Registration System Status</h1>
+    
+    <div class="test-section success">
+        <h3>✅ Issues Fixed</h3>
+        <ul>
+            <li><strong>Registration Count Updates:</strong> Now uses single, consistent function <code>updateRegistrationCounts()</code></li>
+            <li><strong>Immediate DOM Updates:</strong> Counts update immediately after successful registration</li>
+            <li><strong>Visual Feedback:</strong> Added CSS animations for count changes</li>
+            <li><strong>Error Handling:</strong> Improved error handling in registration flow with loading states</li>
+            <li><strong>Consistent Attributes:</strong> Support for both <code>data-pid</code> and <code>data-program-id</code></li>
+        </ul>
+    </div>
+    
+    <div class="test-section">
+        <h3>Current Registration Counts</h3>
+        <div id="countDisplay">Loading...</div>
+        <button onclick="testCounts()">Refresh Counts</button>
+        <button onclick="testRegistration()">Test Registration Flow</button>
+    </div>
+    
+    <div class="test-section">
+        <h3>Debug Console</h3>
+        <pre id="console" style="background: #f5f5f5; padding: 10px; max-height: 200px; overflow-y: auto;"></pre>
+        <button onclick="clearConsole()">Clear</button>
+    </div>
+
+    <script>
+        function log(msg) {
+            const console = document.getElementById('console');
+            console.textContent += new Date().toISOString() + ': ' + msg + '\n';
+            console.scrollTop = console.scrollHeight;
+        }
+        
+        function clearConsole() {
+            document.getElementById('console').textContent = '';
+        }
+        
+        async function testCounts() {
+            log('Testing registration counts API...');
+            try {
+                const response = await fetch('api/registration_counts.php');
+                const data = await response.json();
+                
+                log('API Response: ' + JSON.stringify(data));
+                
+                let html = '<div class="count">Total Registrations: ' + data.total + '</div>';
+                if (data.counts) {
+                    Object.entries(data.counts).forEach(([pid, count]) => {
+                        html += '<div class="badge">Program ' + pid + ': ' + count + '</div>';
+                    });
+                }
+                document.getElementById('countDisplay').innerHTML = html;
+                
+                log('✅ Counts loaded successfully');
+            } catch (error) {
+                log('❌ Error loading counts: ' + error.message);
+                document.getElementById('countDisplay').innerHTML = '<div style="color:red;">Error loading counts</div>';
+            }
+        }
+        
+        function testRegistration() {
+            alert('To test registration:\n\n1. Go to the main page (index.html)\n2. Click on a "Register" button\n3. Fill out the form\n4. Submit registration\n5. Watch the console for debug messages\n6. Verify counts update immediately\n\nYou can also run debugCounts() in the browser console on the main page for detailed debugging.');
+        }
+        
+        // Auto-load on page start
+        testCounts();
+    </script>
+</body>
+</html>

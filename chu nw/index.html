@@ -1,0 +1,3567 @@
+       
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="stylesheet" href="site.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>City of Gold International Ministries - Friends & Partners Impartation Conference 2025</title>
+    <meta name="description" content="Join City of Gold International Ministries for the Friends & Partners Impartation Conference 2025. Experience divine impartation, powerful worship, and transformative Word in Accra, Ghana.">
+    <meta name="keywords" content="City of Gold Ministries, Christian church, Ghana, Accra, worship, gospel, Friends & Partners Conference, divine impartation">
+    <meta name="author" content="City of Gold International Ministries">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://cityofgold.org">
+    <!-- SVG favicon (modern browsers) with PNG fallback for older browsers -->
+    <link rel="icon" href="images/logo.svg" type="image/svg+xml">
+    <link rel="icon" href="images/favicon.png" type="image/png">
+    <link rel="apple-touch-icon" href="images/logo.svg">
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://cityofgold.org">
+    <meta property="og:title" content="City of Gold International Ministries - Friends & Partners Impartation Conference 2025">
+    <meta property="og:description" content="Join us for an extraordinary gathering of friends and partners for divine impartation, powerful worship, and transformative Word.">
+    <meta property="og:image" content="https://cityofgold.org/images/og-image.jpg">
+
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:url" content="https://cityofgold.org">
+    <meta property="twitter:title" content="City of Gold International Ministries - Friends & Partners Impartation Conference 2025">
+    <meta property="twitter:description" content="Join us for an extraordinary gathering of friends and partners for divine impartation, powerful worship, and transformative Word.">
+    <meta property="twitter:image" content="https://cityofgold.org/images/twitter-image.jpg">
+    <style>
+        /* Gallery styles (professional, responsive, accessible) */
+        .gallery-wrapper {
+            max-width: 1100px;
+            margin: 1.5rem auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 1rem;
+            align-items: stretch;
+        }
+        .gallery-card {
+            overflow: hidden;
+            border-radius: 12px;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.06);
+            background: #fff;
+            display: flex;
+            flex-direction: column;
+        }
+        .gallery-card figure {
+            margin: 0; /* reset */
+            display: block;
+        }
+        .gallery-card img {
+            width: 100%;
+            height: 320px;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.6s cubic-bezier(.2,.8,.2,1);
+        }
+        .gallery-card:hover img {
+            transform: scale(1.04);
+        }
+        .gallery-caption {
+            padding: 0.8rem 1rem;
+            font-size: 0.95rem;
+            color: var(--dark);
+            background: linear-gradient(180deg, rgba(255,255,255,0.9), rgba(255,255,255,0.95));
+        }
+        .gallery-caption strong { display:block; color: var(--gold); margin-bottom: 0.25rem; }
+        @media (max-width:600px) {
+            .gallery-card img { height: 220px; }
+        }
+
+        /* Loading count indicator */
+        .loading-count {
+            opacity: 0.6;
+            animation: loadingPulse 1.5s infinite;
+        }
+        
+        @keyframes loadingPulse {
+            0%, 100% { opacity: 0.6; }
+            50% { opacity: 1; }
+        }
+
+        /* Count update animations */
+        .count-updated {
+            animation: countPulse 0.6s ease-in-out;
+            background-color: #4CAF50 !important;
+            color: white !important;
+        }
+        
+        .loading-count {
+            animation: loadingPulse 1.5s ease-in-out infinite;
+            color: #999 !important;
+        }
+        
+        @keyframes countPulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+        
+        @keyframes loadingPulse {
+            0%, 100% { opacity: 0.5; }
+            50% { opacity: 1; }
+        }
+        
+        .loading-spinner {
+            display: inline-block;
+            width: 1em;
+            height: 1em;
+            border: 2px solid #f4f4f4;
+            border-top: 2px solid #C9B037;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin-right: 0.5em;
+            vertical-align: middle;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Tooltip for admin actions */
+        .admin-tooltip {
+            position: absolute;
+            background: rgba(212,175,55,0.95);
+            color: #fff;
+            padding: 6px 14px;
+            border-radius: 8px;
+            font-size: 0.98em;
+            box-shadow: 0 2px 12px rgba(212,175,55,0.18);
+            z-index: 9999;
+            pointer-events: none;
+            transition: opacity 0.2s;
+        }
+
+        /* Floating action button for quick add */
+        .fab-add-program {
+            position: fixed;
+            bottom: 2.2rem;
+            right: 2.2rem;
+            background: linear-gradient(135deg, var(--gold), var(--cream));
+            color: var(--dark);
+            border-radius: 50%;
+            width: 62px;
+            height: 62px;
+            box-shadow: 0 6px 24px rgba(212,175,55,0.18);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.2rem;
+            cursor: pointer;
+            border: none;
+            z-index: 1002;
+            transition: box-shadow 0.2s, transform 0.2s;
+        }
+        .fab-add-program:hover {
+            box-shadow: 0 12px 40px rgba(212,175,55,0.28);
+            transform: scale(1.08);
+        }
+        /* Glassmorphism and gradients for admin panel */
+        #adminPanel > div, #registerModal > div, #adminLoginModal > div {
+            background: rgba(255,255,255,0.85);
+            backdrop-filter: blur(18px) saturate(160%);
+            box-shadow: 0 8px 32px rgba(212,175,55,0.18);
+            border: 1.5px solid rgba(212,175,55,0.13);
+        }
+        .admin-panel-card {
+            background: linear-gradient(135deg, var(--cream) 60%, var(--light-gold) 100%);
+            box-shadow: 0 4px 24px rgba(212,175,55,0.10);
+            border: 1.5px solid rgba(212,175,55,0.13);
+            transition: box-shadow 0.3s, transform 0.3s;
+        }
+        .admin-panel-card:hover {
+            box-shadow: 0 12px 40px rgba(212,175,55,0.18);
+            transform: translateY(-4px) scale(1.03);
+        }
+
+        /* Animated icons for actions */
+        .admin-action-btn {
+            transition: transform 0.2s;
+        }
+        .admin-action-btn:hover {
+            transform: scale(1.18) rotate(-8deg);
+        }
+
+        /* Custom scrollbar styling */
+        ::-webkit-scrollbar {
+            width: 10px;
+            background: var(--cream);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(135deg, var(--gold), var(--dark-gold));
+            border-radius: 8px;
+        }
+        /* Admin tab active highlight */
+        .admin-tab-btn.active {
+            background: var(--dark-gold) !important;
+            color: var(--white) !important;
+            box-shadow: 0 2px 12px rgba(212,175,55,0.12);
+        }
+
+        /* Card and button hover effects */
+        .event-card, .past-event-card, .stat-item, .admin-panel-card {
+            transition: box-shadow 0.3s, transform 0.3s;
+        }
+        .event-card:hover, .past-event-card:hover, .stat-item:hover, .admin-panel-card:hover {
+            box-shadow: 0 8px 32px rgba(212,175,55,0.18);
+            transform: translateY(-4px) scale(1.02);
+        }
+        .btn:hover, .admin-tab-btn:hover {
+            filter: brightness(1.08);
+            box-shadow: 0 2px 12px rgba(212,175,55,0.12);
+        }
+
+        /* Improved spacing and font sizes for admin panel */
+        #adminPanel h2, #adminPanel h3 {
+            margin-bottom: 1.2rem;
+        }
+        #adminPanel .btn, #adminPanel .admin-tab-btn {
+            margin-bottom: 0.2rem;
+        }
+        #adminPanel .admin-panel-card {
+            margin-bottom: 1.2rem;
+            padding: 1.2rem;
+            border-radius: 12px;
+            border: 1px solid var(--gold);
+            background: var(--cream);
+        }
+        /* Animated modal transitions */
+        .modal {
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.4s ease, visibility 0s linear 0.4s;
+        }
+        .modal.show {
+            visibility: visible;
+            opacity: 1;
+            transition-delay: 0s;
+        }
+        .modal > .modal-content {
+            transform: scale(0.95);
+            transition: transform 0.3s ease;
+        }
+        .modal.show > .modal-content {
+            transform: scale(1);
+        }
+
+        @media (max-width: 600px) {
+            #adminPanel > div,
+            #registerModal > div,
+            #adminLoginModal > div {
+                max-width: 98vw !important;
+                padding: 1.2rem 0.5rem !important;
+            }
+            .admin-tab-btn {
+                font-size: 0.95rem !important;
+                padding: 0.5rem 0.8rem !important;
+            }
+            #adminTabContent > div {
+                font-size: 0.98rem !important;
+            }
+        }
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --gold: #D4AF37;
+            --dark-gold: #B8973F;
+            --light-gold: #F5E6D3;
+            --cream: #FFF8F0;
+            --dark: #1A1611;
+            --dark-blue: #0F1419;
+            --white: #FFFFFF;
+            --gray: #6B7280;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            color: var(--dark);
+            overflow-x: hidden;
+            background: var(--white);
+        }
+
+        /* Navigation with Glassmorphism */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(20px) saturate(180%);
+            -webkit-backdrop-filter: blur(20px) saturate(180%);
+            z-index: 1000;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.1);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        nav.scrolled {
+            background: rgba(255, 255, 255, 0.95);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.08);
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.2rem 2.5rem;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            transition: transform 0.3s ease;
+        }
+
+        .logo:hover {
+            transform: translateY(-2px);
+        }
+
+        .logo-icon {
+            width: 55px;
+            height: 55px;
+            background: linear-gradient(135deg, var(--gold) 0%, var(--dark-gold) 100%);
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 26px;
+            box-shadow: 0 8px 24px rgba(212, 175, 55, 0.25);
+            transition: all 0.3s ease;
+        }
+
+        .logo:hover .logo-icon {
+            box-shadow: 0 12px 32px rgba(212, 175, 55, 0.35);
+            transform: rotate(-5deg);
+        }
+
+        .logo-text h1 {
+            font-size: 1.3rem;
+            color: var(--dark);
+            font-weight: 800;
+            letter-spacing: -0.5px;
+        }
+
+        .logo-text p {
+            font-size: 0.7rem;
+            color: var(--gold);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-weight: 600;
+            margin-top: 2px;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            padding: 0.5rem 0;
+        }
+
+        .nav-links a::before {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--gold), var(--dark-gold));
+            border-radius: 2px;
+            transition: width 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .nav-links a:hover::before {
+            width: 100%;
+        }
+
+        .nav-links a:hover {
+            color: var(--gold);
+        }
+
+        .menu-toggle {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+            gap: 6px;
+        }
+
+        .menu-toggle span {
+            width: 28px;
+            height: 3px;
+            background: var(--dark);
+            border-radius: 2px;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        /* Hero Section with Advanced Effects */
+        .hero {
+            margin-top: 82px;
+            background: linear-gradient(135deg, #0F1419 0%, #1A1611 50%, #2C2416 100%);
+            color: var(--white);
+            padding: 8rem 2rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(212, 175, 55, 0.15) 0%, transparent 70%);
+            animation: pulse 15s ease-in-out infinite;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                linear-gradient(45deg, transparent 48%, rgba(212, 175, 55, 0.03) 49%, rgba(212, 175, 55, 0.03) 51%, transparent 52%),
+                linear-gradient(-45deg, transparent 48%, rgba(212, 175, 55, 0.03) 49%, rgba(212, 175, 55, 0.03) 51%, transparent 52%);
+            background-size: 60px 60px;
+            opacity: 0.6;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            50% { transform: translate(-5%, -5%) scale(1.1); }
+        }
+
+        .hero-content {
+            max-width: 1000px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background: rgba(212, 175, 55, 0.15);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            padding: 0.6rem 1.5rem;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            margin-bottom: 2rem;
+            animation: fadeInUp 0.8s ease;
+        }
+
+        .hero h2 {
+            font-size: 3.5rem;
+            margin-bottom: 1.5rem;
+            font-weight: 800;
+            line-height: 1.15;
+            background: linear-gradient(135deg, #FFFFFF 0%, var(--light-gold) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: fadeInUp 0.8s ease 0.2s backwards;
+        }
+
+        .hero-subtitle {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: var(--gold);
+            letter-spacing: 1px;
+            animation: fadeInUp 0.8s ease 0.4s backwards;
+        }
+
+        .hero-date {
+            font-size: 1.4rem;
+            margin-bottom: 1.5rem;
+            opacity: 0.9;
+            font-weight: 600;
+            animation: fadeInUp 0.8s ease 0.6s backwards;
+        }
+
+        .hero-description {
+            font-size: 1.2rem;
+            margin-bottom: 3rem;
+            opacity: 0.85;
+            line-height: 1.8;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+            animation: fadeInUp 0.8s ease 0.8s backwards;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1.5rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            animation: fadeInUp 1s ease 1s backwards;
+        }
+
+        .btn {
+            padding: 1.2rem 3rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            cursor: pointer;
+            border: none;
+            font-size: 1rem;
+            position: relative;
+            overflow: hidden;
+            letter-spacing: 0.5px;
+                outline: none;
+            }
+
+            .btn:focus {
+                box-shadow: 0 0 0 3px var(--gold);
+                outline: none;
+            }
+
+            .btn:active {
+                transform: scale(0.98);
+            }
+
+            /* Ripple effect */
+            .ripple {
+                position: absolute;
+                border-radius: 50%;
+                transform: scale(0);
+                animation: ripple 0.6s linear;
+                background: rgba(212, 175, 55, 0.3);
+                pointer-events: none;
+            }
+
+            @keyframes ripple {
+                to {
+                    transform: scale(4);
+                    opacity: 0;
+                }
+            }
+
+            /* Tooltip styles */
+            .tooltip {
+                position: absolute;
+                background: var(--dark);
+                color: var(--white);
+                padding: 0.5em 1em;
+                border-radius: 8px;
+                font-size: 0.9em;
+                white-space: nowrap;
+                z-index: 10000;
+                opacity: 0;
+                pointer-events: none;
+                transition: opacity 0.2s;
+            }
+            .btn[aria-label]:hover::after, .btn[aria-label]:focus::after {
+                opacity: 1;
+            }
+            .btn[aria-label]::after {
+                content: attr(aria-label);
+                position: absolute;
+                left: 50%;
+                top: -2.2em;
+                transform: translateX(-50%);
+                background: var(--dark);
+                color: var(--white);
+                padding: 0.5em 1em;
+                border-radius: 8px;
+                font-size: 0.9em;
+                white-space: nowrap;
+                z-index: 10000;
+                opacity: 0;
+                pointer-events: none;
+                transition: opacity 0.2s;
+            }
+    
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.3);
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+
+        .btn:hover::before {
+            width: 300px;
+            height: 300px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--gold) 0%, var(--dark-gold) 100%);
+            color: var(--white);
+            box-shadow: 0 8px 30px rgba(212, 175, 55, 0.4);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 40px rgba(212, 175, 55, 0.5);
+        }
+
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.1);
+            color: var(--white);
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            backdrop-filter: blur(10px);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.2);
+            border-color: var(--gold);
+            transform: translateY(-3px);
+        }
+
+        /* Stats Section */
+        .stats-section {
+            background: var(--white);
+            padding: 4rem 2rem;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.1);
+        }
+
+        .stats-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 3rem;
+        }
+
+        .stat-item {
+            text-align: center;
+            padding: 2rem;
+            border-radius: 20px;
+            transition: all 0.3s ease;
+        }
+
+        .stat-item:hover {
+            transform: translateY(-5px);
+        }
+
+        .stat-number {
+            font-size: 3rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--gold) 0%, var(--dark-gold) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            font-size: 1rem;
+            color: var(--gray);
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* Events Section with Modern Cards */
+        .events-section {
+            padding: 6rem 2rem;
+            background: linear-gradient(180deg, var(--white) 0%, var(--cream) 100%);
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            color: var(--dark);
+            font-weight: 800;
+            letter-spacing: -1px;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            font-size: 1.1rem;
+            color: var(--gray);
+            margin-bottom: 4rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .events-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2.5rem;
+        }
+
+        .event-card {
+            background: var(--white);
+            border-radius: 24px;
+            padding: 0;
+            box-shadow: 0 4px 24px rgba(0, 0, 0, 0.06);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+            border: 1px solid rgba(212, 175, 55, 0.1);
+        }
+
+        .event-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 6px;
+            background: linear-gradient(90deg, var(--gold), var(--dark-gold));
+        }
+
+        .event-card:hover {
+            transform: translateY(-12px);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.12);
+            border-color: var(--gold);
+        }
+
+        .event-header {
+            background: linear-gradient(135deg, rgba(212, 175, 55, 0.1), rgba(184, 151, 63, 0.05));
+            padding: 2.5rem;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.1);
+        }
+
+        .event-icon {
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(135deg, var(--gold), var(--dark-gold));
+            border-radius: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1.5rem;
+            font-size: 32px;
+            box-shadow: 0 8px 24px rgba(212, 175, 55, 0.3);
+        }
+
+        .event-card h3 {
+            font-size: 1.6rem;
+            margin-bottom: 0.8rem;
+            color: var(--dark);
+            font-weight: 700;
+            letter-spacing: -0.5px;
+        }
+
+        .event-location {
+            color: var(--gold);
+            font-weight: 700;
+            text-transform: uppercase;
+            font-size: 0.85rem;
+            letter-spacing: 1.5px;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .event-location::before {
+            content: '📍';
+            font-size: 1rem;
+        }
+
+        .event-body {
+            padding: 2.5rem;
+        }
+
+        .event-time {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .time-slot {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.2rem 1.5rem;
+            background: rgba(212, 175, 55, 0.05);
+            border-radius: 12px;
+            border: 1px solid rgba(212, 175, 55, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .time-slot:hover {
+            background: rgba(212, 175, 55, 0.1);
+            border-color: var(--gold);
+            transform: translateX(5px);
+        }
+
+        .time-label {
+            font-weight: 600;
+            color: var(--dark);
+            font-size: 0.95rem;
+        }
+
+        .time-value {
+            color: var(--gold);
+            font-weight: 700;
+            font-size: 1rem;
+            padding: 0.4rem 1rem;
+            background: rgba(212, 175, 55, 0.1);
+            border-radius: 8px;
+        }
+
+        /* Past Events with Bento Grid */
+        .past-events {
+            padding: 6rem 2rem;
+            background: var(--dark-blue);
+            color: var(--white);
+        }
+
+        .past-events .section-title {
+            color: var(--white);
+        }
+
+        .past-events .section-subtitle {
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        .past-events-grid {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .past-event-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            border-radius: 20px;
+            padding: 2.5rem;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .past-event-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, rgba(212, 175, 55, 0.1), transparent);
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        .past-event-card:hover::before {
+            opacity: 1;
+        }
+
+        .past-event-card:hover {
+            transform: translateY(-8px) scale(1.02);
+            border-color: var(--gold);
+            box-shadow: 0 20px 60px rgba(212, 175, 55, 0.2);
+        }
+
+        .past-event-date {
+            font-size: 2.5rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--gold) 0%, var(--light-gold) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 1rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .past-event-title {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--white);
+            margin-bottom: 0.8rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .past-event-desc {
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 0.95rem;
+            line-height: 1.6;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* CTA Section */
+        .cta-section {
+            background: linear-gradient(135deg, var(--gold) 0%, var(--dark-gold) 100%);
+            padding: 6rem 2rem;
+            text-align: center;
+            color: var(--white);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-section::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 100%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.1) 0%, transparent 70%);
+            animation: rotate 20s linear infinite;
+        }
+
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .cta-content {
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .cta-content h2 {
+            font-size: 2.8rem;
+            font-weight: 800;
+            margin-bottom: 1.5rem;
+            line-height: 1.2;
+        }
+
+        .cta-content p {
+            font-size: 1.2rem;
+            margin-bottom: 2.5rem;
+            opacity: 0.95;
+        }
+
+        /* Footer with Modern Design */
+        footer {
+            background: var(--dark);
+            color: var(--white);
+            padding: 4rem 2rem 2rem;
+        }
+
+        .footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        .footer-section h3 {
+            color: var(--gold);
+            margin-bottom: 1.5rem;
+            font-size: 1.2rem;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+        }
+
+        .footer-section p, .footer-section a {
+            color: rgba(255, 255, 255, 0.7);
+            line-height: 2;
+            text-decoration: none;
+            display: block;
+            margin-bottom: 0.8rem;
+            transition: all 0.3s ease;
+            font-size: 0.95rem;
+        }
+
+        .footer-section a:hover {
+            color: var(--gold);
+            transform: translateX(5px);
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .social-link {
+            width: 45px;
+            height: 45px;
+            background: rgba(212, 175, 55, 0.1);
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            font-size: 1.2rem;
+        }
+
+        .social-link:hover {
+            background: var(--gold);
+            border-color: var(--gold);
+            transform: translateY(-3px);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2.5rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: rgba(255, 255, 255, 0.5);
+        }
+
+        /* Scroll to Top Button */
+        .scroll-top {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            width: 55px;
+            height: 55px;
+            background: linear-gradient(135deg, var(--gold), var(--dark-gold));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 8px 24px rgba(212, 175, 55, 0.4);
+            z-index: 999;
+        }
+
+        .scroll-top.visible {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .scroll-top:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 32px rgba(212, 175, 55, 0.5);
+        }
+
+        .scroll-top::before {
+            content: '↑';
+            color: var(--white);
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .nav-links {
+                position: fixed;
+                top: 89px;
+                left: -100%;
+                flex-direction: column;
+                background: rgba(255, 255, 255, 0.98);
+                backdrop-filter: blur(20px);
+                width: 100%;
+                padding: 2rem;
+                gap: 1.5rem;
+                box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+                transition: left 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+                align-items: flex-start;
+            }
+
+            .nav-links.active {
+                left: 0;
+            }
+
+            .menu-toggle {
+                display: flex;
+            }
+
+            .hero {
+                padding: 5rem 1.5rem;
+            }
+
+            .hero h2 {
+                font-size: 2.2rem;
+            }
+
+            .hero-subtitle {
+                font-size: 1.4rem;
+            }
+
+            .hero-date {
+                font-size: 1.1rem;
+            }
+
+            .hero-description {
+                font-size: 1rem;
+            }
+
+            .cta-buttons {
+                flex-direction: column;
+            }
+
+            .btn {
+                width: 100%;
+            }
+
+            .section-title {
+                font-size: 2.2rem;
+            }
+
+            .events-container {
+                grid-template-columns: 1fr;
+            }
+
+            .stats-container {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 2rem;
+            }
+
+            .cta-content h2 {
+                font-size: 2rem;
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+        }
+
+        /* Loading Animation */
+        @keyframes shimmer {
+            0% { background-position: -1000px 0; }
+            100% { background-position: 1000px 0; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Immediate Count Loading Script - Load Real Counts ASAP -->
+    <script>
+    (function() {
+        console.log('🚀 Loading real registration counts immediately...');
+        
+        // Function to load counts from API
+        async function loadInitialCounts() {
+            try {
+                const response = await fetch('api/registration_counts.php', {
+                    method: 'GET',
+                    cache: 'no-cache'
+                });
+                
+                if (!response.ok) {
+                    throw new Error(`HTTP ${response.status}: ${response.statusText}`);
+                }
+                
+                const data = await response.json();
+                console.log('📊 Initial counts loaded:', data);
+                
+                // Update total immediately
+                const totalEl = document.getElementById('totalRegistrations');
+                if (totalEl) {
+                    totalEl.textContent = data.total || 0;
+                    totalEl.classList.remove('loading-count');
+                    console.log('✅ Updated total to:', data.total);
+                }
+                
+                // Update program counts immediately  
+                if (data.counts) {
+                    Object.entries(data.counts).forEach(([programId, count]) => {
+                        const elements = document.querySelectorAll(`.reg-count[data-program-id="${programId}"]`);
+                        elements.forEach(element => {
+                            element.textContent = count || 0;
+                            element.classList.remove('loading-count');
+                        });
+                        if (elements.length > 0) {
+                            console.log(`✅ Updated program ${programId} to:`, count);
+                        }
+                    });
+                }
+                
+                // Remove loading class from any remaining elements
+                document.querySelectorAll('.loading-count').forEach(el => {
+                    el.classList.remove('loading-count');
+                    if (!el.textContent || el.textContent === '...') {
+                        el.textContent = '0';
+                    }
+                });
+                
+            } catch (error) {
+                console.error('❌ Failed to load initial counts:', error);
+                
+                // Fallback: show 0 instead of loading indicator
+                document.querySelectorAll('.loading-count').forEach(el => {
+                    el.textContent = '0';
+                    el.classList.remove('loading-count');
+                });
+            }
+        }
+        
+        // Try to load counts as soon as possible
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', loadInitialCounts);
+        } else {
+            // DOM already ready
+            loadInitialCounts();
+        }
+        
+        // Also try after a short delay to ensure all elements are rendered
+        setTimeout(loadInitialCounts, 100);
+    })();
+    </script>
+
+    <!-- Notification Toast -->
+    <div id="adminToast" style="display:none;position:fixed;bottom:2.5rem;left:50%;transform:translateX(-50%);background:var(--gold);color:var(--white);padding:1rem 2.5rem;border-radius:12px;box-shadow:0 4px 24px rgba(0,0,0,0.18);font-weight:700;z-index:5000;transition:opacity 0.4s,transform 0.4s;opacity:0;pointer-events:none;font-size:1.1rem;text-align:center;">Success!</div>
+    
+    <!-- DEBUG: Count Update Button -->
+    <button onclick="testCountUpdate()" style="position:fixed;bottom:1rem;right:1rem;z-index:2000;background:red;color:white;border:none;border-radius:8px;padding:0.5rem 1rem;cursor:pointer;">Test Counts</button>
+    
+    <!-- Immediate Count Loading Script -->
+    <script>
+    // Execute immediately to load counts as fast as possible
+    (function() {
+        console.log('🚀 Immediate count loading script executing...');
+        
+        // Check if we have our count elements
+        const totalEl = document.getElementById('totalRegistrations');
+        const countEls = document.querySelectorAll('.reg-count');
+        
+        if (totalEl && countEls.length > 0) {
+            console.log('✅ Found count elements, loading initial counts...');
+            
+            // Quick API call to get counts
+            fetch('api/registration_counts.php', { 
+                method: 'GET',
+                cache: 'no-cache'
+            })
+            .then(response => response.json())
+            .then(data => {
+                console.log('📊 Initial counts loaded:', data);
+                
+                // Update total immediately
+                if (data.total !== undefined) {
+                    totalEl.textContent = data.total;
+                    totalEl.classList.remove('loading-count');
+                }
+                
+                // Update individual counts
+                if (data.counts) {
+                    Object.entries(data.counts).forEach(([pid, count]) => {
+                        const badges = document.querySelectorAll(`[data-program-id="${pid}"] .reg-count, .reg-count[data-program-id="${pid}"]`);
+                        badges.forEach(badge => {
+                            badge.textContent = count;
+                            badge.classList.remove('loading-count');
+                        });
+                    });
+                }
+                
+                console.log('⚡ Immediate count loading complete!');
+            })
+            .catch(err => {
+                console.warn('⚠️ Immediate count loading failed:', err);
+                // Remove loading state even if failed
+                totalEl.textContent = '0';
+                totalEl.classList.remove('loading-count');
+                countEls.forEach(el => {
+                    el.textContent = '0';
+                    el.classList.remove('loading-count');
+                });
+            });
+        } else {
+            console.log('⏳ Count elements not ready yet, will retry...');
+        }
+    })();
+    </script>
+    
+    <!-- Navigation -->
+
+    <!-- Admin Button 
+    <button id="adminBtn" style="position:fixed;bottom:2rem;left:2rem;z-index:2000;background:var(--dark);color:var(--gold);border:none;border-radius:50px;padding:1rem 1.5rem;font-size:1.3rem;box-shadow:0 4px 16px rgba(0,0,0,0.15);cursor:pointer;display:flex;align-items:center;gap:0.7rem;">
+        🔐 Admin
+    </button>
+-->
+    <!-- Admin Login Modal -->
+
+    <!-- Admin Panel Overlay -->
+    <div id="adminPanel" style="display:none;position:fixed;top:0;left:0;width:100vw;height:100vh;background:rgba(0,0,0,0.45);z-index:4000;align-items:center;justify-content:center;">
+    <div class="modal-content" style="background:var(--white);padding:2.5rem 2rem;border-radius:18px;box-shadow:0 8px 32px rgba(0,0,0,0.18);max-width:700px;width:95%;position:relative;">
+            <button id="closeAdminPanel" style="position:absolute;top:1rem;right:1rem;background:none;border:none;font-size:1.3rem;color:var(--gray);cursor:pointer;">&times;</button>
+            <button id="logoutAdmin" style="position:absolute;top:1rem;left:1rem;background:var(--gold);color:var(--white);border:none;border-radius:8px;padding:0.4rem 1rem;font-weight:700;cursor:pointer;">Logout</button>
+            <h2 style="color:var(--gold);margin-bottom:1.2rem;text-align:center;">Admin Panel</h2>
+            <div style="display:flex;gap:1.2rem;margin-bottom:2rem;justify-content:center;flex-wrap:wrap;">
+                <button class="admin-tab-btn" data-tab="programs" style="background:var(--gold);color:var(--white);border:none;border-radius:8px;padding:0.7rem 1.5rem;font-weight:700;cursor:pointer;">📋 Programs</button>
+                <button class="admin-tab-btn" data-tab="registrations" style="background:var(--cream);color:var(--dark);border:none;border-radius:8px;padding:0.7rem 1.5rem;font-weight:700;cursor:pointer;">👥 Registrations</button>
+                <button class="admin-tab-btn" data-tab="messages" style="background:var(--cream);color:var(--dark);border:none;border-radius:8px;padding:0.7rem 1.5rem;font-weight:700;cursor:pointer;">💬 Messages</button>
+                <button class="admin-tab-btn" data-tab="users" style="background:var(--cream);color:var(--dark);border:none;border-radius:8px;padding:0.7rem 1.5rem;font-weight:700;cursor:pointer;">👤 Users</button>
+            </div>
+            <div id="adminTabContent">
+                                <!-- Tab content will be injected here -->
+                                <template id="programsAdminTemplate">
+                                    <div class="admin-panel-card" style="padding:1.5rem 1rem;margin-bottom:1.5rem;">
+                                        <h3 style="color:var(--gold);margin-bottom:1rem;">Create New Program</h3>
+                                        <form id="uploadProgramForm" style="display:flex;flex-direction:column;gap:1rem;">
+                                            <input type="text" id="programName" placeholder="Program Name" required style="padding:0.8rem 1rem;border-radius:8px;border:1px solid var(--gray);font-size:1rem;">
+                                            <input type="text" id="programIcon" placeholder="Icon or emoji (e.g. 🎤)" required style="padding:0.8rem 1rem;border-radius:8px;border:1px solid var(--gray);font-size:1rem;">
+                                            <input type="text" id="programLocation" placeholder="Location (e.g. Accra)" required style="padding:0.8rem 1rem;border-radius:8px;border:1px solid var(--gray);font-size:1rem;">
+                                            <button type="submit" class="btn btn-primary" style="width:100%;">Create Program</button>
+                                        </form>
+                                    </div>
+                                    <div id="adminProgramsList" style="margin-top:2rem;"></div>
+                                </template>
+            </div>
+        </div>
+    </div>
+    <div id="adminLoginModal" style="display:none;position:fixed;top:0;left:0;width:100vw;height:100vh;background:rgba(0,0,0,0.45);z-index:3000;align-items:center;justify-content:center;">
+    <div class="modal-content" style="background:var(--white);padding:2.5rem 2rem;border-radius:18px;box-shadow:0 8px 32px rgba(0,0,0,0.18);max-width:350px;width:90%;position:relative;">
+            <h2 style="color:var(--gold);margin-bottom:1.2rem;text-align:center;">Admin Login</h2>
+            <form id="adminLoginForm" style="display:flex;flex-direction:column;gap:1rem;">
+                <input type="text" id="adminUsername" placeholder="Username" required style="padding:0.8rem 1rem;border-radius:8px;border:1px solid var(--gray);font-size:1rem;">
+                <input type="password" id="adminPassword" placeholder="Password" required style="padding:0.8rem 1rem;border-radius:8px;border:1px solid var(--gray);font-size:1rem;">
+                <button type="submit" class="btn btn-primary" style="width:100%;">Login</button>
+            </form>
+            <button id="closeAdminLogin" style="position:absolute;top:1rem;right:1rem;background:none;border:none;font-size:1.3rem;color:var(--gray);cursor:pointer;">&times;</button>
+            <div id="adminLoginError" style="color:red;text-align:center;margin-top:1rem;display:none;">Invalid credentials</div>
+        </div>
+    </div>
+    <nav id="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <div class="logo-icon"><img src="logo.jpeg" alt="City of Gold logo" class="site-logo" /></div>
+                <div class="logo-text">
+                    <h1>CITY OF GOLD</h1>
+                    <p>International Ministries</p>
+                </div>
+            </div>
+            <div class="menu-toggle" onclick="toggleMenu()">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="sermons.html">Sermons</a></li>
+                <li><a href="events.html">Events</a></li>
+                <li><a href="ministries.html">Ministries</a></li>
+                <li><a href="give.html">Give</a></li>
+                <li><a href="members.html">👥 Members</a></li>
+                <li><a href="analytics.html">📊 Analytics</a></li>
+                <li><a href="communication.html">📢 Communications</a></li>
+                <li><a href="admin.html">⚙️ Admin</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <div class="hero-badge">✨ ANNUAL EVENT 2025</div>
+            <h2>WELCOME TO CITY OF GOLD<br>INTERNATIONAL MINISTRIES</h2>
+            <div class="hero-subtitle">FRIENDS & PARTNERS IMPARTATION CONFERENCE</div>
+            <div class="hero-date">🗓️ SUNDAY, 7TH DECEMBER 2025</div>
+            <p class="hero-description">Join us for an extraordinary gathering of friends and partners for divine impartation, powerful worship, and transformative Word.</p>
+            <div class="cta-buttons">
+                <!-- REGISTER NOW button removed -->
+    <!-- Registration Modal -->
+    <div id="registerModal" style="display:none;position:fixed;top:0;left:0;width:100vw;height:100vh;background:rgba(0,0,0,0.45);z-index:3500;align-items:center;justify-content:center;">
+    <div class="modal-content" style="background:var(--white);padding:2.5rem 2rem;border-radius:18px;box-shadow:0 8px 32px rgba(0,0,0,0.18);max-width:400px;width:90%;position:relative;">
+            <button id="closeRegisterModal" style="position:absolute;top:1rem;right:1rem;background:none;border:none;font-size:1.3rem;color:var(--gray);cursor:pointer;">&times;</button>
+            <h2 style="color:var(--gold);margin-bottom:1.2rem;text-align:center;">Conference Registration</h2>
+            <form id="registerForm" style="display:flex;flex-direction:column;gap:1rem;">
+                <input type="hidden" id="regProgramId" value="">
+                <input type="text" id="regName" placeholder="Full Name" required style="padding:0.8rem 1rem;border-radius:8px;border:1px solid var(--gray);font-size:1rem;">
+                <input type="email" id="regEmail" placeholder="Email Address" required style="padding:0.8rem 1rem;border-radius:8px;border:1px solid var(--gray);font-size:1rem;">
+                <input type="tel" id="regPhone" placeholder="Phone Number" required style="padding:0.8rem 1rem;border-radius:8px;border:1px solid var(--gray);font-size:1rem;">
+                <input type="text" id="regLocation" placeholder="Preferred Location" required style="padding:0.8rem 1rem;border-radius:8px;border:1px solid var(--gray);font-size:1rem;">
+                <input type="number" id="regAttendees" placeholder="Number of Attendees" min="1" required style="padding:0.8rem 1rem;border-radius:8px;border:1px solid var(--gray);font-size:1rem;">
+                <button type="submit" class="btn btn-primary" style="width:100%;">Register</button>
+            </form>
+            <div id="registerSuccess" style="color:green;text-align:center;margin-top:1rem;display:none;">Registration successful!</div>
+        </div>
+    </div>
+                <button id="addToCalendarBtn" class="btn btn-secondary" aria-label="Add event to your calendar" type="button">ADD TO CALENDAR</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Quick Access Dashboard -->
+    <section class="quick-access" style="padding: 80px 0; background: #f8f9fa;">
+        <div class="container">
+            <div class="section-header" style="text-align: center; margin-bottom: 50px;">
+                <h2 style="color: var(--dark); margin-bottom: 15px;">🚀 Quick Access Dashboard</h2>
+                <p style="color: #666; font-size: 1.1rem;">Manage your church community with powerful tools</p>
+            </div>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 25px;">
+                <div class="quick-card" style="background: white; padding: 30px; border-radius: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); text-align: center; transition: transform 0.3s ease;" onmouseover="this.style.transform='translateY(-5px)'" onmouseout="this.style.transform='translateY(0)'">
+                    <div style="font-size: 3rem; margin-bottom: 20px;">👥</div>
+                    <h3 style="color: var(--dark); margin-bottom: 15px;">Member Management</h3>
+                    <p style="color: #666; margin-bottom: 20px;">Manage church members, track engagement, and organize ministries</p>
+                    <a href="members.html" class="btn btn-primary" style="background: var(--primary); color: white; padding: 12px 24px; border-radius: 8px; text-decoration: none; font-weight: 600;">Access Members</a>
+                </div>
+                
+                <div class="quick-card" style="background: white; padding: 30px; border-radius: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); text-align: center; transition: transform 0.3s ease;" onmouseover="this.style.transform='translateY(-5px)'" onmouseout="this.style.transform='translateY(0)'">
+                    <div style="font-size: 3rem; margin-bottom: 20px;">📊</div>
+                    <h3 style="color: var(--dark); margin-bottom: 15px;">Analytics Dashboard</h3>
+                    <p style="color: #666; margin-bottom: 20px;">Track growth, engagement metrics, and ministry participation</p>
+                    <a href="analytics.html" class="btn btn-primary" style="background: #2196F3; color: white; padding: 12px 24px; border-radius: 8px; text-decoration: none; font-weight: 600;">View Analytics</a>
+                </div>
+                
+                <div class="quick-card" style="background: white; padding: 30px; border-radius: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); text-align: center; transition: transform 0.3s ease;" onmouseover="this.style.transform='translateY(-5px)'" onmouseout="this.style.transform='translateY(0)'">
+                    <div style="font-size: 3rem; margin-bottom: 20px;">📢</div>
+                    <h3 style="color: var(--dark); margin-bottom: 15px;">Communication Center</h3>
+                    <p style="color: #666; margin-bottom: 20px;">Send notifications, manage communications, and track engagement</p>
+                    <a href="communication.html" class="btn btn-primary" style="background: #4CAF50; color: white; padding: 12px 24px; border-radius: 8px; text-decoration: none; font-weight: 600;">Send Messages</a>
+                </div>
+                
+                <div class="quick-card" style="background: white; padding: 30px; border-radius: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); text-align: center; transition: transform 0.3s ease;" onmouseover="this.style.transform='translateY(-5px)'" onmouseout="this.style.transform='translateY(0)'">
+                    <div style="font-size: 3rem; margin-bottom: 20px;">⚙️</div>
+                    <h3 style="color: var(--dark); margin-bottom: 15px;">Admin Panel</h3>
+                    <p style="color: #666; margin-bottom: 20px;">Configure system settings, manage programs, and access reports</p>
+                    <a href="admin.html" class="btn btn-primary" style="background: #ff9800; color: white; padding: 12px 24px; border-radius: 8px; text-decoration: none; font-weight: 600;">Admin Access</a>
+                </div>
+            </div>
+            
+            <div style="text-align: center; margin-top: 40px; padding: 30px; background: linear-gradient(135deg, var(--primary), #B8941F); border-radius: 15px; color: white;">
+                <h3 style="margin-bottom: 15px;">🎯 System Status</h3>
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 20px; margin-top: 25px;">
+                    <div>
+                        <div style="font-size: 2rem; font-weight: bold; margin-bottom: 5px;" id="dashboardMembers">127</div>
+                        <div style="opacity: 0.9;">Total Members</div>
+                    </div>
+                    <div>
+                        <div style="font-size: 2rem; font-weight: bold; margin-bottom: 5px;" id="dashboardRegistrations">45</div>
+                        <div style="opacity: 0.9;">Registrations</div>
+                    </div>
+                    <div>
+                        <div style="font-size: 2rem; font-weight: bold; margin-bottom: 5px;">3</div>
+                        <div style="opacity: 0.9;">Active Programs</div>
+                    </div>
+                    <div>
+                        <div style="font-size: 2rem; font-weight: bold; margin-bottom: 5px;">87%</div>
+                        <div style="opacity: 0.9;">Engagement</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="stats-section">
+        <div class="stats-container">
+            <div class="stat-item">
+                <div class="stat-number">15+</div>
+                <div class="stat-label">Years of Ministry</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">5K+</div>
+                <div class="stat-label">Active Members</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">50+</div>
+                <div class="stat-label">Weekly Services</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">100+</div>
+                <div class="stat-label">Testimonies</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Upcoming Events -->
+    <section class="events-section" id="events">
+    <h2 class="section-title">UPCOMING EVENTS</h2>
+    <p class="section-subtitle">Join us at our various locations for life-changing services and fellowship</p>
+    <div style="text-align:center;margin-bottom:1rem;">
+        <strong style="font-size:1rem;color:var(--dark);">Total Registered: <span id="totalRegistrations" class="loading-count">...</span></strong>
+    </div>
+    <div class="events-container" id="dynamicEventsContainer">
+        <!-- Program flyer cards (admin can replace images in images/ with real flyers) -->
+        <div class="event-card" style="cursor:pointer;" data-program-id="1">
+            <div class="event-header" style="padding:0;">
+                <img src="prg n.jpeg" class="event-flyer" data-program-id="1" src="" alt="Program Flyer 1" style="width:100%;height:220px;object-fit:cover;display:block;" loading="lazy" onerror="this.onerror=null;this.src='images/placeholder-flyer.svg';">
+            </div>
+            <div class="event-body" style="padding:1rem;">
+                <h3>Program One</h3>
+                <p style="margin:0.5rem 0;color:var(--gray)">Click the flyer to register for this program.</p>
+                <div style="display:flex;gap:8px;align-items:center">
+                    <a class="btn btn-primary" href="register.html?program_id=1">Register</a>
+                    <span class="reg-count loading-count" data-program-id="1" style="margin-left:8px;color:var(--dark);font-weight:700">...</span>
+                    <span class="registered-badge" data-program-id="1" style="display:none;background:var(--gold);color:#fff;padding:6px 10px;border-radius:999px;font-weight:700;margin-left:8px;">Registered</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="event-card" style="cursor:pointer;" data-program-id="2">
+            <div class="event-header" style="padding:0;">
+                <img class="event-flyer" data-program-id="2" src="prg3.jpeg" alt="Program Flyer 2" style="width:100%;height:220px;object-fit:cover;display:block;" loading="lazy" onerror="this.onerror=null;this.src='images/placeholder-flyer.svg';">
+            </div>
+            <div class="event-body" style="padding:1rem;">
+                <h3>Program Two</h3>
+                <p style="margin:0.5rem 0;color:var(--gray)">Click the flyer to register for this program.</p>
+                <div style="display:flex;gap:8px;align-items:center">
+                    <a class="btn btn-primary" href="register.html?program_id=2">Register</a>
+                    <span class="reg-count loading-count" data-program-id="2" style="margin-left:8px;color:var(--dark);font-weight:700">...</span>
+                    <span class="registered-badge" data-program-id="2" style="display:none;background:var(--gold);color:#fff;padding:6px 10px;border-radius:999px;font-weight:700;margin-left:8px;">Registered</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="event-card" style="cursor:pointer;" data-program-id="3">
+            <div class="event-header" style="padding:0;">
+                <img class="event-flyer" data-program-id="3" src="prg2.jpeg" alt="Program Flyer 3" style="width:100%;height:220px;object-fit:cover;display:block;" loading="lazy" onerror="this.onerror=null;this.src='images/placeholder-flyer.svg';">
+            </div>
+            <div class="event-body" style="padding:1rem;">
+                <h3>Program Three</h3>
+                <p style="margin:0.5rem 0;color:var(--gray)">Click the flyer to register for this program.</p>
+                <div style="display:flex;gap:8px;align-items:center">
+                    <a class="btn btn-primary" href="register.html?program_id=3">Register</a>
+                    <span class="reg-count loading-count" data-program-id="3" style="margin-left:8px;color:var(--dark);font-weight:700">...</span>
+                    <span class="registered-badge" data-program-id="3" style="display:none;background:var(--gold);color:#fff;padding:6px 10px;border-radius:999px;font-weight:700;margin-left:8px;">Registered</span>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div style="text-align:center;margin-top:1rem;">
+        <a href="register.html" class="btn btn-primary" id="registerPageBtn">Register for Programs</a>
+    </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section class="gallery-section" id="gallery" style="padding:3rem 2rem;background:linear-gradient(180deg,var(--cream),#fff);">
+        <h2 class="section-title">OUR CHURCH & PASTOR</h2>
+        <p class="section-subtitle">Moments from our ministry</p>
+        <div class="gallery-wrapper">
+            <article class="gallery-card">
+                <figure>
+                    <img id="galleryImg3"
+                        src="p1.jpeg"
+                        srcset="p1.jpeg 800w, pastor.jpeg 1600w"
+                        sizes="(max-width:600px) 100vw, 33vw"
+                        alt="Pastor delivering a sermon on stage"
+                        loading="lazy">
+                </figure>
+                <div class="gallery-caption"><strong>Our Pastor</strong> Teaching and impartation from the pulpit.</div>
+            </article>
+            <article class="gallery-card">
+                <figure>
+                    <img id="galleryImg2"
+                        src="p2.jpeg"
+                        srcset="p2.jpeg 800w, p2.jpeg 1600w"
+                        sizes="(max-width:600px) 100vw, 33vw"
+                        alt="Church building exterior with signage"
+                        loading="lazy">
+                </figure>
+                <div class="gallery-caption"><strong>Church Building</strong> Our home for fellowship and teaching.</div>
+            </article>
+
+            
+            <article class="gallery-card">
+                <figure>
+                    <img id="galleryImg1"
+                        src="pastor.jpeg"
+                        srcset="pastor.jpeg 800w, pastor.jpeg 1600w"
+                        sizes="(max-width:600px) 100vw, 33vw"
+                        alt="Church congregation worshipping during a service"
+                        loading="lazy">
+                </figure>
+                <div class="gallery-caption"><strong>Congregational Worship</strong> Powerful worship during Sunday service.</div>
+            </article>
+
+            
+        </div>
+    </section>
+
+    <!-- Past Events -->
+    <section class="past-events">
+        <h2 class="section-title">PAST EVENTS</h2>
+        <p class="section-subtitle">Celebrating God's faithfulness through memorable gatherings</p>
+        <div class="past-events-grid">
+            <div class="past-event-card">
+                <div class="past-event-date">DEC 2024</div>
+                <div class="past-event-title">FPI 2024 Conference</div>
+                <p class="past-event-desc">A powerful gathering of friends and partners with divine impartation and breakthrough testimonies.</p>
+            </div>
+            <div class="past-event-card">
+                <div class="past-event-date">NOV 2024</div>
+                <div class="past-event-title">Thanksgiving Service</div>
+                <p class="past-event-desc">Special thanksgiving celebration with powerful praise and worship unto the Lord.</p>
+            </div>
+            <div class="past-event-card">
+                <div class="past-event-date">OCT 2024</div>
+                <div class="past-event-title">Harvest Festival</div>
+                <p class="past-event-desc">Annual harvest celebration with thanksgiving offerings and blessings.</p>
+            </div>
+            <div class="past-event-card">
+                <div class="past-event-date">SEP 2024</div>
+                <div class="past-event-title">Youth Revival</div>
+                <p class="past-event-desc">Dynamic youth empowerment and revival service with life-changing encounters.</p>
+            </div>
+            <div class="past-event-card">
+                <div class="past-event-date">AUG 2024</div>
+                <div class="past-event-title">Couples Retreat</div>
+                <p class="past-event-desc">Transformative marriage enrichment retreat for couples seeking God's best.</p>
+            </div>
+            <div class="past-event-card">
+                <div class="past-event-date">JUL 2024</div>
+                <div class="past-event-title">Prophetic Conference</div>
+                <p class="past-event-desc">Three days of prophetic declarations and spiritual breakthroughs.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <div class="cta-content">
+            <h2>Ready to Experience God's Presence?</h2>
+            <p>Join our growing community of believers and experience life-changing worship, powerful teachings, and divine encounters.</p>
+            <div class="cta-buttons">
+                <a href="#join" class="btn btn-primary" style="background: var(--white); color: var(--gold);" aria-label="Become a member">JOIN US TODAY</a>
+                <a href="#contact" class="btn btn-secondary" aria-label="Contact us">GET IN TOUCH</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Form Section -->
+    <section class="contact-section" id="contact">
+        <h2 class="section-title">GET IN TOUCH</h2>
+        <p class="section-subtitle">We'd love to hear from you. Send us a message and we'll respond as soon as possible.</p>
+        <div class="contact-container" style="max-width: 1200px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 2rem; padding: 2rem;">
+            <div class="contact-info" style="flex: 1 1 300px; min-width: 280px;">
+                <div class="info-item" style="display: flex; align-items: center; gap: 1rem; margin-bottom: 1.5rem;">
+                    <div class="info-icon" style="font-size: 1.8rem;">📧</div>
+                    <div class="info-content">
+                        <h4>Email Us</h4>
+                        <p>info@cityofgold.org</p>
+                    </div>
+                </div>
+                <div class="info-item" style="display: flex; align-items: center; gap: 1rem; margin-bottom: 1.5rem;">
+                    <div class="info-icon" style="font-size: 1.8rem;">📞</div>
+                    <div class="info-content">
+                        <h4>Call Us</h4>
+                        <p>+233 XXX XXX XXX</p>
+                    </div>
+                </div>
+                <div class="info-item" style="display: flex; align-items: center; gap: 1rem; margin-bottom: 1.5rem;">
+                    <div class="info-icon" style="font-size: 1.8rem;">📍</div>
+                    <div class="info-content">
+                        <h4>Visit Us</h4>
+                        <p>Accra, Ghana</p>
+                    </div>
+                </div>
+                <div class="info-item" style="display: flex; align-items: center; gap: 1rem;">
+                    <div class="info-icon" style="font-size: 1.8rem;">🕐</div>
+                    <div class="info-content">
+                        <h4>Office Hours</h4>
+                        <p>Mon-Fri, 9AM-5PM</p>
+                    </div>
+                </div>
+            </div>
+            <form class="contact-form" id="contactForm" style="flex: 2 1 500px; min-width: 300px; display: flex; flex-direction: column; gap: 1rem;">
+                <input type="text" id="name" name="name" placeholder="Your Name" required style="padding: 0.8rem 1rem; border-radius: 8px; border: 1px solid var(--gray); font-size: 1rem;">
+                <input type="email" id="email" name="email" placeholder="Your Email" required style="padding: 0.8rem 1rem; border-radius: 8px; border: 1px solid var(--gray); font-size: 1rem;">
+                <input type="tel" id="phone" name="phone" placeholder="Your Phone (optional)" style="padding: 0.8rem 1rem; border-radius: 8px; border: 1px solid var(--gray); font-size: 1rem;">
+                <select id="subject" name="subject" required style="padding: 0.8rem 1rem; border-radius: 8px; border: 1px solid var(--gray); font-size: 1rem;">
+                    <option value="">Select Subject</option>
+                    <option value="prayer">Prayer Request</option>
+                    <option value="counseling">Counseling</option>
+                    <option value="event">Event Information</option>
+                    <option value="partnership">Partnership</option>
+                    <option value="other">Other</option>
+                </select>
+                <textarea id="message" name="message" placeholder="Your Message" rows="5" required style="padding: 0.8rem 1rem; border-radius: 8px; border: 1px solid var(--gray); font-size: 1rem;"></textarea>
+                <button type="button" class="btn btn-primary" id="sendMessageBtn" aria-label="Send your message" style="align-self: flex-start; padding: 1rem 2rem;">SEND MESSAGE</button>
+                <div id="contactSuccess" style="display:none;color:green;margin-top:1rem;font-weight:600;">Message sent successfully!</div>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>About Us</h3>
+                <p>City of Gold International Ministries is a dynamic, Spirit-filled ministry dedicated to spreading the gospel, empowering believers, and transforming lives worldwide through the power of God's Word.</p>
+                <div class="social-links">
+                    <a href="#" class="social-link">📘</a>
+                    <a href="#" class="social-link">📷</a>
+                    <a href="#" class="social-link">🐦</a>
+                    <a href="#" class="social-link">▶️</a>
+                </div>
+            </div>
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <a href="#about">About Us</a>
+                <a href="#sermons">Sermons</a>
+                <a href="#events">Events</a>
+                <a href="#ministries">Ministries</a>
+                <a href="#give">Give</a>
+                <a href="#blog">Blog</a>
+            </div>
+            <div class="footer-section">
+                <h3>Contact Us</h3>
+                <p>📧 Email: info@cityofgold.org</p>
+                <p>📞 Phone: +233 XXX XXX XXX</p>
+                <p>📍 Location: Accra, Ghana</p>
+                <p>🕐 Office Hours: Mon-Fri, 9AM-5PM</p>
+            </div>
+            <div class="footer-section">
+                <h3>Service Times</h3>
+                <p><strong>Rockhouse Assembly</strong></p>
+                <p>Sunday: 10:30 AM</p>
+                <p>Wednesday: 10:00 AM</p>
+                <p>Friday: 6:00 PM</p>
+                <p style="margin-top: 1rem;"><strong>Dunamis Temple</strong></p>
+                <p>Sunday: 8:30 AM</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 City of Gold International Ministries. All rights reserved. | Designed with ❤️ for the Kingdom</p>
+        </div>
+    </footer>
+
+    <!-- Scroll to Top Button -->
+    <div class="scroll-top" id="scrollTop" onclick="scrollToTop()"></div>
+
+    <script>
+    // Tooltip functions for admin actions
+    let adminTooltip;
+    function showAdminTooltip(target, text) {
+        hideAdminTooltip();
+        adminTooltip = document.createElement('div');
+        adminTooltip.className = 'admin-tooltip';
+        adminTooltip.textContent = text;
+        document.body.appendChild(adminTooltip);
+        const rect = target.getBoundingClientRect();
+        adminTooltip.style.left = rect.left + window.scrollX + rect.width/2 - adminTooltip.offsetWidth/2 + 'px';
+        adminTooltip.style.top = rect.top + window.scrollY - adminTooltip.offsetHeight - 8 + 'px';
+    }
+    function hideAdminTooltip() {
+        if (adminTooltip) {
+            adminTooltip.remove();
+            adminTooltip = null;
+        }
+    }
+
+    // Attach tooltips to admin action buttons after rendering
+    function attachAdminActionTooltips() {
+        document.querySelectorAll('.admin-action-btn').forEach(btn => {
+            btn.addEventListener('mouseenter', function() {
+                showAdminTooltip(btn, btn.getAttribute('title'));
+            });
+            btn.addEventListener('mouseleave', function() {
+                hideAdminTooltip();
+            });
+        });
+    }
+    // Call after rendering admin UI
+    const origRenderProgramsAdminUI = renderProgramsAdminUI;
+    renderProgramsAdminUI = function() {
+        origRenderProgramsAdminUI();
+        attachAdminActionTooltips();
+    }
+    
+    // Mobile nav toggle: toggles the .open class on #navLinks and updates aria state
+    function toggleMenu() {
+        const nav = document.getElementById('navLinks');
+        const toggle = document.querySelector('.menu-toggle');
+        if (!nav) return;
+        const isOpen = nav.classList.toggle('open');
+        if (toggle) toggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+    }
+        // Contact Form Submission Logic
+        const contactSuccess = document.getElementById('contactSuccess');
+        const sendMessageBtn = document.getElementById('sendMessageBtn');
+        const messageForm = document.getElementById('contactForm');
+        function handleSendMessage(e) {
+            e.preventDefault();
+            if (sendMessageBtn) {
+                sendMessageBtn.disabled = true;
+                sendMessageBtn.innerHTML = '<span style="display:inline-block;width:1.5em;height:1.5em;border:3px solid var(--gold);border-top:3px solid var(--white);border-radius:50%;animation:spin 1s linear infinite;vertical-align:middle;margin-right:0.5em;"></span>Sending...';
+            }
+            const name = document.getElementById('name').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const phone = document.getElementById('phone').value.trim();
+            const subject = document.getElementById('subject').value;
+            const message = document.getElementById('message').value.trim();
+            if (!name || !email || !message || !subject) {
+                contactSuccess.style.display = 'block';
+                contactSuccess.style.color = 'red';
+                contactSuccess.textContent = 'Please fill all required fields.';
+                setTimeout(() => {
+                    contactSuccess.style.display = 'none';
+                    if (sendMessageBtn) {
+                        sendMessageBtn.disabled = false;
+                        sendMessageBtn.innerHTML = 'SEND MESSAGE';
+                    }
+                }, 2500);
+                return;
+            }
+            // Try to POST to server API
+            fetch('api/messages.php', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ name, email, phone, subject, message })
+            }).then(async res => {
+                if (!res.ok) throw new Error('Network response not ok');
+                const data = await res.json();
+                if (data.success) {
+                    contactSuccess.style.display = 'block';
+                    contactSuccess.style.color = 'green';
+                    contactSuccess.textContent = 'Message sent successfully!';
+                    messageForm.reset();
+                } else {
+                    // Server may return 'errors' array
+                    const errMsg = data.error || (data.errors ? data.errors.join(', ') : 'Server rejected');
+                    throw new Error(errMsg);
+                }
+            }).catch(err => {
+                // Server failed - inform user (no local fallback)
+                contactSuccess.style.display = 'block';
+                contactSuccess.style.color = 'red';
+                contactSuccess.textContent = 'Failed to send message. Please try again later.';
+            }).finally(() => {
+                setTimeout(() => {
+                    contactSuccess.style.display = 'none';
+                    if (sendMessageBtn) {
+                        sendMessageBtn.disabled = false;
+                        sendMessageBtn.innerHTML = 'SEND MESSAGE';
+                    }
+                }, 2500);
+            });
+        }
+        if (sendMessageBtn) {
+            sendMessageBtn.addEventListener('click', handleSendMessage);
+        }
+        if (messageForm) {
+            messageForm.addEventListener('submit', handleSendMessage);
+        }
+    // ========== Modal fade in/out logic ========== 
+    function showModal(modal) {
+        modal.style.display = 'flex';
+        void modal.offsetHeight;
+        modal.classList.add('show');
+    }
+
+    function hideModal(modal) {
+        modal.classList.remove('show');
+        setTimeout(() => {
+            modal.style.display = 'none';
+        }, 400); // match CSS transition time
+    }
+
+    // ========== Element references ========== 
+    // removed duplicate declaration
+    const registerModal = document.getElementById('registerModal');
+    const adminPanel = document.getElementById('adminPanel');
+
+    // removed duplicate declaration
+    // removed duplicate declaration
+
+    const registerForm = document.getElementById('registerForm');
+    const registerSuccess = document.getElementById('registerSuccess');
+
+    const openRegisterModalBtn = document.getElementById('openRegisterModal');
+    const closeRegisterModalBtn = document.getElementById('closeRegisterModal');
+
+    // removed duplicate declaration
+    // removed duplicate declaration
+
+    const closeAdminPanel = document.getElementById('closeAdminPanel');
+    const logoutAdmin = document.getElementById('logoutAdmin');
+
+    // ========== Admin Login Modal Events ========== 
+    // Open admin login modal when Admin button clicked
+    if (adminBtn && adminLoginModal) {
+        adminBtn.addEventListener('click', () => {
+            showModal(adminLoginModal);
+        });
+    }
+
+    // Close admin login modal
+    if (typeof closeAdminLogin !== 'undefined' && closeAdminLogin) {
+        closeAdminLogin.addEventListener('click', () => {
+            hideModal(adminLoginModal);
+            if (adminLoginError) adminLoginError.style.display = 'none';
+            if (adminLoginForm) adminLoginForm.reset();
+        });
+    }
+
+    // Admin login form submission - call real API
+    if (adminLoginForm) {
+        adminLoginForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const userEl = document.getElementById('adminUsername');
+            const passEl = document.getElementById('adminPassword');
+            const user = userEl ? userEl.value.trim() : '';
+            const pass = passEl ? passEl.value : '';
+            if (!user || !pass) {
+                if (adminLoginError) {
+                    adminLoginError.style.display = 'block';
+                    adminLoginError.textContent = 'Enter username and password';
+                }
+                return;
+            }
+            try {
+                const res = await fetch('api/auth.php', {
+                    method: 'POST',
+                    credentials: 'same-origin',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ username: user, password: pass })
+                });
+                if (!res.ok) {
+                    const txt = await res.text();
+                    throw new Error(txt || 'Login failed');
+                }
+                const data = await res.json();
+                if (data && data.success) {
+                    showAdminPanel();
+                    hideModal(adminLoginModal);
+                    if (adminLoginForm) adminLoginForm.reset();
+                } else {
+                    throw new Error(data.error || 'Invalid credentials');
+                }
+            } catch (err) {
+                if (adminLoginError) {
+                    adminLoginError.style.display = 'block';
+                    adminLoginError.textContent = err.message || 'Login failed';
+                }
+            }
+        });
+    }
+
+    // ========== Registration Modal Events ========== 
+    if (openRegisterModalBtn && registerModal) {
+        openRegisterModalBtn.addEventListener('click', function(e) {
+            e.preventDefault();
+            showModal(registerModal);
+        });
+    }
+    if (closeRegisterModalBtn && registerModal) {
+        closeRegisterModalBtn.addEventListener('click', function() {
+            hideModal(registerModal);
+            if (registerSuccess) registerSuccess.style.display = 'none';
+            if (registerForm) registerForm.reset();
+        });
+    }
+    if (registerForm) {
+        registerForm.addEventListener('submit', async function(e) {
+            e.preventDefault();
+            const regData = {
+                name: document.getElementById('regName').value.trim(),
+                email: document.getElementById('regEmail').value.trim(),
+                phone: document.getElementById('regPhone').value.trim(),
+                location: document.getElementById('regLocation').value.trim(),
+                attendees: document.getElementById('regAttendees').value.trim()
+            };
+            const programId = (document.getElementById('regProgramId')||{}).value || null;
+            if (programId) regData.program_id = programId;
+
+            // Basic client validation
+            if (!regData.name || !regData.email) {
+                if (registerSuccess) {
+                    registerSuccess.style.display = 'block';
+                    registerSuccess.style.color = 'red';
+                    registerSuccess.textContent = 'Name and email are required.';
+                }
+                setTimeout(() => {
+                    if (registerSuccess) registerSuccess.style.display = 'none';
+                }, 2500);
+                return;
+            }
+
+            // Attempt to POST to server API (require online save)
+            try {
+                const res = await fetch('api/registrations.php', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(regData)
+                });
+                if (!res.ok) {
+                    const txt = await res.text();
+                    // Show server-provided message when possible
+                    if (registerSuccess) {
+                        registerSuccess.style.display = 'block';
+                        registerSuccess.style.color = 'red';
+                        registerSuccess.textContent = txt || ('Server error: ' + res.status);
+                    }
+                    return;
+                }
+                const data = await res.json();
+                if (data && data.success) {
+                    if (registerSuccess) {
+                        registerSuccess.style.display = 'block';
+                        registerSuccess.style.color = 'green';
+                        registerSuccess.textContent = 'Registration successful!';
+                    }
+                    // mark the flyer card as registered if program_id present
+                    if (programId) {
+                        const badge = document.querySelector('.registered-badge[data-program-id="' + programId + '"]');
+                        if (badge) badge.style.display = 'inline-block';
+                    }
+                    // refresh counts immediately
+                    if (typeof updateRegistrationCounts === 'function') updateRegistrationCounts();
+                } else {
+                    if (registerSuccess) {
+                        registerSuccess.style.display = 'block';
+                        registerSuccess.style.color = 'red';
+                        registerSuccess.textContent = data && data.error ? data.error : 'Registration failed';
+                    }
+                }
+            } catch (err) {
+                if (registerSuccess) {
+                    registerSuccess.style.display = 'block';
+                    registerSuccess.style.color = 'red';
+                    registerSuccess.textContent = 'Network or server error. Please try again later.';
+                }
+            } finally {
+                setTimeout(() => {
+                    hideModal(registerModal);
+                    if (registerSuccess) registerSuccess.style.display = 'none';
+                    registerForm.reset();
+                    // clear hidden program id after submit
+                    const pid = document.getElementById('regProgramId'); if (pid) pid.value = '';
+                }, 1500);
+            }
+        });
+    }
+
+    // Open register modal when clicking a flyer and set program id
+    document.querySelectorAll('.event-flyer').forEach(img => {
+        img.addEventListener('click', function(e) {
+            const pid = img.getAttribute('data-program-id');
+            const pidInput = document.getElementById('regProgramId');
+            if (pidInput) pidInput.value = pid || '';
+            showModal(registerModal);
+        });
+    });
+
+    // Real-time registration counts: poll server endpoint and update UI
+    async function updateRegistrationCounts() {
+        try {
+            const res = await fetch('api/registration_counts.php', { method: 'GET' });
+            if (!res.ok) throw new Error('Network');
+            const data = await res.json(); // expected { total: N, counts: { '1': 10, '2': 4 } }
+            if (typeof data.total !== 'undefined') {
+                const totalEl = document.getElementById('totalRegistrations');
+                if (totalEl) totalEl.textContent = data.total;
+            }
+            if (data.counts) {
+                Object.keys(data.counts).forEach(pid => {
+                    const el = document.querySelector('.reg-count[data-program-id="' + pid + '"]');
+                    if (el) el.textContent = data.counts[pid];
+                });
+            }
+        } catch (err) {
+            // no-op; keep previous values
+            // console.debug('Counts fetch failed', err);
+        }
+    }
+
+    // Poll every 10 seconds
+    updateRegistrationCounts();
+    setInterval(updateRegistrationCounts, 10000);
+
+    // ========== Add to Calendar Button ========== 
+    const addToCalendarBtn = document.getElementById('addToCalendarBtn');
+    if (addToCalendarBtn) {
+        addToCalendarBtn.addEventListener('click', function() {
+            const title = 'Friends & Partners Impartation Conference 2025';
+            const description = 'Join us for an extraordinary gathering of friends and partners for divine impartation, powerful worship, and transformative Word.';
+            const location = 'Accra, Ghana';
+            const startDate = '20251207T090000'; // 7th Dec 2025, 9:00 AM
+            const endDate = '20251207T140000'; // 7th Dec 2025, 2:00 PM
+            const icsContent = `BEGIN:VCALENDAR\nVERSION:2.0\nBEGIN:VEVENT\nSUMMARY:${title}\nDESCRIPTION:${description}\nLOCATION:${location}\nDTSTART:${startDate}\nDTEND:${endDate}\nEND:VEVENT\nEND:VCALENDAR`;
+            const blob = new Blob([icsContent.replace(/\n/g, '\r\n')], { type: 'text/calendar' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'CityOfGoldConference2025.ics';
+            document.body.appendChild(a);
+            a.click();
+            setTimeout(() => {
+                document.body.removeChild(a);
+                URL.revokeObjectURL(url);
+            }, 100);
+        });
+    }
+
+    // ========== Admin Panel Events ========== 
+    function showAdminPanel() {
+        setAdminLoggedIn(true);
+        showModal(adminPanel);
+        showAdminTab('programs');
+    }
+    if (closeAdminPanel) closeAdminPanel.addEventListener('click', () => {
+        hideModal(adminPanel);
+    });
+
+    // Logout: call API to destroy session and clear client state
+    if (logoutAdmin) logoutAdmin.addEventListener('click', async () => {
+        try {
+            await fetch('api/auth.php', { method: 'DELETE', credentials: 'same-origin' });
+        } catch (e) {
+            // ignore network errors
+        }
+        setAdminLoggedIn(false);
+        hideModal(adminPanel);
+    });
+
+    // ========== Session logic ========== 
+    function isAdminLoggedIn() {
+        return sessionStorage.getItem('adminLoggedIn') === 'true';
+    }
+    function setAdminLoggedIn(val) {
+        sessionStorage.setItem('adminLoggedIn', val ? 'true' : 'false');
+    }
+    if (isAdminLoggedIn()) {
+        showModal(adminPanel);
+    }
+
+    // ========== Admin tab highlight & switching ========== 
+    document.querySelectorAll('.admin-tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+            document.querySelectorAll('.admin-tab-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            showAdminTab(btn.getAttribute('data-tab'));
+        });
+    });
+
+    // ========== Tab content logic ========== 
+    function showAdminTab(tab) {
+        const tabContent = document.getElementById('adminTabContent');
+        if (!tabContent) return;
+        if (tab === 'programs') {
+            tabContent.innerHTML = '<div id="programsAdminUI"></div>';
+            renderProgramsAdminUI();
+        } else if (tab === 'users') {
+            tabContent.innerHTML = '<div id="usersAdminUI"></div>';
+            renderUsersAdminUI();
+        } else if (tab === 'registrations') {
+            tabContent.innerHTML = '<div id="registrationsAdminUI"></div>';
+            renderRegistrationsAdminUI();
+        } else if (tab === 'messages') {
+            tabContent.innerHTML = '<div id="messagesAdminUI"></div>';
+            renderMessagesAdminUI();
+        } else {
+            tabContent.innerHTML = '<p>Feature coming soon!</p>';
+        }
+    }
+// ...existing code...
+            statsObserver.observe(statsSection);
+        
+        // Loading animation for SEND MESSAGE button
+        const contactForm = document.getElementById('contactForm');
+        if (contactForm) {
+            contactForm.addEventListener('submit', function(e) {
+                const btn = document.getElementById('sendMessageBtn');
+                btn.disabled = true;
+                btn.innerHTML = '<span style="display:inline-block;width:1.5em;height:1.5em;border:3px solid var(--gold);border-top:3px solid var(--white);border-radius:50%;animation:spin 1s linear infinite;vertical-align:middle;margin-right:0.5em;"></span>Sending...';
+                setTimeout(() => {
+                    btn.disabled = false;
+                    btn.innerHTML = 'SEND MESSAGE';
+                }, 2000); // Simulate sending
+            });
+        }
+
+        // Add keyboard accessibility to scroll-top button
+        const scrollTopBtn = document.getElementById('scrollTop');
+        if (scrollTopBtn) {
+            scrollTopBtn.setAttribute('tabindex', '0');
+            scrollTopBtn.setAttribute('aria-label', 'Scroll to top');
+            scrollTopBtn.addEventListener('keydown', function(e) {
+                if (e.key === 'Enter' || e.key === ' ') {
+                    scrollToTop();
+                }
+            });
+        }
+
+        // Add keyboard accessibility to social links
+        document.querySelectorAll('.social-link').forEach(link => {
+            link.setAttribute('tabindex', '0');
+            link.setAttribute('aria-label', 'Social link');
+        });
+
+        // Add focus style to social links
+        const style = document.createElement('style');
+        style.innerHTML = `.social-link:focus { box-shadow: 0 0 0 3px var(--gold); outline: none; }`;
+        document.head.appendChild(style);
+
+        // Add focus style to scroll-top button
+        const style2 = document.createElement('style');
+        style2.innerHTML = `.scroll-top:focus { box-shadow: 0 0 0 3px var(--gold); outline: none; }`;
+        document.head.appendChild(style2);
+
+        // Loading spinner animation
+        const style3 = document.createElement('style');
+        style3.innerHTML = `@keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }`;
+        document.head.appendChild(style3);
+        // Admin Button and Login Modal Logic
+    // removed duplicate declaration
+    // removed duplicate declaration
+    // removed duplicate declaration
+    // removed duplicate declaration
+    // removed duplicate declaration
+
+        adminBtn.addEventListener('click', () => {
+            adminLoginModal.style.display = 'flex';
+        });
+        closeAdminLogin.addEventListener('click', () => {
+            adminLoginModal.style.display = 'none';
+            adminLoginError.style.display = 'none';
+            adminLoginForm.reset();
+        });
+        adminLoginForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            const username = document.getElementById('adminUsername').value.trim();
+            const password = document.getElementById('adminPassword').value;
+            fetch('api/auth.php', {
+                method: 'POST',
+                credentials: 'same-origin',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ username, password })
+            })
+            .then(res => res.json())
+            .then(data => {
+                if (data.success) {
+                    // redirect to admin dashboard which requires session
+                    window.location.href = 'admin.php';
+                } else {
+                    adminLoginError.textContent = data.error || 'Invalid credentials.';
+                    adminLoginError.style.display = 'block';
+                }
+            })
+            .catch(() => {
+                adminLoginError.textContent = 'Server error.';
+                adminLoginError.style.display = 'block';
+            });
+        });
+
+        function showAdminPanel() {
+            document.getElementById('adminPanel').style.display = 'flex';
+            showAdminTab('programs');
+        }
+
+        // Admin panel close button
+        document.getElementById('closeAdminPanel').addEventListener('click', function() {
+            document.getElementById('adminPanel').style.display = 'none';
+        });
+
+        // Tab switching logic
+        document.querySelectorAll('.admin-tab-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                showAdminTab(this.getAttribute('data-tab'));
+            });
+        });
+
+        function showAdminTab(tab) {
+            const tabContent = document.getElementById('adminTabContent');
+            if (tab === 'programs') {
+                tabContent.innerHTML = '<div id="programsAdminUI"></div>';
+                renderProgramsAdminUI();
+            } else {
+                tabContent.innerHTML = '<div style="text-align:center;color:var(--gray);font-size:1.1rem;">Feature coming soon!</div>';
+            }
+        }
+
+        // Programs Management UI will be implemented next
+        async function renderProgramsAdminUI() {
+            // Start with empty list and fetch canonical programs from server
+            let programs = [];
+            try {
+                const res = await fetch('api/programs.php', { method: 'GET', credentials: 'same-origin' });
+                if (res.ok) {
+                    const srv = await res.json();
+                    if (Array.isArray(srv)) {
+                        programs = srv.map(p => ({ id: p.id, name: p.name, icon: p.icon, location: p.location, flyer: p.flyer || null, flyer_thumb: p.flyer_thumb || null, times: p.times || [] }));
+                    }
+                } else {
+                    // Not authorized or error - leave programs empty and show message below
+                }
+            } catch (err) {
+                // network or unauthorized
+                programs = [];
+            }
+
+            // UI for adding new program
+            let html = `<h3 style='color:var(--gold);margin-bottom:1rem;'>Add New Program</h3>
+                <form id='addProgramForm' style='display:flex;flex-wrap:wrap;gap:1rem;margin-bottom:2rem;'>
+                    <input type='text' id='programName' placeholder='Program Name' required style='flex:2 1 180px;padding:0.7rem 1rem;border-radius:8px;border:1px solid var(--gray);font-size:1rem;'>
+                    <input type='text' id='programIcon' placeholder='Icon (emoji)' maxlength='2' required style='width:60px;padding:0.7rem 1rem;border-radius:8px;border:1px solid var(--gray);font-size:1.3rem;text-align:center;'>
+                    <input type='text' id='programLocation' placeholder='Location' required style='flex:2 1 120px;padding:0.7rem 1rem;border-radius:8px;border:1px solid var(--gray);font-size:1rem;'>
+                    <button type='submit' class='btn btn-primary' style='padding:0.7rem 2rem;'>Add Program</button>
+                </form>`;
+
+            // List all programs
+            html += `<h3 style='color:var(--gold);margin-bottom:1rem;'>Programs List</h3>`;
+            if (programs.length === 0) {
+                html += `<div style='color:var(--gray);text-align:center;'>No programs added yet.</div>`;
+            } else {
+                html += `<div style='display:flex;flex-direction:column;gap:1.5rem;'>`;
+                programs.forEach((prog, idx) => {
+                    html += `<div class='program-card' style='border:1px solid var(--gold);border-radius:12px;padding:1.2rem;position:relative;'>
+                        <div style='display:flex;align-items:center;gap:1rem;'>
+                            <span style='font-size:2rem;'>${prog.icon}</span>
+                            <div>
+                                <div style='font-weight:700;font-size:1.2rem;'>${prog.name}</div>
+                                <div style='color:var(--gray);font-size:0.98rem;'>${prog.location}</div>
+                            </div>
+                        </div>
+                        <div style='margin-top:0.8rem;display:flex;gap:1rem;align-items:flex-start;'>
+                            <div style='width:140px;flex:0 0 140px;'>
+                                ${prog.flyer_thumb ? `<img src="${prog.flyer_thumb}" alt="${prog.name} flyer" style="width:100%;height:90px;object-fit:cover;border-radius:8px;">` : `<img src="images/gallery1_thumb.svg" alt="placeholder" style="width:100%;height:90px;object-fit:cover;border-radius:8px;">`}
+                            </div>
+                            <div style='flex:1;'>
+                                <form class='flyerForm' data-id='${prog.id || idx}' style='display:flex;gap:0.5rem;align-items:center;'>
+                                    <input type='file' accept='image/*' style='flex:1' />
+                                    <button class='btn btn-secondary' type='button' data-pid='${prog.id || idx}'>Upload</button>
+                                    <progress class='flyerProgress' value='0' max='100' style='width:120px;display:none;margin-left:6px;'></progress>
+                                </form>
+                            </div>
+                        </div>
+                        <div style='margin-top:1rem;'>
+                            <strong>Service Times:</strong>
+                            <ul style='margin:0.5rem 0 0 1.2rem;padding:0;'>${prog.times.map((t,i)=>`<li>${t} <button data-pidx='${idx}' data-tidx='${i}' class='deleteTimeBtn' style='background:none;border:none;color:red;font-size:1rem;cursor:pointer;' title='Delete time'>&times;</button></li>`).join('')}</ul>
+                            <form class='addTimeForm' data-pidx='${idx}' style='display:flex;gap:0.5rem;margin-top:0.5rem;'>
+                                <input type='text' placeholder='Add time (e.g. Sunday 10:30 AM)' required style='flex:1;padding:0.5rem 1rem;border-radius:8px;border:1px solid var(--gray);font-size:1rem;'>
+                                <button type='submit' class='btn btn-secondary' style='padding:0.5rem 1.2rem;'>Add Time</button>
+                            </form>
+                        </div>
+                        <div style='position:absolute;top:1rem;right:1rem;display:flex;gap:0.5rem;'>
+                            <button class='editProgramBtn admin-action-btn' data-pidx='${idx}' aria-label='Edit program' title='Edit program' style='background:transparent;border:none;cursor:pointer;padding:0;'>
+                                <svg width="26" height="26" viewBox="0 0 22 22" fill="none" xmlns="http://www.w3.org/2000/svg" class="admin-action-icon"><path d="M4 16.5V18H5.5L15.81 7.69L14.31 6.19L4 16.5ZM17.71 6.04C18.1 5.65 18.1 5.02 17.71 4.63L15.37 2.29C14.98 1.9 14.35 1.9 13.96 2.29L12.13 4.12L15.88 7.87L17.71 6.04Z" fill="#C9B037"/></svg>
+                            </button>
+                            <button class='deleteProgramBtn admin-action-btn' data-pidx='${idx}' aria-label='Delete program' title='Delete program' style='background:transparent;border:none;cursor:pointer;padding:0;'>
+                                <svg width="26" height="26" viewBox="0 0 22 22" fill="none" xmlns="http://www.w3.org/2000/svg" class="admin-action-icon"><path d="M6 19C6 20.1 6.9 21 8 21H14C15.1 21 16 20.1 16 19V7H6V19ZM19 4H15.5L14.79 3.29C14.61 3.11 14.35 3 14.09 3H9.91C9.65 3 9.39 3.11 9.21 3.29L8.5 4H5V6H19V4Z" fill="#C9B037"/></svg>
+                            </button>
+                        </div>
+                    </div>`;
+                });
+                html += `</div>`;
+            }
+
+            document.getElementById('programsAdminUI').innerHTML = html;
+
+            // Add program logic (AJAX/server-backed with fallback)
+            document.getElementById('addProgramForm').onsubmit = async function(e) {
+                e.preventDefault();
+                const name = document.getElementById('programName').value.trim();
+                const icon = document.getElementById('programIcon').value.trim() || '🏛️';
+                const location = document.getElementById('programLocation').value.trim();
+                if (!name || !icon || !location) {
+                    showAdminToast('Please fill all fields.', 'error');
+                    return;
+                }
+
+                try {
+                    const res = await fetch('api/programs.php', {
+                        method: 'POST',
+                        credentials: 'same-origin',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ name, icon, location })
+                    });
+                    if (!res.ok) throw new Error('Server returned ' + res.status);
+                    const data = await res.json();
+                    if (data.success) {
+                        showAdminToast('Program added', 'success');
+                        // Re-render admin UI and main events from server
+                        await renderProgramsAdminUI();
+                        renderDynamicEvents();
+                        document.getElementById('addProgramForm').reset();
+                        return;
+                    }
+                } catch (err) {
+                    // Server add failed — inform admin and keep UI unchanged
+                    showAdminToast('Failed to add program on server. Ensure you are logged in and the server is reachable.', 'error');
+                }
+            };
+
+        // ===== Users Management UI =====
+        async function renderUsersAdminUI() {
+            const container = document.getElementById('usersAdminUI');
+            if (!container) return;
+            container.innerHTML = `
+                <div class="admin-panel-card" style="padding:1rem;margin-bottom:1rem;">
+                    <h3 style="color:var(--gold);margin-bottom:0.8rem;">Create / Update Admin</h3>
+                    <form id="createAdminFormPanel" style="display:flex;gap:0.6rem;align-items:center;flex-wrap:wrap;">
+                        <input id="newAdminUsernamePanel" placeholder="Username" required style="padding:0.6rem 0.8rem;border-radius:6px;border:1px solid var(--gray);" />
+                        <input id="newAdminPasswordPanel" type="password" placeholder="Password" required style="padding:0.6rem 0.8rem;border-radius:6px;border:1px solid var(--gray);" />
+                        <button type="submit" class="btn btn-primary">Create</button>
+                    </form>
+                </div>
+                <div id="adminsListPanel"></div>
+            `;
+
+            async function loadAdminsPanel(){
+                const out = document.getElementById('adminsListPanel');
+                out.innerHTML = 'Loading...';
+                // get current admin id to prevent self-delete
+                let currentAdminId = null;
+                try {
+                    const s = await fetch('api/auth.php', { method: 'GET', credentials: 'same-origin' });
+                    if (s.ok) { const sd = await s.json(); currentAdminId = sd.admin_id || null; }
+                } catch (e) { currentAdminId = null; }
+                try {
+                    const res = await fetch('api/admins.php', { method: 'GET', credentials: 'same-origin' });
+                    if (!res.ok) { out.innerHTML = '<div style="color:var(--red);">Failed to load admins</div>'; return; }
+                    const data = await res.json();
+                    if (!Array.isArray(data)) {
+                        out.innerHTML = `<div style="color:var(--gray);">Admins count: ${data.count ?? 0}</div>`;
+                        return;
+                    }
+                    if (!data.length) { out.innerHTML = '<div style="color:var(--gray);">No admins yet.</div>'; return; }
+                    out.innerHTML = data.map(a => {
+                        const disableDelete = (currentAdminId && parseInt(currentAdminId) === parseInt(a.id));
+                        return `
+                        <div style="display:flex;justify-content:space-between;align-items:center;padding:0.6rem;border:1px solid rgba(0,0,0,0.06);margin-bottom:0.4rem;border-radius:6px;">
+                            <div><strong>${a.username}</strong> <span style="color:var(--gray);font-size:0.95rem;margin-left:0.6rem;">(id: ${a.id})</span></div>
+                            <div style="display:flex;gap:0.5rem;align-items:center;">
+                                <button data-id="${a.id}" class="editAdminBtnPanel btn">Edit</button>
+                                <button data-id="${a.id}" class="delAdminBtnPanel btn" ${disableDelete? 'disabled title="Cannot delete active admin"' : ''}>Delete</button>
+                            </div>
+                        </div>
+                    `}).join('');
+                    // wire buttons
+                    document.querySelectorAll('.editAdminBtnPanel').forEach(b => b.onclick = async ()=>{
+                        const id = b.getAttribute('data-id');
+                        const newUser = prompt('New username (leave blank to keep)');
+                        const newPass = prompt('New password (leave blank to keep)');
+                        if ((newUser === null || newUser.trim()==='') && (newPass === null || newPass==='')) return;
+                        const payload = { id: parseInt(id) };
+                        if (newUser && newUser.trim()!=='') payload.username = newUser.trim();
+                        if (newPass && newPass!=='') payload.password = newPass;
+                        try {
+                            const res = await fetch('api/admins.php', { method: 'PUT', credentials: 'same-origin', headers: { 'Content-Type':'application/json' }, body: JSON.stringify(payload) });
+                            const d = await res.json();
+                            if (res.ok && d.success) { showAdminToast('Admin updated', 'success'); loadAdminsPanel(); } else { showAdminToast(d.error || 'Update failed', 'error'); }
+                        } catch (err) { showAdminToast('Update failed: ' + err.message, 'error'); }
+                    });
+                    document.querySelectorAll('.delAdminBtnPanel').forEach(b => b.onclick = async ()=>{
+                        const id = b.getAttribute('data-id');
+                        if (!confirm('Delete this admin?')) return;
+                        try {
+                            const resp = await fetch('api/admins.php', { method: 'DELETE', credentials: 'same-origin', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ id: id }) });
+                            const dd = await resp.json();
+                            if (resp.ok && dd.success) { showAdminToast('Deleted', 'success'); loadAdminsPanel(); }
+                            else { showAdminToast(dd.error || 'Delete failed', 'error'); }
+                        } catch (e) { showAdminToast('Delete failed', 'error'); }
+                    });
+                } catch (e) {
+                    out.innerHTML = '<div style="color:var(--red);">Server error</div>';
+                }
+            }
+
+            document.getElementById('createAdminFormPanel').addEventListener('submit', async function(e){
+                e.preventDefault();
+                const user = document.getElementById('newAdminUsernamePanel').value.trim();
+                const pass = document.getElementById('newAdminPasswordPanel').value;
+                if (!user || !pass) return alert('Username and password required');
+                try {
+                    const res = await fetch('api/admins.php', { method: 'POST', credentials: 'same-origin', headers: { 'Content-Type':'application/json' }, body: JSON.stringify({ username: user, password: pass }) });
+                    if (!res.ok) throw new Error('Server returned ' + res.status);
+                    const data = await res.json();
+                    if (data.success) {
+                        alert('Admin created/updated');
+                        document.getElementById('createAdminFormPanel').reset();
+                        loadAdminsPanel();
+                    } else {
+                        alert('Create failed: ' + (data.error || 'Server'));
+                    }
+                } catch (err) {
+                    alert('Create failed: ' + err.message);
+                }
+            });
+
+            // initial load
+            loadAdminsPanel();
+        }
+
+            // Delete program logic (AJAX)
+            document.querySelectorAll('.deleteProgramBtn').forEach(btn => {
+                btn.onclick = async function() {
+                    const idx = +btn.getAttribute('data-pidx');
+                    const prog = programs[idx];
+                    if (!confirm('Delete this program?')) return;
+                    if (prog && prog.id) {
+                        try {
+                            const res = await fetch('api/programs.php', { method: 'DELETE', credentials: 'same-origin', headers: { 'Content-Type':'application/json' }, body: JSON.stringify({ id: prog.id }) });
+                            if (!res.ok) throw new Error('Server returned ' + res.status);
+                            const d = await res.json();
+                            if (d.success) {
+                                showAdminToast('Program deleted', 'success');
+                                await renderProgramsAdminUI();
+                                renderDynamicEvents();
+                                return;
+                            }
+                        } catch (err) {
+                            showAdminToast('Failed to delete program on server. Check your session and try again.', 'error');
+                            return;
+                        }
+                    } else {
+                        // No server id for this program; simply refresh UI
+                        await renderProgramsAdminUI();
+                        renderDynamicEvents();
+                    }
+                };
+            });
+
+            // Edit program logic (AJAX)
+            document.querySelectorAll('.editProgramBtn').forEach(btn => {
+                btn.onclick = function() {
+                    const idx = +btn.getAttribute('data-pidx');
+                    const prog = programs[idx];
+                    const newName = prompt('Edit program name:', prog.name);
+                    if (newName === null) return;
+                    const newIcon = prompt('Edit icon (emoji):', prog.icon);
+                    if (newIcon === null) return;
+                    const newLoc = prompt('Edit location:', prog.location);
+                    if (newLoc === null) return;
+                    prog.name = newName.trim();
+                    prog.icon = newIcon.trim();
+                    prog.location = newLoc.trim();
+
+                    // If program has an id, persist to server via PUT
+                    if (prog && prog.id) {
+                        (async () => {
+                            try {
+                                const body = { id: prog.id, name: prog.name, icon: prog.icon, location: prog.location, times: prog.times || [] };
+                                const res = await fetch('api/programs.php', { method: 'PUT', credentials: 'same-origin', headers: { 'Content-Type':'application/json' }, body: JSON.stringify(body) });
+                                if (!res.ok) throw new Error('Server returned ' + res.status);
+                                const d = await res.json();
+                                if (d.success) {
+                                    showAdminToast('Program updated', 'success');
+                                    await renderProgramsAdminUI();
+                                    renderDynamicEvents();
+                                    return;
+                                }
+                            } catch (err) {
+                                // fallback to local
+                            }
+                        })();
+                    }
+
+                    // fallback/local update - server update failed
+                    showAdminToast('Failed to update program on server. Please check your session and try again.', 'error');
+                    // refresh from server to avoid local inconsistency
+                    renderProgramsAdminUI();
+                };
+            });
+
+            // Add service time logic
+            document.querySelectorAll('.addTimeForm').forEach(form => {
+                form.onsubmit = function(e) {
+                    e.preventDefault();
+                    const idx = +form.getAttribute('data-pidx');
+                    const input = form.querySelector('input');
+                    const time = input.value.trim();
+                    if (time) {
+                        programs[idx].times.push(time);
+                        // If server-backed, persist times
+                        const prog = programs[idx];
+                        if (prog && prog.id) {
+                            (async () => {
+                                try {
+                                    const res = await fetch('api/programs.php', { method: 'PUT', credentials: 'same-origin', headers: { 'Content-Type':'application/json' }, body: JSON.stringify({ id: prog.id, name: prog.name, icon: prog.icon, location: prog.location, times: prog.times }) });
+                                    if (!res.ok) throw new Error('Server returned ' + res.status);
+                                    const d = await res.json();
+                                    if (d.success) {
+                                        showAdminToast('Service time added', 'success');
+                                        await renderProgramsAdminUI();
+                                        renderDynamicEvents();
+                                        return;
+                                    }
+                                } catch (err) {
+                                    // fallback handled below
+                                }
+                            })();
+                        }
+
+                        // server update failed — inform admin and refresh from server
+                        showAdminToast('Failed to add service time on server. Please try again.', 'error');
+                        renderProgramsAdminUI();
+                        renderDynamicEvents();
+                    } else {
+                        showAdminToast('Enter a valid service time.', 'error');
+                    }
+                };
+            });
+
+            // Delete service time logic
+            document.querySelectorAll('.deleteTimeBtn').forEach(btn => {
+                btn.onclick = function() {
+                    const pidx = +btn.getAttribute('data-pidx');
+                    const tidx = +btn.getAttribute('data-tidx');
+                    programs[pidx].times.splice(tidx, 1);
+                    const prog = programs[pidx];
+                    if (prog && prog.id) {
+                        (async () => {
+                            try {
+                                const res = await fetch('api/programs.php', { method: 'PUT', credentials: 'same-origin', headers: { 'Content-Type':'application/json' }, body: JSON.stringify({ id: prog.id, name: prog.name, icon: prog.icon, location: prog.location, times: prog.times }) });
+                                if (!res.ok) throw new Error('Server returned ' + res.status);
+                                const d = await res.json();
+                                if (d.success) {
+                                    showAdminToast('Service time deleted', 'success');
+                                    await renderProgramsAdminUI();
+                                    renderDynamicEvents();
+                                    return;
+                                }
+                            } catch (err) {
+                                // fallback handled below
+                            }
+                        })();
+                    }
+
+                    // server update failed or no local persistence allowed — refresh from server
+                    showAdminToast('Failed to delete service time on server. Please try again.', 'error');
+                    renderProgramsAdminUI();
+                    renderDynamicEvents();
+                };
+            });
+            // Flyer upload handlers (admin) - use XHR with progress and immediate thumbnail update
+            document.querySelectorAll('.flyerForm').forEach(f => {
+                const input = f.querySelector('input[type=file]');
+                const btn = f.querySelector('button');
+                const progress = f.querySelector('.flyerProgress');
+                btn.addEventListener('click', function() {
+                    const file = input.files[0];
+                    const pid = f.getAttribute('data-id');
+                    if (!file) { showAdminToast('Select an image to upload', 'error'); return; }
+                    const fd = new FormData();
+                    fd.append('image', file);
+                    fd.append('program_id', pid);
+
+                    const xhr = new XMLHttpRequest();
+                    xhr.open('POST', 'api/upload_flyer.php', true);
+                    xhr.withCredentials = true;
+                    xhr.upload.onprogress = function(e) {
+                        if (e.lengthComputable) {
+                            const pct = Math.round((e.loaded / e.total) * 100);
+                            progress.value = pct;
+                            progress.style.display = 'inline-block';
+                        }
+                    };
+                    // disable button and show uploading state
+                    const origBtnText = btn.textContent;
+                    try { btn.disabled = true; btn.textContent = 'Uploading...'; } catch (e) {}
+
+                    xhr.onreadystatechange = async function() {
+                        if (xhr.readyState !== 4) return;
+                        progress.style.display = 'none';
+                        // restore button state
+                        try { btn.disabled = false; btn.textContent = origBtnText; } catch (e) {}
+                        if (xhr.status === 200) {
+                            let data;
+                            try { data = JSON.parse(xhr.responseText); } catch (err) { data = null; }
+                            if (data && data.success) {
+                                // Update server-side program record (PUT)
+                                // Try to find the program in the local programs array to reuse metadata
+                                const pidx = programs.findIndex(x => String(x.id) === String(pid));
+                                const name = pidx >= 0 ? (programs[pidx].name || '') : '';
+                                const icon = pidx >= 0 ? (programs[pidx].icon || '🏛️') : '🏛️';
+                                const location = pidx >= 0 ? (programs[pidx].location || '') : '';
+                                try {
+                                    await fetch('api/programs.php', { method: 'PUT', credentials: 'same-origin', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ id: pid, name: name, icon: icon, location: location, flyer: data.path, flyer_thumb: data.thumb }) });
+                                } catch (err) {
+                                    // non-fatal - we still update UI
+                                }
+
+                                // Update local programs array if present
+                                if (pidx >= 0) {
+                                    programs[pidx].flyer = data.path;
+                                    programs[pidx].flyer_thumb = data.thumb;
+                                }
+
+                                // Update thumbnail in this admin card immediately
+                                const card = f.closest('.program-card');
+                                if (card) {
+                                    const img = card.querySelector('img');
+                                    if (img) {
+                                        img.src = data.thumb || data.path;
+                                    }
+                                }
+
+                                showAdminToast('Flyer uploaded', 'success');
+                                // Refresh main events listing to reflect new flyer without re-rendering admin list
+                                renderDynamicEvents();
+                            } else {
+                                showAdminToast((data && data.error) ? data.error : 'Upload failed', 'error');
+                            }
+                        } else {
+                            showAdminToast('Upload failed', 'error');
+                        }
+                    };
+                    xhr.onerror = function() { progress.style.display = 'none'; try { btn.disabled = false; btn.textContent = origBtnText; } catch(e){}; showAdminToast('Upload failed', 'error'); };
+                    xhr.send(fd);
+                });
+            });
+            // ========== Modal fade logic ==========
+function showModal(modal) {
+  modal.style.display = 'flex';  // or 'block'
+  void modal.offsetHeight;       // force reflow
+  modal.classList.add('show');
+}
+function hideModal(modal) {
+  modal.classList.remove('show');
+  setTimeout(() => {
+    modal.style.display = 'none';
+  }, 400);  // match your CSS transition duration
+}
+
+// ========== Tab highlighting + switching ==========
+document.querySelectorAll('.admin-tab-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.admin-tab-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    const tab = btn.getAttribute('data-tab');
+    showAdminTab(tab);
+  });
+});
+
+// ========== Element references ==========
+const adminLoginModal = document.getElementById('adminLoginModal');
+const registerModal = document.getElementById('registerModal');
+const adminPanel = document.getElementById('adminPanel');
+
+const adminLoginError = document.getElementById('adminLoginError');
+const adminLoginForm = document.getElementById('adminLoginForm');
+
+const registerForm = document.getElementById('registerForm');
+const registerSuccess = document.getElementById('registerSuccess');
+
+const openRegisterModalBtn = document.getElementById('openRegisterModal');
+const closeRegisterModalBtn = document.getElementById('closeRegisterModal');
+
+const adminBtn = document.getElementById('adminBtn');
+const closeAdminLogin = document.getElementById('closeAdminLogin');
+
+const closeAdminPanel = document.getElementById('closeAdminPanel');
+const logoutAdmin = document.getElementById('logoutAdmin');
+
+// ========== Admin Login Modal Logic ==========
+adminBtn.addEventListener('click', () => {
+  showModal(adminLoginModal);
+});
+closeAdminLogin.addEventListener('click', () => {
+  hideModal(adminLoginModal);
+  if (adminLoginError) adminLoginError.style.display = 'none';
+  if (adminLoginForm) adminLoginForm.reset();
+});
+adminLoginForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const user = document.getElementById('adminUser').value;
+    const pass = document.getElementById('adminPass').value;
+
+    fetch('api/auth.php', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ username: user, password: pass })
+    }).then(res => res.json()).then(data => {
+        if (data.success) {
+            showAdminPanel();
+            hideModal(adminLoginModal);
+        } else {
+            if (adminLoginError) adminLoginError.style.display = 'block';
+        }
+    }).catch(err => {
+        // fallback: local placeholder behavior
+        if (user === 'admin' && pass === 'password') {
+            showAdminPanel();
+            hideModal(adminLoginModal);
+        } else {
+            if (adminLoginError) adminLoginError.style.display = 'block';
+        }
+    });
+});
+
+// ========== Registration Modal Logic ==========
+openRegisterModalBtn.addEventListener('click', () => {
+    showModal(registerModal);
+});
+closeRegisterModalBtn.addEventListener('click', () => {
+    hideModal(registerModal);
+    if (registerSuccess) registerSuccess.style.display = 'none';
+    if (registerForm) registerForm.reset();
+});
+
+// ========== Admin Panel Logic ==========
+function showAdminPanel() {
+  setAdminLoggedIn(true);
+  showModal(adminPanel);
+  showAdminTab('programs');
+}
+closeAdminPanel.addEventListener('click', () => {
+  hideModal(adminPanel);
+});
+logoutAdmin.addEventListener('click', () => {
+    // Call server to destroy session
+    fetch('api/auth.php', { method: 'DELETE', credentials: 'same-origin' }).then(() => {
+        setAdminLoggedIn(false);
+        hideModal(adminPanel);
+    }).catch(() => {
+        // Fallback: still clear local state
+        setAdminLoggedIn(false);
+        hideModal(adminPanel);
+    });
+});
+
+// ========== Session logic ==========
+function isAdminLoggedIn() {
+  return sessionStorage.getItem('adminLoggedIn') === 'true';
+}
+function setAdminLoggedIn(val) {
+  sessionStorage.setItem('adminLoggedIn', val ? 'true' : 'false');
+}
+
+// On page load, if admin is logged in, show admin panel via fade
+if (isAdminLoggedIn()) {
+  showModal(adminPanel);
+}
+
+// ========== Tab content rendering ==========
+function showAdminTab(tab) {
+  const tabContent = document.getElementById('adminTabContent');
+  if (!tabContent) return;
+  if (tab === 'programs') {
+    tabContent.innerHTML = `<div id="programsAdminUI"></div>`;
+    renderProgramsAdminUI();
+  } else if (tab === 'registrations') {
+    tabContent.innerHTML = `<div id="registrationsAdminUI"></div>`;
+    renderRegistrationsAdminUI();
+  } else if (tab === 'messages') {
+    tabContent.innerHTML = `<div id="messagesAdminUI"></div>`;
+    renderMessagesAdminUI();
+  } else {
+    tabContent.innerHTML = `<div style="text-align:center;color:var(--gray);font-size:1.1rem;">Feature coming soon!</div>`;
+  }
+}
+
+// ========== Render functions ==========
+function renderRegistrationsAdminUI() {
+    const render = (regsList) => {
+        let html = `<h3 style='color:var(--gold);margin-bottom:1rem;'>Conference Registrations</h3>`;
+        if (!regsList || regsList.length === 0) {
+            html += `<div style='color:var(--gray);text-align:center;'>No registrations yet.</div>`;
+        } else {
+            html += `<div style='display:flex;flex-direction:column;gap:1.2rem;'>`;
+            regsList.forEach((reg, idx) => {
+                const ts = reg.created_at || reg.timestamp || '';
+                html += `<div style='border:1px solid var(--gold);border-radius:12px;padding:1.2rem;position:relative;'>` +
+                                `<div><strong>Name:</strong> ${reg.name}</div>` +
+                                `<div><strong>Email:</strong> ${reg.email}</div>` +
+                                `<div><strong>Phone:</strong> ${reg.phone || ''}</div>` +
+                                `<div><strong>Location:</strong> ${reg.location || ''}</div>` +
+                                `<div><strong>Attendees:</strong> ${reg.attendees || 1}</div>` +
+                                `<div><strong>Timestamp:</strong> ${ts}</div>` +
+                                `<button class='deleteRegBtn' data-ridx='${idx}' style='position:absolute;top:1rem;right:1rem;background:var(--gold);color:var(--white);border:none;border-radius:6px;padding:0.3rem 0.8rem;font-weight:600;cursor:pointer;'>🗑️ Delete</button>` +
+                                `</div>`;
+            });
+            html += `</div>`;
+        }
+        const container = document.getElementById('registrationsAdminUI');
+        if (container) container.innerHTML = html;
+
+        document.querySelectorAll('.deleteRegBtn').forEach(btn => {
+            btn.onclick = async () => {
+                const idx = +btn.getAttribute('data-ridx');
+                const id = btn.getAttribute('data-id');
+                if (!confirm('Delete this registration?')) return;
+                if (id) {
+                    try {
+                        const res = await fetch('api/registrations.php', { method: 'DELETE', credentials: 'same-origin', headers: { 'Content-Type':'application/json' }, body: JSON.stringify({ id }) });
+                        if (!res.ok) throw new Error('Server returned ' + res.status);
+                        const d = await res.json();
+                        if (d.success) {
+                            showAdminToast('Registration deleted!', 'success');
+                            await renderRegistrationsAdminUI();
+                            return;
+                        }
+                    } catch (err) {
+                        showAdminToast('Failed to delete registration on server. Check your session.', 'error');
+                        return;
+                    }
+                }
+                // If no server id is present, indicate that deletion isn't possible
+                showAdminToast('Cannot delete this registration (no server id).', 'error');
+            };
+        });
+    };
+
+    fetch('api/registrations.php', { method: 'GET', credentials: 'same-origin' })
+        .then(async res => {
+            if (!res.ok) throw new Error('Not authorized or failed');
+            const data = await res.json();
+            render(data || []);
+        }).catch(() => {
+            const container = document.getElementById('registrationsAdminUI');
+            if (container) container.innerHTML = '<div style="color:var(--red);text-align:center;">Failed to load registrations. Check your admin session or server.</div>';
+        });
+}
+
+function renderMessagesAdminUI() {
+    const render = (msgs) => {
+        let html = `<h3 style='color:var(--gold);margin-bottom:1rem;'>Contact Messages</h3>`;
+        if (!msgs || msgs.length === 0) {
+            html += `<div style='color:var(--gray);text-align:center;'>No messages yet.</div>`;
+        } else {
+            html += `<div style='display:flex;flex-direction:column;gap:1.2rem;'>`;
+            msgs.forEach((msg, idx) => {
+                const phone = msg.phone || '';
+                const subject = msg.subject || '';
+                const content = msg.content || msg.message || '';
+                const ts = msg.created_at || msg.timestamp || '';
+                html += `<div style='border:1px solid var(--gold);border-radius:12px;padding:1.2rem;position:relative;'>` +
+                                `<div><strong>Name:</strong> ${msg.name}</div>` +
+                                `<div><strong>Email:</strong> ${msg.email}</div>` +
+                                `<div><strong>Phone:</strong> ${phone}</div>` +
+                                `<div><strong>Subject:</strong> ${subject}</div>` +
+                                `<div><strong>Message:</strong> ${content}</div>` +
+                                `<div><strong>Timestamp:</strong> ${ts}</div>` +
+                                `<button class='deleteMsgBtn' data-midx='${idx}' data-id='${msg.id || ''}' style='position:absolute;top:1rem;right:1rem;background:var(--gold);color:var(--white);border:none;border-radius:6px;padding:0.3rem 0.8rem;font-weight:600;cursor:pointer;'>🗑️ Delete</button>` +
+                                `</div>`;
+            });
+            html += `</div>`;
+        }
+        const container = document.getElementById('messagesAdminUI');
+        if (container) container.innerHTML = html;
+
+        document.querySelectorAll('.deleteMsgBtn').forEach(btn => {
+            btn.onclick = async () => {
+                const id = btn.getAttribute('data-id');
+                if (!confirm('Delete this message?')) return;
+                if (!id) {
+                    showAdminToast('Message cannot be deleted (no id).', 'error');
+                    return;
+                }
+                try {
+                    const res = await fetch('api/messages.php', { method: 'DELETE', credentials: 'same-origin', headers: { 'Content-Type':'application/json' }, body: JSON.stringify({ id }) });
+                    if (!res.ok) throw new Error('Server returned ' + res.status);
+                    const d = await res.json();
+                    if (d.success) {
+                        showAdminToast('Message deleted!', 'success');
+                        await renderMessagesAdminUI();
+                        return;
+                    }
+                } catch (err) {
+                    showAdminToast('Failed to delete message on server. Check your session.', 'error');
+                }
+            };
+        });
+    };
+
+    fetch('api/messages.php', { method: 'GET', credentials: 'same-origin' })
+        .then(async res => {
+            if (!res.ok) throw new Error('Not authorized or failed');
+            const data = await res.json();
+            render(data || []);
+        }).catch(() => {
+            const container = document.getElementById('messagesAdminUI');
+            if (container) container.innerHTML = '<div style="color:var(--red);text-align:center;">Failed to load messages. Check your admin session or server.</div>';
+        });
+}
+
+// Render dynamic events / programs on the main page.
+async function renderDynamicEvents() {
+    const container = document.getElementById('dynamicEventsContainer');
+    if (!container) return;
+
+    // Try server first (admin-added programs will be stored server-side)
+    try {
+        const res = await fetch('api/programs.php', { method: 'GET', credentials: 'same-origin' });
+        if (res.ok) {
+            const programs = await res.json();
+            if (!programs || programs.length === 0) {
+                container.innerHTML = '<div style="color:var(--gray);text-align:center;">No upcoming programs yet.</div>';
+                return;
+            }
+            container.innerHTML = programs.map(p => {
+                const thumb = p.flyer_thumb ? p.flyer_thumb : (p.flyer ? p.flyer.replace(/\.jpg$/i, '_thumb.jpg') : 'images/gallery1_thumb.svg');
+                const main = p.flyer ? p.flyer : '';
+                    const html = `
+                <div class="event-card" style="margin-bottom:1.5rem;padding:1.2rem 1.5rem;background:var(--cream);border-radius:14px;box-shadow:0 2px 12px rgba(212,175,55,0.08);display:flex;gap:1rem;align-items:center;">
+                    <div style="width:120px;flex:0 0 120px;">
+                        <img class="event-flyer" data-full="${main || ''}" src="${thumb}" srcset="${thumb} 800w, ${main} 1600w" sizes="(max-width:600px) 100vw, 120px" alt="${p.name} flyer" style="width:100%;height:80px;object-fit:cover;border-radius:8px;cursor:pointer;">
+                    </div>
+                    <div style="flex:1;">
+                        <div style="font-weight:700;color:var(--gold);font-size:1.15rem;">${p.name}</div>
+                        <div style="margin:0.5rem 0;color:var(--dark);">${p.location || ''}</div>
+                    </div>
+                    <div style="flex:0 0 140px;display:flex;flex-direction:column;align-items:flex-end;gap:0.5rem;">
+                <div style="display:flex;align-items:center;gap:0.6rem;">
+                    <button class="btn btn-primary registerBtn" data-pid="${p.id}">Register</button>
+                    <a href="register.html?program_id=${p.id}" class="reg-link" style="text-decoration:none;">
+                      <span class="reg-count" data-pid="${p.id}" style="background:var(--gold);color:var(--white);padding:0.25rem 0.6rem;border-radius:999px;font-weight:700;font-size:0.95rem;">${p.registration_count || 0}</span>
+                    </a>
+                </div>
+            </div>
+                    </div>`;
+                    return html;   
+            }).join('');
+            // Attach click handlers for flyers to open modal
+            setTimeout(() => {
+                const flyers = container.querySelectorAll('.event-flyer');
+                flyers.forEach(img => {
+                    img.addEventListener('click', function() {
+                        const full = img.getAttribute('data-full');
+                        if (!full) return; // no full-size image
+                        const modal = document.getElementById('flyerModal');
+                        const modalImg = document.getElementById('flyerModalImg');
+                        modalImg.src = full;
+                        modal.classList.add('show');
+                        modal.style.display = 'flex';
+                    });
+                });
+            }, 50);
+            // Update counts from lightweight endpoint periodically
+            try { 
+                console.log('Page loaded, DOM ready, fetching initial registration counts...');
+                
+                // IMMEDIATE: Load counts as soon as possible
+                updateRegistrationCounts(); 
+                
+                // ALSO: Use multiple strategies to ensure DOM is ready
+                setTimeout(() => {
+                    console.log('Running delayed initial count fetch...');
+                    updateRegistrationCounts(); 
+                }, 500);
+                
+                // FALLBACK: Try again if DOM wasn't ready the first time
+                if (document.readyState === 'complete' || document.readyState === 'interactive') {
+                    console.log('DOM already ready, running immediate fetch...');
+                    updateRegistrationCounts();
+                }
+            } catch (e) {
+                console.error('Error fetching initial counts:', e);
+            }
+            setInterval(() => { 
+                try { 
+                    console.log('Auto-refreshing registration counts...');
+                    updateRegistrationCounts(); 
+                } catch(e){
+                    console.error('Error in auto-refresh:', e);
+                } 
+            }, 60000);
+            return;
+        }
+        // if not ok, fall through to local
+    } catch (e) {
+        // network or not authenticated -> fallback
+    }
+
+    // No server data available — show empty state (server is single source of truth)
+    container.innerHTML = '<div style="color:var(--gray);text-align:center;">No upcoming programs yet.</div>';
+}
+
+// Fetch registration counts and update any badges on the page
+// Immediate count increment for instant feedback
+function incrementCountDisplay(programId, attendees = 1) {
+    console.log('🔢 Incrementing count display for program:', programId, 'by', attendees);
+    
+    // Update program-specific badges immediately
+    const selectors = [
+        `.reg-count[data-pid="${programId}"]`,
+        `.reg-count[data-program-id="${programId}"]`,
+        `[data-program-id="${programId}"] .reg-count`,
+        `[data-pid="${programId}"] .reg-count`
+    ];
+    
+    let updated = 0;
+    selectors.forEach(selector => {
+        const badges = document.querySelectorAll(selector);
+        badges.forEach(badge => {
+            const currentCount = parseInt(badge.textContent) || 0;
+            const newCount = currentCount + attendees;
+            badge.textContent = newCount;
+            
+            // Add visual feedback
+            badge.classList.add('count-updated');
+            setTimeout(() => badge.classList.remove('count-updated'), 1000);
+            updated++;
+            
+            console.log('✅ Updated badge:', selector, 'from', currentCount, 'to', newCount);
+        });
+    });
+    
+    // Update total count immediately
+    const totalEl = document.getElementById('totalRegistrations');
+    if (totalEl && totalEl.textContent !== '...') {
+        const currentTotal = parseInt(totalEl.textContent) || 0;
+        const newTotal = currentTotal + attendees;
+        totalEl.textContent = newTotal;
+        totalEl.classList.add('count-updated');
+        setTimeout(() => totalEl.classList.remove('count-updated'), 1000);
+        console.log('✅ Updated total from', currentTotal, 'to', newTotal);
+    }
+    
+    console.log('📊 Incremented', updated, 'count displays');
+}
+
+// Real-time registration counts - UPDATED VERSION
+async function updateRegistrationCounts() {
+    console.log('🔄 Updating registration counts...');
+    
+    try {
+        const response = await fetch('api/registration_counts.php', { 
+            method: 'GET',
+            cache: 'no-cache',
+            headers: {
+                'Cache-Control': 'no-cache',
+                'Pragma': 'no-cache'
+            }
+        });
+        
+        if (!response.ok) {
+            throw new Error(`HTTP ${response.status}: ${response.statusText}`);
+        }
+        
+        const data = await response.json();
+        console.log('📊 Counts data received:', data);
+        
+        // Update total registrations
+        if (typeof data.total !== 'undefined') {
+            const totalEl = document.getElementById('totalRegistrations');
+            if (totalEl) {
+                const oldValue = totalEl.textContent;
+                totalEl.textContent = data.total;
+                totalEl.classList.remove('loading-count'); // Remove loading indicator
+                if (oldValue !== data.total.toString()) {
+                    totalEl.classList.add('count-updated');
+                    setTimeout(() => totalEl.classList.remove('count-updated'), 1000);
+                }
+                console.log('✅ Total updated:', data.total);
+            } else {
+                console.warn('⚠️ Total element #totalRegistrations not found');
+            }
+            
+            // Update dashboard registration count
+            const dashboardRegElement = document.getElementById('dashboardRegistrations');
+            if (dashboardRegElement) {
+                dashboardRegElement.textContent = data.total;
+                console.log('✅ Dashboard registrations updated:', data.total);
+            }
+        }
+        
+        // Try to update dashboard member count
+        try {
+            const memberResponse = await fetch('api/members.php');
+            if (memberResponse.ok) {
+                const memberData = await memberResponse.json();
+                const dashboardMemberElement = document.getElementById('dashboardMembers');
+                if (dashboardMemberElement && Array.isArray(memberData)) {
+                    dashboardMemberElement.textContent = memberData.length;
+                    console.log('✅ Dashboard members updated:', memberData.length);
+                }
+            }
+        } catch (memberError) {
+            console.log('ℹ️ Member API not available for dashboard stats');
+        }
+        
+        // Update individual program counts
+        if (data.counts && typeof data.counts === 'object') {
+            Object.entries(data.counts).forEach(([programId, count]) => {
+                updateProgramCountBadge(programId, count);
+            });
+        }
+        
+    } catch (error) {
+        console.error('❌ Failed to update registration counts:', error);
+    }
+}
+
+// Helper to update specific program count badges
+function updateProgramCountBadge(programId, count) {
+    // Try all possible selector combinations
+    const selectors = [
+        `.reg-count[data-pid="${programId}"]`,
+        `.reg-count[data-program-id="${programId}"]`,
+        `[data-program-id="${programId}"] .reg-count`,
+        `[data-pid="${programId}"] .reg-count`
+    ];
+    
+    let updatedCount = 0;
+    
+    selectors.forEach(selector => {
+        const elements = document.querySelectorAll(selector);
+        elements.forEach(element => {
+            const oldValue = element.textContent;
+            element.textContent = count;
+            element.classList.remove('loading-count'); // Remove loading indicator
+            if (oldValue !== count.toString()) {
+                element.classList.add('count-updated');
+                setTimeout(() => element.classList.remove('count-updated'), 1000);
+                updatedCount++;
+            }
+        });
+    });
+    
+    if (updatedCount > 0) {
+        console.log(`✅ Updated ${updatedCount} badge(s) for program ${programId}: ${count}`);
+    }
+}
+
+// Helper function to update specific program badge
+function updateProgramBadge(programId, additionalAttendees = 1) {
+    // Try all possible badge selectors
+    const selectors = [
+        `.reg-count[data-pid="${programId}"]`,
+        `.reg-count[data-program-id="${programId}"]`,
+        `[data-program-id="${programId}"] .reg-count`,
+        `[data-pid="${programId}"] .reg-count`
+    ];
+    
+    selectors.forEach(selector => {
+        const badges = document.querySelectorAll(selector);
+        badges.forEach(badge => {
+            const currentCount = parseInt(badge.textContent) || 0;
+            const newCount = currentCount + additionalAttendees;
+            badge.textContent = newCount;
+            
+            // Add visual feedback
+            badge.classList.add('count-updated');
+            setTimeout(() => badge.classList.remove('count-updated'), 1000);
+        });
+    });
+}
+
+// Legacy function name for backwards compatibility
+const fetchRegistrationCounts = updateRegistrationCounts;
+
+// Listen for cross-window registration notifications (postMessage) so a popup
+// or separate registration page can notify the main page to refresh counts.
+window.addEventListener('message', function(e) {
+    const msg = e && e.data ? e.data : null;
+    // Debug: log incoming registration notifications for troubleshooting
+    try { console.debug('Received postMessage on main page:', msg, 'origin:', e.origin); } catch (ex) {}
+    // Accept structured messages (same-origin or cross-origin). We don't rely on
+    // origin equality because local dev can vary (localhost vs 127.0.0.1).
+    // Only process messages that match our expected shape for safety.
+    if (msg && typeof msg === 'object' && msg.type === 'registration:created') {
+        console.log('Received registration notification via postMessage:', msg);
+        // Fetch authoritative counts from server immediately
+        try { 
+            updateRegistrationCounts();
+            console.log('Triggered count refresh from postMessage');
+        } catch (err) { 
+            console.error('Error refreshing counts from postMessage:', err);
+            // Fallback: optimistically update counts
+            if (msg.program_id) {
+                const el1 = document.querySelector('.reg-count[data-program-id="' + msg.program_id + '"]');
+                const el2 = document.querySelector('.reg-count[data-pid="' + msg.program_id + '"]');
+                if (el1) el1.textContent = parseInt(el1.textContent || 0) + (msg.attendees || 1);
+                if (el2) el2.textContent = parseInt(el2.textContent || 0) + (msg.attendees || 1);
+            }
+            const totalEl = document.getElementById('totalRegistrations');
+            if (totalEl) totalEl.textContent = parseInt(totalEl.textContent || 0) + (msg.attendees || 1);
+        }
+    }
+});
+
+// When the user returns to this tab, refresh counts immediately so the UI
+// reflects any registrations made in other tabs/windows. This is helpful when
+// the registration page was opened in a new tab (no opener) and the user
+// navigates back to the main page.
+window.addEventListener('focus', function() {
+    try { updateRegistrationCounts(); } catch (e) { /* ignore */ }
+});
+document.addEventListener('visibilitychange', function() {
+    if (document.visibilityState === 'visible') {
+        try { updateRegistrationCounts(); } catch (e) { /* ignore */ }
+    }
+});
+
+// Small helper to show a transient notice when counts are refreshed. This is
+// intentionally lightweight and safe to leave in for debugging; it won't break
+// production behavior.
+function showCountNotice(msg) {
+    try {
+        let n = document.getElementById('countNotice');
+        if (!n) {
+            n = document.createElement('div');
+            n.id = 'countNotice';
+            n.style.position = 'fixed';
+            n.style.right = '16px';
+            n.style.bottom = '16px';
+            n.style.background = 'rgba(0,0,0,0.75)';
+            n.style.color = '#fff';
+            n.style.padding = '8px 12px';
+            n.style.borderRadius = '8px';
+            n.style.fontSize = '0.9rem';
+            n.style.zIndex = 2000;
+            n.style.boxShadow = '0 6px 24px rgba(0,0,0,0.2)';
+            document.body.appendChild(n);
+        }
+        n.textContent = msg;
+        n.style.opacity = '1';
+        clearTimeout(n._hideTimeout);
+        n._hideTimeout = setTimeout(() => { try { n.style.opacity = '0'; } catch (e) {} }, 2000);
+    } catch (e) {
+        // ignore
+    }
+}
+
+renderDynamicEvents();
+window.addEventListener('storage', renderDynamicEvents);
+closeAdminPanel.addEventListener('click', renderDynamicEvents);
+
+// If the page was loaded after a registration redirect, trigger an immediate
+// authoritative refresh. Look for ?registered=1 in the URL and then remove it
+// from the history so repeated loads don't re-trigger.
+try {
+    const params = new URLSearchParams(window.location.search);
+    if (params.get('registered')) {
+        try { updateRegistrationCounts(); } catch (e) {}
+        // remove the param from the URL without reloading
+        params.delete('registered'); params.delete('t'); params.delete('program_id');
+        const newUrl = window.location.pathname + (params.toString() ? ('?' + params.toString()) : '');
+        history.replaceState({}, '', newUrl);
+    }
+} catch (e) {
+    // ignore
+}
+
+// Debug function to check current counts
+function debugCounts() {
+    console.log('=== DEBUG COUNTS ===');
+    console.log('Total registrations element:', document.getElementById('totalRegistrations')?.textContent);
+    
+    const allBadges = document.querySelectorAll('.reg-count');
+    console.log(`Found ${allBadges.length} count badges:`);
+    
+    allBadges.forEach((badge, index) => {
+        console.log(`Badge ${index}:`, {
+            text: badge.textContent,
+            pid: badge.getAttribute('data-pid'),
+            programId: badge.getAttribute('data-program-id'),
+            parent: badge.closest('[data-pid], [data-program-id]')?.getAttribute('data-pid') || 
+                    badge.closest('[data-pid], [data-program-id]')?.getAttribute('data-program-id')
+        });
+    });
+    
+    // Test the update function
+    updateRegistrationCounts();
+}
+
+// Updated openRegModal function
+function openRegModal(programId, programName) {
+    console.log('📝 Opening registration modal for:', programId, programName);
+    
+    document.getElementById('reg_program_id').value = programId;
+    document.getElementById('regForProgram').textContent = programName || '';
+    document.getElementById('reg_name').value = '';
+    document.getElementById('reg_email').value = '';
+    document.getElementById('reg_phone').value = '';
+    document.getElementById('reg_attendees').value = 1;
+    
+    const regModal = document.getElementById('regModal');
+    regModal.style.display = 'flex';
+    void regModal.offsetHeight;
+    regModal.classList.add('show');
+    
+    // Set focus to first input
+    setTimeout(() => {
+        document.getElementById('reg_name').focus();
+    }, 100);
+}
+
+// DEBUG: Manual count update test function
+function testCountUpdate() {
+    console.log('=== MANUAL COUNT UPDATE TEST ===');
+    debugCounts();
+}
+
+// End of main script
+}
+</script>
+
+<!-- Flyer Lightbox Modal -->
+<div id="flyerModal" class="flyer-modal" aria-hidden="true">
+    <div class="flyer-modal-inner">
+        <button id="flyerModalClose" class="flyer-modal-close" aria-label="Close">×</button>
+        <img id="flyerModalImg" src="" alt="Flyer" />
+    </div>
+</div>
+
+<!-- Registration Modal -->
+<div id="regModal" class="flyer-modal" aria-hidden="true" style="display:none;">
+    <div class="flyer-modal-inner" style="max-width:540px;padding:1.5rem;">
+        <button id="regModalClose" class="flyer-modal-close" aria-label="Close">×</button>
+        <h3 style="margin-top:0;color:var(--gold);">Register for Program</h3>
+        <div id="regForProgram" style="font-weight:700;margin-bottom:0.5rem;"></div>
+        <form id="regForm" style="display:flex;flex-direction:column;gap:0.6rem;">
+            <input type="hidden" name="program_id" id="reg_program_id" />
+            <input type="text" name="name" id="reg_name" placeholder="Full name" required style="padding:0.6rem;border-radius:8px;border:1px solid var(--gray);" />
+            <input type="email" name="email" id="reg_email" placeholder="Email" required style="padding:0.6rem;border-radius:8px;border:1px solid var(--gray);" />
+            <input type="text" name="phone" id="reg_phone" placeholder="Phone (optional)" style="padding:0.6rem;border-radius:8px;border:1px solid var(--gray);" />
+            <input type="number" name="attendees" id="reg_attendees" value="1" min="1" style="padding:0.6rem;border-radius:8px;border:1px solid var(--gray);" />
+            <div style="display:flex;gap:0.6rem;justify-content:flex-end;margin-top:0.4rem;">
+                <button type="button" id="regCancel" class="btn" style="background:transparent;border:1px solid var(--gray);">Cancel</button>
+                <button type="submit" id="regSubmit" class="btn btn-primary">Submit Registration</button>
+            </div>
+        </form>
+    </div>
+</div>
+<script>
+// Lightbox close handlers
+document.getElementById('flyerModalClose').addEventListener('click', function(){
+        const m = document.getElementById('flyerModal');
+        m.classList.remove('show'); m.style.display = 'none';
+        document.getElementById('flyerModalImg').src = '';
+});
+document.getElementById('flyerModal').addEventListener('click', function(e){
+        if (e.target.id === 'flyerModal') {
+                const m = document.getElementById('flyerModal');
+                m.classList.remove('show'); m.style.display = 'none';
+                document.getElementById('flyerModalImg').src = '';
+        }
+});
+// Registration modal handlers
+const regModal = document.getElementById('regModal');
+const regModalClose = document.getElementById('regModalClose');
+const regCancel = document.getElementById('regCancel');
+regModalClose.addEventListener('click', closeRegModal);
+regCancel.addEventListener('click', closeRegModal);
+regModal.addEventListener('click', function(e){ if (e.target.id === 'regModal') closeRegModal(); });
+function openRegModal(programId, programName) {
+    document.getElementById('reg_program_id').value = programId;
+    document.getElementById('regForProgram').textContent = programName || '';
+    document.getElementById('reg_name').value = '';
+    document.getElementById('reg_email').value = '';
+    document.getElementById('reg_phone').value = '';
+    document.getElementById('reg_attendees').value = 1;
+    regModal.style.display = 'flex';
+    void regModal.offsetHeight; regModal.classList.add('show');
+}
+function closeRegModal(){ regModal.classList.remove('show'); regModal.style.display = 'none'; }
+
+// Handle register button clicks on event cards
+document.addEventListener('click', function(e){
+    const btn = e.target.closest && e.target.closest('.registerBtn');
+    if (!btn) return;
+    const pid = btn.getAttribute('data-pid');
+    // Navigate to dedicated registration page for this program
+    window.location.href = 'register.html?program_id=' + encodeURIComponent(pid);
+});
+
+// Registration form submit
+// Registration form submit - UPDATED VERSION
+document.getElementById('regForm').addEventListener('submit', async function(ev){
+    ev.preventDefault();
+    
+    const program_id = document.getElementById('reg_program_id').value;
+    const name = document.getElementById('reg_name').value.trim();
+    const email = document.getElementById('reg_email').value.trim();
+    const phone = document.getElementById('reg_phone').value.trim();
+    const attendees = parseInt(document.getElementById('reg_attendees').value, 10) || 1;
+    
+    if (!name || !email) { 
+        showAdminToast('Name and email are required','error'); 
+        return; 
+    }
+
+    // Show loading state
+    const submitBtn = document.querySelector('#regForm button[type="submit"]');
+    const originalText = submitBtn ? submitBtn.textContent : '';
+    if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.innerHTML = '<span class="loading-spinner"></span> Submitting...';
+    }
+
+    try {
+        const response = await fetch('api/registrations.php', { 
+            method: 'POST', 
+            headers: { 'Content-Type': 'application/json' }, 
+            body: JSON.stringify({ program_id, name, email, phone, attendees }) 
+        });
+        
+        const data = await response.json();
+        
+        if (!response.ok) {
+            if (response.status === 409) {
+                const msg = data.error || 'You have already registered for this program';
+                showAdminToast(msg, 'error');
+            } else {
+                throw new Error(data.error || `Server error: ${response.status}`);
+            }
+            return;
+        }
+
+        if (data && data.success) {
+            showAdminToast('Registration successful!', 'success');
+            closeRegModal();
+            
+            console.log('🎉 Registration successful for program:', program_id);
+            
+            // IMMEDIATE: Increment count display for instant feedback
+            incrementCountDisplay(program_id, attendees);
+            
+            // THEN: Sync with backend for accuracy (after a brief delay)
+            setTimeout(async () => {
+                try {
+                    await updateRegistrationCounts();
+                    console.log('📡 Backend sync completed');
+                } catch (error) {
+                    console.warn('⚠️ Backend sync failed, but local count was updated:', error);
+                }
+            }, 500);
+            
+        } else {
+            throw new Error(data.error || 'Registration failed');
+        }
+        
+    } catch (error) {
+        console.error('Registration error:', error);
+        showAdminToast(error.message || 'Registration failed. Please try again.', 'error');
+    } finally {
+        // Restore button state
+        if (submitBtn) {
+            submitBtn.disabled = false;
+            submitBtn.textContent = originalText;
+        }
+    }
+});
+
+// Handle register button clicks on event cards - UPDATED VERSION
+document.addEventListener('click', function(e){
+    const btn = e.target.closest('.registerBtn');
+    if (!btn) return;
+    
+    const programId = btn.getAttribute('data-pid');
+    const programName = btn.closest('.event-card')?.querySelector('div[style*="font-weight:700"]')?.textContent || 'Program';
+    
+    console.log('🎯 Register button clicked for program:', programId, programName);
+    
+    // Open registration modal with program info
+    openRegModal(programId, programName);
+});
+</script>
+</body>
+</html>

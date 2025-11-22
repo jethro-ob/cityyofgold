@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Count Test</title>
+    <style>
+        .reg-count { padding: 10px; margin: 10px; border: 1px solid #ccc; display: inline-block; }
+        .count-updated { background: #D4AF37; color: white; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <h1>Registration Count Test</h1>
+    
+    <p>Program 1 Count: <span class="reg-count" data-program-id="1">0</span></p>
+    <p>Program 2 Count: <span class="reg-count" data-program-id="2">0</span></p>
+    <p>Program 1 Count (pid): <span class="reg-count" data-pid="1">0</span></p>
+    
+    <button onclick="fetchCounts()">Fetch Counts</button>
+    <button onclick="testAPI()">Test API Direct</button>
+    
+    <div id="debug"></div>
+    
+    <script>
+    async function fetchCounts() {
+        document.getElementById('debug').innerHTML = 'Fetching...<br>';
+        
+        try {
+            const res = await fetch('api/registration_counts.php', { 
+                method: 'GET', 
+                cache: 'no-cache' 
+            });
+            
+            document.getElementById('debug').innerHTML += 'Response status: ' + res.status + '<br>';
+            
+            if (!res.ok) {
+                document.getElementById('debug').innerHTML += 'API failed<br>';
+                return;
+            }
+            
+            const data = await res.json();
+            document.getElementById('debug').innerHTML += 'Data: ' + JSON.stringify(data) + '<br>';
+            
+            // Update counts
+            const counts = data.counts || {};
+            Object.keys(counts).forEach(pid => {
+                const cnt = counts[pid];
+                const badges1 = document.querySelectorAll('.reg-count[data-pid="'+pid+'"]');
+                const badges2 = document.querySelectorAll('.reg-count[data-program-id="'+pid+'"]');
+                const allBadges = [...badges1, ...badges2];
+                
+                document.getElementById('debug').innerHTML += 'Program ' + pid + ': found ' + allBadges.length + ' badges, setting to ' + cnt + '<br>';
+                
+                allBadges.forEach(b => {
+                    const oldValue = b.textContent;
+                    b.textContent = cnt;
+                    b.classList.add('count-updated');
+                    setTimeout(() => b.classList.remove('count-updated'), 1000);
+                    document.getElementById('debug').innerHTML += 'Updated badge from "' + oldValue + '" to "' + cnt + '"<br>';
+                });
+            });
+            
+        } catch (err) {
+            document.getElementById('debug').innerHTML += 'Error: ' + err.message + '<br>';
+        }
+    }
+    
+    async function testAPI() {
+        try {
+            const response = await fetch('api/registration_counts.php');
+            const data = await response.json();
+            document.getElementById('debug').innerHTML = 'API Direct: ' + JSON.stringify(data);
+        } catch (e) {
+            document.getElementById('debug').innerHTML = 'API Error: ' + e.message;
+        }
+    }
+    
+    // Auto-fetch on load
+    window.addEventListener('load', fetchCounts);
+    </script>
+</body>
+</html>

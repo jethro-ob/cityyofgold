@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="700" viewBox="0 0 1200 700">
+  <defs>
+    <linearGradient id="g" x1="0" x2="1">
+      <stop offset="0" stop-color="#d4af37" />
+      <stop offset="1" stop-color="#b8860b" />
+    </linearGradient>
+    <style>
+      .b{fill:#111;opacity:0.06}
+      .t{fill:#fff;font-family:Arial,Helvetica,sans-serif;font-weight:700}
+    </style>
+  </defs>
+  <rect width="1200" height="700" fill="url(#g)" />
+  <rect x="60" y="60" width="1080" height="580" rx="18" fill="#fff" opacity="0.06" />
+  <g transform="translate(80,120)">
+    <rect width="1040" height="460" rx="14" fill="rgba(255,255,255,0.06)" />
+    <text x="520" y="220" text-anchor="middle" class="t" font-size="48">Flyer Coming Soon</text>
+    <text x="520" y="280" text-anchor="middle" class="t" font-size="22">Program details will appear here.</text>
+  </g>
+</svg>

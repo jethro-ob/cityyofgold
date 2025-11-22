@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sermons | City of Gold International Ministries</title>
+  <link rel="stylesheet" href="site.css">
+  <style>
+    .sermons-container { max-width: 1200px; margin: 3rem auto; padding: 2rem; }
+    .sermons-hero { text-align: center; margin-bottom: 3rem; }
+    .sermons-filter { display: flex; justify-content: center; gap: 1rem; margin-bottom: 3rem; flex-wrap: wrap; }
+    .filter-btn { padding: 0.75rem 1.5rem; border: 2px solid var(--gold); background: transparent; color: var(--gold); border-radius: 25px; cursor: pointer; font-weight: 600; transition: all 0.3s; }
+    .filter-btn.active, .filter-btn:hover { background: var(--gold); color: white; }
+    .sermons-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 2rem; }
+    .sermon-card { background: white; border-radius: 16px; overflow: hidden; box-shadow: 0 8px 32px rgba(0,0,0,0.08); transition: all 0.3s ease; position: relative; }
+    .sermon-card:hover { transform: translateY(-6px); box-shadow: 0 16px 48px rgba(0,0,0,0.15); }
+    .sermon-thumbnail { height: 200px; background: linear-gradient(135deg, var(--gold), var(--dark-gold)); display: flex; align-items: center; justify-content: center; font-size: 4rem; color: white; position: relative; }
+    .play-button { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 60px; height: 60px; background: rgba(255,255,255,0.9); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; color: var(--gold); cursor: pointer; transition: all 0.3s; }
+    .play-button:hover { background: white; transform: translate(-50%, -50%) scale(1.1); }
+    .sermon-content { padding: 1.5rem; }
+    .sermon-date { color: var(--gold); font-size: 0.875rem; font-weight: 600; text-transform: uppercase; margin-bottom: 0.5rem; }
+    .sermon-title { font-size: 1.5rem; font-weight: 700; color: var(--dark); margin-bottom: 0.75rem; line-height: 1.3; }
+    .sermon-speaker { color: var(--gray); font-weight: 600; margin-bottom: 1rem; }
+    .sermon-description { color: var(--gray); line-height: 1.6; margin-bottom: 1.5rem; }
+    .sermon-series { background: var(--light-gold); color: var(--dark-gold); padding: 0.25rem 0.75rem; border-radius: 20px; font-size: 0.8rem; font-weight: 600; display: inline-block; margin-bottom: 1rem; }
+    .sermon-actions { display: flex; gap: 1rem; }
+    .btn-watch { background: var(--gold); color: white; padding: 0.75rem 1.5rem; border: none; border-radius: 8px; font-weight: 600; cursor: pointer; text-decoration: none; display: inline-block; transition: background 0.3s; }
+    .btn-watch:hover { background: var(--dark-gold); }
+    .btn-listen { border: 2px solid var(--gold); color: var(--gold); background: transparent; padding: 0.75rem 1.5rem; border-radius: 8px; font-weight: 600; cursor: pointer; text-decoration: none; display: inline-block; transition: all 0.3s; }
+    .btn-listen:hover { background: var(--gold); color: white; }
+    .featured-sermon { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; align-items: center; background: linear-gradient(135deg, var(--cream), var(--light-gold)); border-radius: 20px; padding: 2rem; margin-bottom: 2rem; }
+    .featured-content h3 { font-size: 2rem; color: var(--dark); margin-bottom: 1rem; }
+    .featured-thumbnail { height: 250px; border-radius: 12px; background: linear-gradient(135deg, var(--gold), var(--dark-gold)); display: flex; align-items: center; justify-content: center; font-size: 5rem; color: white; position: relative; }
+    @media (max-width: 768px) {
+      .featured-sermon { grid-template-columns: 1fr; }
+      .sermons-filter { flex-direction: column; align-items: center; }
+    }
+  </style>
+</head>
+<body>
+  <nav class="nav-container">
+    <div class="logo">
+      <img src="images/logo.svg" alt="City of Gold Logo" class="site-logo">
+      <div class="logo-text">
+        <h1>CITY OF GOLD</h1>
+        <p>International Ministries</p>
+      </div>
+    </div>
+    <div class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="programs.html">Programs</a>
+      <a href="sermons.html" class="active">Sermons</a>
+      <a href="events.html">Events</a>
+      <a href="ministries.html">Ministries</a>
+      <a href="give.html">Give</a>
+    </div>
+  </nav>
+
+  <main class="sermons-container">
+    <div class="sermons-hero">
+      <h1 style="color: var(--gold); font-size: 3rem; margin-bottom: 1rem;">Sermons & Teachings</h1>
+      <p style="font-size: 1.2rem; color: var(--gray); max-width: 600px; margin: 0 auto;">Be inspired and transformed by the Word of God. Explore our collection of powerful messages that will strengthen your faith and deepen your relationship with Christ.</p>
+    </div>
+
+    <div class="sermons-filter">
+      <button class="filter-btn active" onclick="filterSermons('all')">All Sermons</button>
+      <button class="filter-btn" onclick="filterSermons('recent')">Recent</button>
+      <button class="filter-btn" onclick="filterSermons('series')">Series</button>
+      <button class="filter-btn" onclick="filterSermons('special')">Special Events</button>
+    </div>
+
+    <div class="sermons-grid">
+      <!-- Featured Sermon -->
+      <div class="featured-sermon">
+        <div class="featured-content">
+          <div class="sermon-series">Featured Message</div>
+          <h3>Walking in Divine Purpose</h3>
+          <div class="sermon-speaker">📅 December 15, 2024 • Pastor Emmanuel Asante</div>
+          <p class="sermon-description">Discover God's unique purpose for your life and learn how to walk confidently in His divine plan. This powerful message will inspire you to embrace your calling and trust God's timing in every season.</p>
+          <div class="sermon-actions">
+            <a href="#" class="btn-watch">▶️ Watch Now</a>
+            <a href="#" class="btn-listen">🎧 Listen</a>
+          </div>
+        </div>
+        <div class="featured-thumbnail">
+          🎯
+          <div class="play-button">▶️</div>
+        </div>
+      </div>
+
+      <!-- Regular Sermons -->
+      <div class="sermon-card">
+        <div class="sermon-thumbnail">
+          💪
+          <div class="play-button">▶️</div>
+        </div>
+        <div class="sermon-content">
+          <div class="sermon-date">December 8, 2024</div>
+          <h4 class="sermon-title">The Power of Faith</h4>
+          <div class="sermon-speaker">Pastor Emmanuel Asante</div>
+          <div class="sermon-series">Faith Series</div>
+          <p class="sermon-description">Discover how faith can move mountains and transform your life. Learn practical ways to strengthen your faith and trust God in difficult circumstances.</p>
+          <div class="sermon-actions">
+            <a href="#" class="btn-watch">Watch</a>
+            <a href="#" class="btn-listen">Listen</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="sermon-card">
+        <div class="sermon-thumbnail">
+          ✨
+          <div class="play-button">▶️</div>
+        </div>
+        <div class="sermon-content">
+          <div class="sermon-date">December 1, 2024</div>
+          <h4 class="sermon-title">Walking in Divine Favor</h4>
+          <div class="sermon-speaker">Pastor Grace Asante</div>
+          <div class="sermon-series">Favor Series</div>
+          <p class="sermon-description">Learn how to position yourself for God's favor in every area of your life. Understanding God's grace and favor will open doors you never imagined.</p>
+          <div class="sermon-actions">
+            <a href="#" class="btn-watch">Watch</a>
+            <a href="#" class="btn-listen">Listen</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="sermon-card">
+        <div class="sermon-thumbnail">
+          🙏
+          <div class="play-button">▶️</div>
+        </div>
+        <div class="sermon-content">
+          <div class="sermon-date">November 24, 2024</div>
+          <h4 class="sermon-title">The Heart of Worship</h4>
+          <div class="sermon-speaker">Pastor David Osei</div>
+          <div class="sermon-series">Worship Series</div>
+          <p class="sermon-description">True worship goes beyond songs and melodies. Discover what it means to worship God in spirit and truth from the depths of your heart.</p>
+          <div class="sermon-actions">
+            <a href="#" class="btn-watch">Watch</a>
+            <a href="#" class="btn-listen">Listen</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="sermon-card">
+        <div class="sermon-thumbnail">
+          📖
+          <div class="play-button">▶️</div>
+        </div>
+        <div class="sermon-content">
+          <div class="sermon-date">November 17, 2024</div>
+          <h4 class="sermon-title">Living by the Word</h4>
+          <div class="sermon-speaker">Pastor Emmanuel Asante</div>
+          <div class="sermon-series">Word Series</div>
+          <p class="sermon-description">The Word of God is alive and powerful. Learn how to apply biblical principles to your daily life and experience transformation through God's Word.</p>
+          <div class="sermon-actions">
+            <a href="#" class="btn-watch">Watch</a>
+            <a href="#" class="btn-listen">Listen</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="sermon-card">
+        <div class="sermon-thumbnail">
+          💡
+          <div class="play-button">▶️</div>
+        </div>
+        <div class="sermon-content">
+          <div class="sermon-date">November 10, 2024</div>
+          <h4 class="sermon-title">Wisdom for Decision Making</h4>
+          <div class="sermon-speaker">Pastor Grace Asante</div>
+          <div class="sermon-series">Wisdom Series</div>
+          <p class="sermon-description">In a world full of choices, how do we make decisions that align with God's will? Gain biblical wisdom for life's important decisions.</p>
+          <div class="sermon-actions">
+            <a href="#" class="btn-watch">Watch</a>
+            <a href="#" class="btn-listen">Listen</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="sermon-card">
+        <div class="sermon-thumbnail">
+          🌟
+          <div class="play-button">▶️</div>
+        </div>
+        <div class="sermon-content">
+          <div class="sermon-date">November 3, 2024</div>
+          <h4 class="sermon-title">Breakthrough in Prayer</h4>
+          <div class="sermon-speaker">Pastor David Osei</div>
+          <div class="sermon-series">Prayer Series</div>
+          <p class="sermon-description">Unlock the power of breakthrough prayer. Learn how to pray effectively and see God move in powerful ways in your life and circumstances.</p>
+          <div class="sermon-actions">
+            <a href="#" class="btn-watch">Watch</a>
+            <a href="#" class="btn-listen">Listen</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer style="background: var(--dark); color: white; text-align: center; padding: 3rem; margin-top: 4rem;">
+    <h3 style="color: var(--gold); margin-bottom: 1rem;">Stay Connected</h3>
+    <p style="margin-bottom: 1rem;">Never miss a message. Subscribe to our podcast or follow us for the latest sermons and teachings.</p>
+    <div style="display: flex; justify-content: center; gap: 1rem; margin-bottom: 2rem;">
+      <a href="#" style="color: var(--gold); text-decoration: none; font-weight: 600;">🎧 Podcast</a>
+      <a href="#" style="color: var(--gold); text-decoration: none; font-weight: 600;">📺 YouTube</a>
+      <a href="#" style="color: var(--gold); text-decoration: none; font-weight: 600;">📱 App</a>
+    </div>
+    <p>&copy; 2025 City of Gold International Ministries. All rights reserved.</p>
+    <p style="margin-top: 1rem;">Contact us: info@cityofgold.org | +233 XXX XXX XXX</p>
+  </footer>
+
+  <script>
+    function filterSermons(category) {
+      // Remove active class from all buttons
+      document.querySelectorAll('.filter-btn').forEach(btn => btn.classList.remove('active'));
+      // Add active class to clicked button
+      event.target.classList.add('active');
+      
+      // Here you would implement filtering logic
+      // For now, all sermons remain visible
+      console.log('Filtering sermons by:', category);
+    }
+  </script>
+</body>
+</html>

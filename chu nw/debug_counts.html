@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Debug Registration Counts</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        .debug-section { border: 1px solid #ccc; margin: 10px 0; padding: 15px; }
+        button { margin: 5px; padding: 10px; }
+        #output { white-space: pre-wrap; font-family: monospace; background: #f5f5f5; padding: 10px; }
+        .reg-count { background: #007bff; color: white; padding: 5px 10px; margin: 5px; display: inline-block; border-radius: 3px; }
+    </style>
+</head>
+<body>
+    <h1>Registration Count Debug Tool</h1>
+    
+    <div class="debug-section">
+        <h3>Test Elements</h3>
+        <span class="reg-count" data-program-id="1">0</span> Program 1
+        <span class="reg-count" data-program-id="2">0</span> Program 2
+        <span class="reg-count" data-pid="1">0</span> Program 1 (data-pid)
+        <span class="reg-count" data-pid="2">0</span> Program 2 (data-pid)
+        <div id="totalRegistrations">0</div> Total
+    </div>
+    
+    <div class="debug-section">
+        <h3>Controls</h3>
+        <button onclick="testFetch()">Test Fetch API</button>
+        <button onclick="testSelectors()">Test Selectors</button>
+        <button onclick="runFullTest()">Full Test</button>
+        <button onclick="clearOutput()">Clear Log</button>
+    </div>
+    
+    <div class="debug-section">
+        <h3>Output</h3>
+        <div id="output"></div>
+    </div>
+
+    <script>
+        function log(msg) {
+            document.getElementById('output').textContent += new Date().toISOString() + ': ' + msg + '\n';
+            console.log(msg);
+        }
+        
+        function clearOutput() {
+            document.getElementById('output').textContent = '';
+        }
+        
+        async function testFetch() {
+            log('Testing fetch to api/registration_counts.php...');
+            try {
+                const res = await fetch('api/registration_counts.php', {
+                    method: 'GET',
+                    cache: 'no-cache'
+                });
+                log('Response status: ' + res.status + ' ' + res.statusText);
+                
+                if (res.ok) {
+                    const text = await res.text();
+                    log('Raw response: ' + text);
+                    
+                    try {
+                        const data = JSON.parse(text);
+                        log('Parsed JSON: ' + JSON.stringify(data, null, 2));
+                    } catch (e) {
+                        log('JSON parse error: ' + e.message);
+                    }
+                } else {
+                    log('Fetch failed with status: ' + res.status);
+                }
+            } catch (err) {
+                log('Fetch error: ' + err.message);
+            }
+        }
+        
+        function testSelectors() {
+            log('Testing DOM selectors...');
+            
+            const regCounts = document.querySelectorAll('.reg-count');
+            log('Found ' + regCounts.length + ' .reg-count elements');
+            
+            regCounts.forEach((el, i) => {
+                log('Element ' + i + ': ' + el.outerHTML);
+                log('  data-program-id: ' + el.getAttribute('data-program-id'));
+                log('  data-pid: ' + el.getAttribute('data-pid'));
+                log('  current text: "' + el.textContent + '"');
+            });
+            
+            const totalEl = document.getElementById('totalRegistrations');
+            if (totalEl) {
+                log('Total element found: ' + totalEl.outerHTML);
+            } else {
+                log('Total element NOT found');
+            }
+        }
+        
+        async function runFullTest() {
+            log('=== FULL TEST START ===');
+            
+            // First test fetch
+            await testFetch();
+            
+            // Then test selectors
+            testSelectors();
+            
+            // Now simulate the update function
+            log('Simulating fetchRegistrationCounts...');
+            
+            try {
+                const res = await fetch('api/registration_counts.php', { 
+                    method: 'GET', 
+                    cache: 'no-cache',
+                    headers: {
+                        'Cache-Control': 'no-cache',
+                        'Pragma': 'no-cache'
+                    }
+                });
+                
+                if (!res.ok) {
+                    log('fetchRegistrationCounts failed with status: ' + res.status);
+                    return;
+                }
+                
+                const data = await res.json();
+                log('fetchRegistrationCounts response: ' + JSON.stringify(data));
+                
+                // Update total registrations
+                if (data && typeof data.total !== 'undefined') {
+                    const totalEl = document.getElementById('totalRegistrations');
+                    if (totalEl) {
+                        const oldValue = totalEl.textContent;
+                        totalEl.textContent = data.total;
+                        log('Updated total from "' + oldValue + '" to: ' + data.total);
+                    } else {
+                        log('Total element #totalRegistrations not found');
+                    }
+                }
+                
+                // Update individual program counts
+                const counts = (data && data.counts) ? data.counts : {};
+                log('Processing counts: ' + JSON.stringify(counts));
+                
+                Object.keys(counts).forEach(pid => {
+                    const cnt = counts[pid];
+                    const badges1 = document.querySelectorAll('.reg-count[data-pid="'+pid+'"]');
+                    const badges2 = document.querySelectorAll('.reg-count[data-program-id="'+pid+'"]');
+                    const allBadges = [...badges1, ...badges2];
+                    
+                    log('Found ' + allBadges.length + ' badges for program ' + pid);
+                    
+                    allBadges.forEach((b, i) => { 
+                        const oldValue = b.textContent;
+                        b.textContent = cnt;
+                        log('Updated badge ' + i + ' for program ' + pid + ' from "' + oldValue + '" to: ' + cnt);
+                    });
+                    
+                    if (allBadges.length === 0) {
+                        log('WARNING: No badges found for program ' + pid);
+                    }
+                });
+                
+                log('Update complete!');
+                
+            } catch (err) {
+                log('fetchRegistrationCounts error: ' + err.message);
+                log('Error stack: ' + err.stack);
+            }
+            
+            log('=== FULL TEST END ===');
+        }
+        
+        // Auto-run a test on page load
+        window.addEventListener('load', function() {
+            log('Page loaded, running initial test...');
+            setTimeout(runFullTest, 500);
+        });
+    </script>
+</body>
+</html>

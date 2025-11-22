@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Live Count Test</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; background: #f5f5f5; }
+        .test-container { max-width: 800px; margin: 0 auto; }
+        .status-panel { background: white; border-radius: 8px; padding: 20px; margin: 20px 0; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+        .success { border-left: 4px solid #4CAF50; }
+        .error { border-left: 4px solid #f44336; }
+        .warning { border-left: 4px solid #ff9800; }
+        .count-display { font-size: 18px; font-weight: bold; margin: 10px 0; }
+        .badge { background: #2196F3; color: white; padding: 8px 15px; border-radius: 20px; margin: 5px; display: inline-block; }
+        .loading { opacity: 0.6; animation: pulse 1.5s infinite; }
+        @keyframes pulse { 0%, 100% { opacity: 0.6; } 50% { opacity: 1; } }
+        button { background: #4CAF50; color: white; border: none; padding: 10px 20px; border-radius: 5px; cursor: pointer; margin: 5px; }
+        button:hover { background: #45a049; }
+        .log { background: #f9f9f9; border: 1px solid #ddd; padding: 15px; border-radius: 5px; font-family: monospace; max-height: 300px; overflow-y: auto; }
+    </style>
+</head>
+<body>
+    <div class="test-container">
+        <h1>🔄 Live Registration Count Test</h1>
+        <p>This page tests whether registration counts are properly loaded from the database and updated in real-time.</p>
+
+        <div id="apiStatus" class="status-panel">
+            <h3>📡 API Status</h3>
+            <div id="apiResult" class="loading">Testing API connection...</div>
+        </div>
+
+        <div id="countStatus" class="status-panel">
+            <h3>📊 Current Counts</h3>
+            <div id="countDisplay" class="loading">Loading counts...</div>
+        </div>
+
+        <div id="databaseStatus" class="status-panel">
+            <h3>💾 Database Check</h3>
+            <div id="dbResult" class="loading">Checking database...</div>
+        </div>
+
+        <div class="status-panel">
+            <h3>🧪 Test Actions</h3>
+            <button onclick="refreshCounts()">🔄 Refresh Counts</button>
+            <button onclick="testRegistration()">📝 Test Registration</button>
+            <button onclick="checkMainPage()">🌐 Check Main Page</button>
+            <button onclick="clearLogs()">🧹 Clear Logs</button>
+        </div>
+
+        <div class="status-panel">
+            <h3>📋 Debug Log</h3>
+            <div id="debugLog" class="log"></div>
+        </div>
+    </div>
+
+    <script>
+        function log(message, type = 'info') {
+            const logEl = document.getElementById('debugLog');
+            const timestamp = new Date().toLocaleTimeString();
+            const prefix = type === 'error' ? '❌' : type === 'success' ? '✅' : type === 'warning' ? '⚠️' : 'ℹ️';
+            logEl.innerHTML += `<div>[${timestamp}] ${prefix} ${message}</div>`;
+            logEl.scrollTop = logEl.scrollHeight;
+        }
+        
+        function clearLogs() {
+            document.getElementById('debugLog').innerHTML = '';
+        }
+
+        async function testAPI() {
+            log('Testing API endpoint...');
+            try {
+                const response = await fetch('api/registration_counts.php', {
+                    method: 'GET',
+                    cache: 'no-cache'
+                });
+                
+                log(`API Response: ${response.status} ${response.statusText}`);
+                
+                if (!response.ok) {
+                    throw new Error(`HTTP ${response.status}: ${response.statusText}`);
+                }
+                
+                const text = await response.text();
+                log(`Raw API Response: ${text}`);
+                
+                const data = JSON.parse(text);
+                log(`Parsed JSON: ${JSON.stringify(data, null, 2)}`);
+                
+                document.getElementById('apiResult').innerHTML = 
+                    `<div class="success">✅ API Working</div>
+                     <div>Status: ${response.status}</div>
+                     <div>Response: ${JSON.stringify(data)}</div>`;
+                
+                return data;
+                
+            } catch (error) {
+                log(`API Error: ${error.message}`, 'error');
+                document.getElementById('apiResult').innerHTML = 
+                    `<div class="error">❌ API Failed</div>
+                     <div>Error: ${error.message}</div>`;
+                throw error;
+            }
+        }
+
+        async function refreshCounts() {
+            log('Refreshing registration counts...');
+            try {
+                const data = await testAPI();
+                
+                let html = `<div class="count-display">Total Registrations: ${data.total || 0}</div>`;
+                
+                if (data.counts && typeof data.counts === 'object') {
+                    html += '<div>Program Counts:</div>';
+                    Object.entries(data.counts).forEach(([programId, count]) => {
+                        html += `<span class="badge">Program ${programId}: ${count}</span>`;
+                    });
+                } else {
+                    html += '<div>No program-specific counts available</div>';
+                }
+                
+                document.getElementById('countDisplay').innerHTML = html;
+                log(`Counts updated: Total=${data.total}, Programs=${JSON.stringify(data.counts)}`, 'success');
+                
+            } catch (error) {
+                document.getElementById('countDisplay').innerHTML = 
+                    `<div class="error">Failed to load counts: ${error.message}</div>`;
+                log(`Failed to refresh counts: ${error.message}`, 'error');
+            }
+        }
+
+        async function checkDatabase() {
+            log('Checking database directly...');
+            try {
+                // Test if we can access the database by checking for registrations
+                const response = await fetch('api/registrations.php', {
+                    method: 'GET',
+                    cache: 'no-cache'
+                });
+                
+                if (response.ok) {
+                    const data = await response.json();
+                    log(`Database accessible. Found ${data.length || 0} registrations`);
+                    
+                    document.getElementById('dbResult').innerHTML = 
+                        `<div class="success">✅ Database Connected</div>
+                         <div>Total records: ${data.length || 0}</div>`;
+                } else {
+                    throw new Error(`Database check failed: ${response.status}`);
+                }
+                
+            } catch (error) {
+                log(`Database check failed: ${error.message}`, 'error');
+                document.getElementById('dbResult').innerHTML = 
+                    `<div class="error">❌ Database Issue</div>
+                     <div>Error: ${error.message}</div>`;
+            }
+        }
+
+        function testRegistration() {
+            const testData = {
+                program_id: '1',
+                name: 'Test User ' + Date.now(),
+                email: 'test' + Date.now() + '@example.com',
+                phone: '123-456-7890',
+                attendees: 1
+            };
+            
+            log('Sending test registration...');
+            
+            fetch('api/registrations.php', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(testData)
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    log('Test registration successful!', 'success');
+                    setTimeout(refreshCounts, 500); // Refresh counts after registration
+                } else {
+                    log(`Test registration failed: ${data.error || 'Unknown error'}`, 'error');
+                }
+            })
+            .catch(error => {
+                log(`Test registration error: ${error.message}`, 'error');
+            });
+        }
+
+        function checkMainPage() {
+            log('Opening main page for comparison...');
+            window.open('index.html', '_blank');
+        }
+
+        // Auto-run tests on page load
+        window.addEventListener('load', async function() {
+            log('🚀 Starting live count tests...');
+            
+            // Test API first
+            await refreshCounts();
+            
+            // Check database
+            await checkDatabase();
+            
+            log('Initial tests completed. Use buttons above to refresh or test further.', 'success');
+        });
+    </script>
+</body>
+</html>
